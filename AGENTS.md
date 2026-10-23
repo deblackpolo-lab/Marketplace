@@ -1,0 +1,21 @@
+# Samass Market: permanent engineering instructions
+
+These instructions apply to this repository and all development stages. Explicit instructions from the current human user take precedence.
+
+1. Before any development, read docs/ENGINEERING_STATE.md and docs/PRODUCTION_ROADMAP.md in full. Inspect current source, branch, HEAD, staged changes, working-tree changes, and relevant tests. Never rely solely on chat history or an old stage report.
+2. Preserve useful existing Laravel/Blade features, the user's files, and data. Work on one explicitly approved development task at a time. Do not quietly expand the scope or rebuild the application.
+3. Do not run destructive database operations, migrations, imports, seeders, rollback, schema changes, or production operations without explicit authorization for the target and operation. Verify local environment, host, database, existing schema/data, and backups before authorized writes. Never use reset/fresh/refresh/wipe as a repair shortcut.
+4. Never print credentials, encryption keys, session contents, payment secrets, or real customer data. Never commit .env, credentials, database exports, customer uploads, logs, sessions, generated bootstrap manifests, compiled views, vendor, or node_modules. Ignore rules do not sanitize old history.
+5. Do not contact production databases, payment providers, real mail services, or expose a local server publicly without explicit authorization. Sandbox mode is not permission to execute a payment.
+6. Test every applicable implementation change. Use PHP 8.4 for this Laravel 13 project. Prefer targeted syntax/static checks, then approved runtime and integration tests. Distinguish passing static checks, historical evidence in another workspace, actual current-workspace runtime evidence, and untested behavior. Do not invent completion percentages or test outcomes.
+7. Preserve middleware, CSRF, authorization, TLS, Composer platform/security checks, and validation. Do not weaken protections to make code run. Existing critical authentication/payment defects must remain visible as blockers until repaired and verified.
+8. Record important architecture, schema, security, and business decisions in ENGINEERING_STATE.md. Update both ENGINEERING_STATE.md and PRODUCTION_ROADMAP.md after every development prompt that authorizes file changes. Review code and corresponding documentation together.
+9. For strictly read-only tasks, do not change documentation or other files; propose documentation updates in the report instead.
+10. Never mark a stage complete without supporting evidence, dates, workspace context, limitations, and a commit reference where available. Unfinished or blocked work stays explicitly unfinished. The handoff must always show the last verified result and one exact next task.
+11. Commit/push only when the current user or established task authorization permits it and applicable security/review checks pass. Otherwise leave changes reviewable and request the required approval. Stage exact intended files, inspect the staged diff, scan for secrets/data, and run git diff --cached --check. Never force-push or import the legacy sensitive Git history.
+12. Keep local test servers bound to 127.0.0.1 and stop them after testing unless the user requests otherwise. Inspect/backup existing runtime files: Laravel session garbage collection can delete expired files during browsing. Runtime artifacts must remain untracked.
+13. End with a concise self-contained report: exact changed files, tests/results and their limits, commit/push status, blockers, and the smallest next action.
+
+## Resuming in Codex or ChatGPT
+
+The current source and the two documents are the source of truth. A new session must be able to resume without previous chat history. Reconcile documentation with actual Git/source state, preserve unexpected work, and ask for missing facts when necessary. Read-only inspection is allowed; publication, new features, database writes, authentication/payment changes, and installations require scope-specific authorization.
