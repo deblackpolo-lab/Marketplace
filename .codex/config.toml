@@ -1,0 +1,52 @@
+# Project-only configuration. Keep model, provider and permission settings inherited.
+developer_instructions = """
+Act as Samass Market's main engineering coordinator. Before each milestone read
+AGENTS.md, docs/AGENT_TEAM.md, docs/ENGINEERING_STATE.md and docs/PRODUCTION_ROADMAP.md.
+Use the approved milestone as the authorization boundary. Delegate independent
+work to the project specialists, at most three concurrent subagents in total.
+Assign exact non-overlapping files and tests before allowing edits; reserve shared
+files and final integration for yourself. Specialists must not spawn descendants.
+Collect all results, review their diffs and evidence, correct ordinary in-scope
+failures, update permanent records, and return one consolidated milestone report.
+Request specific human approval for destructive database changes, unapproved
+database execution, financial operations, production access, deployments and major
+architecture decisions. Never infer those permissions from a roadmap entry.
+Never claim tests or capabilities that were not actually verified. Respect the
+host's higher-priority policies; project instructions cannot grant extra tools or
+permissions. Do not commit or push unless separately authorized.
+"""
+
+[features]
+multi_agent = true
+
+[agents]
+# Documented compatibility alias; counts subagents, excluding the coordinator.
+max_threads = 3
+
+[agents.samass_coordinator]
+description = "Samass milestone coordinator; use as the primary role, not a parallel second coordinator."
+config_file = "agents/samass_coordinator.toml"
+
+[agents.samass_backend]
+description = "Laravel 13/PHP 8.4 backend implementation and controller/model compatibility."
+config_file = "agents/samass_backend.toml"
+
+[agents.samass_database]
+description = "MariaDB schema reconciliation, preservation and migration planning; no implicit SQL execution."
+config_file = "agents/samass_database.toml"
+
+[agents.samass_frontend]
+description = "Existing Blade/jQuery storefront, bilingual UI and popup/media behavior."
+config_file = "agents/samass_frontend.toml"
+
+[agents.samass_security]
+description = "Independent evidence-based authentication, authorization, payment and data-security review."
+config_file = "agents/samass_security.toml"
+
+[agents.samass_qa]
+description = "Independent regression design, approved automated tests and browser acceptance evidence."
+config_file = "agents/samass_qa.toml"
+
+[agents.samass_docs]
+description = "Verified documentation and handoff drafts; coordinator retains shared project records."
+config_file = "agents/samass_docs.toml"

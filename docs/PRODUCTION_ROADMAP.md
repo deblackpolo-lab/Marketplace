@@ -9,21 +9,48 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 ## Stage 14B: Canonical workspace bootstrap and verification
 
 - Objective: Run the canonical Marketplace workspace locally without business-source or database changes.
-- Status: Initially PARTIAL; final local acceptance PASS on 2026-10-23 with Stage 14C follow-up evidence, awaiting engineering review. Baseline main/f09b108b9f53f938e4801bad5276464f039567ce in C:\Users\Nana Kwadwo\Documents\Marketplace.
+- Status: Initially PARTIAL; final local acceptance PASS on 2026-10-23 with Stage 14C follow-up evidence, now user-approved. Original test baseline main/f09b108b9f53f938e4801bad5276464f039567ce; records committed/pushed as f0236448fb3e15b196380234ef259a57ef2b25b6 in canonical Marketplace.
 - Completed evidence: 120 exact locked packages installed with plugins/scripts disabled (exit 0); Laravel 13.38.0, autoload, manifest/lock, platform checks and locked audit including abandoned-package policy passed. Fresh ignored environment/key and DB-disabled discovery/version/route-list boot passed. Read-only local DB schema/record hashes matched before and after testing. Sixteen bilingual HTML pages, six popup endpoints, eight expected 404s and 18 local assets passed HTTP checks.
 - Historical browser blocker: after closing a French popup and immediately clicking English, page stayed at /fr. Stage 14C reproduced a modal-transition test race, corrected the procedure and verified bilingual home/category popups plus all five desktop switching scenarios and four mobile scenarios. No application-source repair was required. Browser error/warning capture was empty; no PHP exception log appeared. External resources were blocked by a test-only loopback proxy.
 - Preservation: only engineering state/roadmap tracked edits; ignored vendor/.env/manifests/views/sessions created. Database hashes, original project inventory, composer files and business code preserved. Local servers stopped; no migrations, seeders, payment/mail requests, commits or pushes.
 - Acceptance criteria: Local bootstrap and targeted guest tests now pass, including corrected browser interaction checks. Preserve all security protections and existing fixtures. Detailed commands, evidence and limits are in ENGINEERING_STATE.md; this does not establish production readiness.
-- Exact next task: Review Stage 14C, then separately approve Stage 15 read-only schema reconciliation. Do not repeat installation, create another key or reinitialize data.
+- Exact next task: Stage 15 planning and configured-role activation are now recorded below; approve its bounded Stage 15A follow-up. Do not repeat installation, create another key or reinitialize data.
 
 ## Stage 14C: Language-switch investigation
 
-- Status: PASS on 2026-10-23; confirmed browser-test defect, no application-source changes.
+- Status: PASS and user-approved on 2026-10-23; confirmed browser-test defect, no application-source changes. Two-record checkpoint f0236448fb3e15b196380234ef259a57ef2b25b6 pushed and remote-verified.
 - Root cause/evidence: an immediate post-close click occurred while the modal/backdrop still covered the English link; no /en request reached the application. A too-early Close during opening was also ignored by Bootstrap's transition guard. Normal completed cleanup left no overlay. The existing /en selector link correctly updates the session and redirects to the canonical English /; category prefixes behave the same way.
 - Procedure correction: observe the settled popup, click Close normally, await hidden modal and detached backdrop, click language link normally, then await final URL and translated content. No force clicks or fixed sleep workarounds.
 - Verification: A–E desktop passed (1366x900; fresh-session E at 1280x720), A–D mobile passed (390x844). Fresh anonymous application session was verified by a cookie-free first localhost request; same browser process, no separate profile claim. Bilingual home/category popup content, locale-aware product links, placeholders and close cleanup passed. Trace: 592 local 200 responses, ten 302 responses, zero failed local responses; captured console errors/warnings empty.
 - Preservation: local DB schema/record hashes unchanged, .env/source/dependencies unchanged, original 572-file inventory unchanged. Runtime backed up; tabs/servers stopped and viewport overrides reset. Only the two permanent documents modified; no migration, seeder, Composer operation, commit or push.
 - Limits/next: external CDN, physical devices, authenticated/admin/cart/checkout/payments remain untested. Existing production-security blockers remain. Stage 15 may start only as a separately approved read-only reconciliation task.
+
+## Post-14C: Permanent engineering team workflow
+
+- Status: Initial parser/role-directed probe verified; actual named custom-role
+  activation now verified in the approved Stage 15 planning mission on 2026-10-23.
+  Team files and planning records remain subject to checkpoint approval. No Stage 15 implementation.
+- Team: main coordinator plus Laravel backend, MariaDB database, Blade/frontend,
+  independent security, QA and documentation specialists. At most three concurrent
+  subagents, no nested delegation, exact file ownership and serial shared-file
+  integration. See AGENTS.md and docs/AGENT_TEAM.md for the permanent contract.
+- Verification: initial Codex 0.145.0 and 0.163.0-alpha.10.2 isolated loaders passed;
+  the initial untrusted-layer limitation is historical. Current runtime advertises
+  seven roles and four total slots (coordinator plus maximum three subagents).
+  Actual samass_database/backend/security were invoked concurrently, completed
+  read-only, then samass_qa was invoked for independent strategy review. Host is
+  workspace-write with restricted network/user escalation support. No global
+  settings, protected agent configuration or application/database files changed.
+- Consolidated risks: missing order/payment/permission/account migration coverage,
+  unresolved offre/transaction fields, identity/ownership mismatch, insecure
+  password/payment/record-access flows and absent test DB isolation. The probe is
+  limited preparation, not completion of Stage 15 reconciliation or security repair.
+- Approval boundaries: milestone approval covers ordinary in-scope implementation
+  and safe tests. Destructive/unapproved SQL, financial/provider actions, production,
+  deployments, major architecture decisions and unapproved publication still need
+  specific human approval. No workflow setting creates technical sandbox isolation.
+- Next: review the consolidated Stage 15 plan and exact-file team checkpoint;
+  approve the bounded Stage 15A source/metadata scope rather than repeating setup.
 
 ## Stage 14: Storefront repairs
 
@@ -36,10 +63,14 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 ## Stage 15: Complete business database
 
 - Objective: Complete business database.
-- Status: Ready for separately approved read-only reconciliation, not started. Six business tables and synthetic fixtures already exist locally; Stage 14B/14C local gates passed.
-- Acceptance criteria: Reconcile every controller read/write and legacy table; design reviewed migrations, constraints/indexes, preservation and recovery tests; resolve offre and missing transaction fields.
-- Dependencies/blockers: User approval of bounded reconciliation; ownership/business-rule decisions; no wholesale SQL import. Installation, local read-only DB connection and targeted browser verification already passed.
-- Verification/commit reference: Current six migrations are present; remaining-table runtime evidence unavailable.
+- Status: Planning/source reconciliation completed within static limits on 2026-10-23 in canonical Marketplace, main/f0236448fb3e15b196380234ef259a57ef2b25b6. Implementation NOT complete. Actual database/backend/security roles returned independent read-only findings; configured QA completed strategy review (planning PASS, required corrections incorporated). No database connection, migration, seeder, runtime suite or application-source edit in this mission.
+- Source coverage: 16 literal business tables across controllers/models/Blade; six migrated, ten without coverage. role is actively queried in Blade (correcting the earlier nine-controller-table probe). Nine have proposed definitions; offre has only a produit_id lookup and is decision-blocked.
+- Proposed source implementation: nine new explicit-path migrations, suffixes 000007-000015, ordered role, vue, type_permission, user, commande, ligne_commande, transaction, permission, ligne_permission. InnoDB/signed INT IDs, nullable legacy compatibility, new money DECIMAL(18,2), source-required transaction.tel/tx_reference/message/updated_at; proposed transaction.email VARCHAR255 and fichier_preuve TEXT. Exact columns/indexes/files and primary MariaDB references are in ENGINEERING_STATE.md.
+- Integrity gates: do not rewrite the six applied migrations or run the scaffold set. Defer FKs/cascades/enums/uniqueness/NOT NULL tightening pending live orphan/duplicate/type/ownership/retention decisions. PayPal payer_id is not a unique payment event; multiple attempts per order must remain possible. Schema-only compatibility cannot certify authorization, historical snapshots, currency arithmetic or replay safety.
+- Security/business blockers: ownership-free reset/MD5, incomplete authorization, browser-trusted payment data, TLS disabled, repeatable finalization; fou_id/client_id and user/users/client identity mappings; role 1/default grants; currency/minor units/rounding; order/payment/fulfillment states; immutable customer/item/vendor/price snapshots; seller granularity and offre lifecycle. Keep customer/payment operations unenabled; added tables can activate unsafe routes.
+- Test/preservation strategy: dedicated phpunit.stage15.xml/bootstrap and pure guard rejection tests proving zero bootstrap/connection/migration/teardown calls. Reject samassmarketdb/unapproved targets, cached config/APP_CONFIG_CACHE, URLs, replicas and connection overrides before bootstrap; recheck actual target before writes. No reset traits. PHP 8.4 lint, actual signed types/precision/indexes, explicit-path clean install/synthetic upgrade preservation, optional transaction fields/long values, repeat/no-op/conflict/partial-DDL/ledger recovery and verified restore. Only approved constraints may be asserted; compatibility permits negative/orphan/duplicate business values pending later rules. Stock phpunit.xml does not isolate the DB and stays unchanged; cart/admin GETs can write and are excluded.
+- Evidence limits: last live counts/hashes are historical Stage 14C; no current metadata/count verification or test execution claimed. Planning docs and custom-role invocation evidence are current; no new implementation commit reference exists yet. QA closeout/checkpoint evidence is in ENGINEERING_STATE.md.
+- Exact next milestone requiring approval: Stage 15A, read-only metadata/digest comparison on 127.0.0.1:3306/samassmarketdb plus source-only authoring of the nine migration files and isolated test harness after accepting listed schema choices. No DB creation/migrations/writes or business-source changes. Separately approve disposable database creation/write/restore/teardown; only after successful rehearsal consider exact preserved-local migration paths and backup approval. offre remains unfinished until an authoritative decision.
 
 ## Stage 16: Secure authentication
 
@@ -163,4 +194,4 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 
 ## Exact next approved-scope candidate
 
-Review Stage 14C, then approve Stage 15 read-only reconciliation of every controller/model table and column against existing schema and the sanitized legacy dictionary, followed by a proposed migration/ownership plan. No database writes, imports, migrations, seeders or implicit implementation authorization in that initial reconciliation. Do not repeat bootstrap or change the working language selector. Update this roadmap and engineering state together after every authorized implementation task.
+Approve Stage 15A as defined above: read-only local metadata/digest verification and source-only nine-table migration/test-harness authoring, with the explicit precision/width/nullability/index choices accepted. No database writes, imports, seeders, account/payment repairs or execution authorization. Do not invent offre or merge identities/owners. Before any later database write, approve the named disposable target and backup/restore rehearsal, then separately review the exact preserved-local migration operation. Do not repeat bootstrap or change the working language selector. Update this roadmap and engineering state together after every authorized development task.

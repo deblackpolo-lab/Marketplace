@@ -10,6 +10,13 @@ Canonical repository: https://github.com/deblackpolo-lab/Marketplace (private). 
 
 Publication status: Stage 14A source publication VERIFIED on 2026-10-23. Initial clean source commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed normally to private origin/main (exit 0). Git remote SHA and authenticated GitHub API content checks matched AGENTS.md, this handoff, the roadmap and README. A documentation-only follow-up records this evidence; use git rev-parse HEAD / origin/main for the latest exact documentation commit.
 
+Latest approved checkpoint: Stage 14C was accepted by the user. The two Stage 14B/14C
+records alone were secret-scanned, staged/reviewed and committed as
+f0236448fb3e15b196380234ef259a57ef2b25b6 (docs: record verified Stage 14B and 14C results).
+Normal push exited 0 and remote main matched that SHA. Team workflow/configuration
+and Stage 15 planning records below are newer documentation/configuration work;
+inspect Git status/log for their separately reviewed checkpoint/publication state.
+
 ## Stack and local requirements
 
 - Windows; standalone PHP 8.4.27 at C:\php84\php.exe, x64 NTS; Composer 2.10.3. Keep XAMPP unchanged. No Docker, Podman, WSL, or VMs.
@@ -22,7 +29,7 @@ Publication status: Stage 14A source publication VERIFIED on 2026-10-23. Initial
 
 Stage 14 completed and reported before this migration task, despite the Stage 14A prompt's older Stage 13 summary. Actual newer source includes its six-file storefront repair plus new similaire migration and local SVG/JavaScript assets. Do not repeat Stage 14 repairs as if unfinished.
 
-Historical Stage 1–14 evidence belongs to the original workspace. Stages 14B/14C now supply canonical-workspace installation, console, anonymous HTTP and targeted real-browser evidence at main/f09b108b9f53f938e4801bad5276464f039567ce. Stage 14B's browser blocker is resolved by Stage 14C: the previous procedure clicked during asynchronous Bootstrap modal transitions. Correctly synchronized tests pass without application-source changes. Stage 14B and Stage 14C are PASS within their bounded local acceptance scopes, awaiting human review; this is not production readiness. The ignored local .env, vendor and generated manifests/views exist here; no customer uploads or database copy were imported. The README's initial clean-workspace warning describes the pre-bootstrap snapshot; current evidence and limits are recorded here.
+Historical Stage 1–14 evidence belongs to the original workspace. Stages 14B/14C supply canonical-workspace installation, console, anonymous HTTP and targeted real-browser evidence originally at main/f09b108b9f53f938e4801bad5276464f039567ce, now documented in approved checkpoint f0236448fb3e15b196380234ef259a57ef2b25b6. Stage 14B's browser blocker is resolved by Stage 14C: the previous procedure clicked during asynchronous Bootstrap modal transitions. Correctly synchronized tests pass without application-source changes. Stage 14B and Stage 14C are PASS and user-approved within their bounded local acceptance scopes; this is not production readiness. The ignored local .env, vendor and generated manifests/views exist here; no customer uploads or database copy were imported. The README's initial clean-workspace warning describes the pre-bootstrap snapshot; current evidence and limits are recorded here.
 
 ## Progress and original local checkpoints
 
@@ -45,6 +52,8 @@ Historical Stage 1–14 evidence belongs to the original workspace. Stages 14B/1
 | 14A | Clean private GitHub source snapshot published and remote-verified; permanent instructions, state and roadmap established. Clean-workspace runtime remains pending. |
 | 14B | Initially PARTIAL after an English browser-switch timeout; canonical installation/console/DB/HTTP checks passed. Final status PASS with Stage 14C's corrected browser procedure and regression evidence. |
 | 14C | PASS: reproduced the modal-transition test race, verified all five corrected desktop scenarios plus four mobile scenarios, bilingual popups and locale-aware links. No application repair required. |
+| Post-14C team setup | Approved 14B/14C records committed/pushed as f023644. Initial parser/loader and role-directed probes passed; the original native-activation limitation is historical. Current configured-role invocation evidence is recorded in the Stage 15 planning section below. |
+| Stage 15 planning | User-approved static schema reconciliation in canonical Marketplace on 2026-10-23. Ten source-referenced missing tables identified, nine with a proposed definition and offre unresolved. Implementation, database metadata revalidation and migration execution remain pending. |
 
 Original local checkpoints: bce145d2e3195b638b7f10f16e1d1987a5ce43ea (six dependency/bootstrap files) and e5406b5f6eb1291ab35fa9021e2eb93af939bc7a (five migrations and seeder). Stage 14 repairs were uncommitted in the original folder and are included here. The original repository/history is preserved locally and must never be pushed to this canonical repository.
 
@@ -99,9 +108,22 @@ General marketplace, bilingual English/French, Laravel/Blade preservation, Windo
 
 ## Exact next task and resuming work
 
-Stage 14C resolves Stage 14B's browser blocker; both local acceptance scopes are PASS, awaiting review. No application-source repair was required. Preserve the explicit English switch links and wait for modal transitions in browser tests; do not repeat installation, key generation, schema creation or fixtures.
+Stage 14C resolves Stage 14B's browser blocker; both local acceptance scopes are PASS and user-approved, with records committed/pushed as f0236448fb3e15b196380234ef259a57ef2b25b6. No application-source repair was required. Preserve the explicit English switch links and wait for modal transitions in browser tests; do not repeat installation, key generation, schema creation or fixtures.
 
-The smallest next task, after separate user approval, is Stage 15 read-only reconciliation of controller/model table and column usage against the seven existing local tables and the sanitized legacy dictionary, producing a reviewed migration/ownership plan. Do not import SQL, migrate, seed or change data during that first reconciliation task. Stage 15 has not begun; this handoff grants no database-write authorization.
+The user approved Stage 15 planning and actual configured-agent invocation on
+2026-10-23. Current activation and the reviewed proposal are recorded below;
+earlier trust/activation limitations describe the initial setup session only.
+Seven custom role names are available in this session, with three subagent slots
+in addition to the coordinator. Global Codex settings remain unchanged.
+
+Exact next proposed milestone: Stage 15A, approved local read-only metadata
+comparison and source-only migration/test-harness authoring for the nine defined
+tables. First approve the exact metadata target (127.0.0.1:3306, samassmarketdb),
+the proposed column/width/precision/nullability choices below, and the file scope.
+No migration execution, test database creation, seeding, imports, authentication,
+payments or existing-data conversion is included. offre remains a separate decision
+gate. Disposable-database writes and later preserved-local-database migrations
+each require their own target-specific approval and recovery evidence.
 
 New Codex/ChatGPT sessions: read AGENTS.md, this file and PRODUCTION_ROADMAP.md; inspect main/HEAD/status/current files; establish which workspace has actual runtime evidence; state the next bounded task and obtain any required operation-specific authorization. There is no .env or vendor in GitHub, so clone alone is not a runnable installation.
 
@@ -112,6 +134,344 @@ New Codex/ChatGPT sessions: read AGENTS.md, this file and PRODUCTION_ROADMAP.md;
 - 2026-10-23: Stage 14A verified target private/empty and existing Git push permission. Connected GitHub app could not see it; Git's credential-backed API lookup succeeded without printing credentials. Fresh snapshot preparation and permanent documentation started.
 - 2026-10-23: Stage 14B canonical bootstrap executed at main/f09b108b9f53f938e4801bad5276464f039567ce; partial browser acceptance and preservation evidence recorded below. Only the two handoff/roadmap documents changed among tracked files; no commit or push.
 - 2026-10-23: Stage 14C reproduced the browser-test timing defect and completed desktop/mobile regression checks without modifying source. Stage 14B's final local acceptance status becomes PASS; Stage 15 remains unstarted and requires approval.
+- 2026-10-23: User approved Stage 14C and requested permanent multi-agent development. Committed/pushed only its two approved records as f0236448fb3e15b196380234ef259a57ef2b25b6. Configured project roles/workflow, validated installed loaders and collected three independent read-only probes; new setup remains uncommitted for review.
+
+## Post-14C engineering team setup and probe
+
+The complete durable contract, inventory, ownership table, activation instructions,
+official references and source-backed probe findings are in docs/AGENT_TEAM.md.
+The coordinator owns shared files, delegates only independent bounded work to at
+most three concurrent subagents, integrates/reviews/tests ordinary in-scope changes,
+and returns one consolidated milestone report. Human approval remains necessary
+for destructive/unapproved database execution, financial/provider operations,
+production access, deployments/public exposure, major architecture/business
+decisions and publication not already authorized. Role instructions are not OS
+sandboxes and cannot override host policy.
+
+Verified installation: running Codex 0.163.0-alpha.10.2, separate PATH CLI 0.145.0,
+Windows package 26.1013.4894.0. No personal custom-agent directory or project agent
+configuration existed initially. Reused useful ECC/superpowers/Laravel skill
+responsibilities; avoided PostgreSQL-specific and unsupported model assumptions.
+Seven project role files plus .codex/config.toml parse. Strict config/read in an
+isolated validation home loaded all seven registrations, coordinator instructions
+and cap three in both binaries (exit 0). At that initial validation, real unchanged
+user configuration reported the canonical project untrusted and skipped its layer.
+That activation limitation is historical; current invocation evidence follows below.
+
+Actual collaboration test: samass_database_probe, samass_security_probe and
+samass_backend_qa_probe independently read canonical project/role instructions,
+inspected relevant source and returned completed reports. All three finished;
+no delegated file edits/conflicts, SQL/database connections, application bootstrap,
+tests, installs or provider requests occurred. Coordinator spot-checks agreed:
+nine source-referenced tables lack migration coverage; transaction fields and
+offre need reconciliation; fou_id/client_id and user/users identity remain distinct;
+critical password-reset/payment/ownership defects affect schema decisions; scaffold
+tests do not enforce database isolation. RefreshDatabase is imported but unused,
+so the present example test must not be described as automatically resetting data.
+This bounded probe is not the complete Stage 15 matrix or implementation.
+
+Remaining gates at that initial probe: review/uncommitted setup publication approval,
+canonical workspace trust/fresh-session activation, separately approved Stage 15 scope, authoritative
+identity/ownership/currency/state/deletion decisions, and safe isolated database
+test infrastructure before later write tests. Production security blockers remain.
+No business code, .env, dependency manifests, original backup or database records
+were modified. No application test suite or new DB checksum run is claimed here;
+preservation evidence is file hashing plus no application/DB execution in this task.
+
+## Stage 15 planning and configured-agent activation (2026-10-23 UTC)
+
+### Scope, workspace and evidence
+
+User authorization covers read-only application/database planning, actual custom
+agent reviews and documentation updates. It does not authorize application edits
+or database operations. Baseline: C:\Users\Nana Kwadwo\Documents\Marketplace,
+main, HEAD f0236448fb3e15b196380234ef259a57ef2b25b6. Initial changes were modified
+AGENTS.md/state/roadmap and untracked AGENT_TEAM.md plus eight .codex TOML files.
+All were retained. A SHA-256 baseline covers 342 tracked/untracked source/team files.
+
+The host now declares workspace-write permissions, restricted network access and
+user-reviewed escalation support; .git and .codex have read-only protection in the
+managed permission profile. The literal approval_policy/reviewer fields were not
+independently returned by a runtime-config API; do not misreport them as queried.
+The active role registry exposes all seven samass_* roles. Project max_threads=3
+agrees with four total runtime slots including the coordinator. No nested agents.
+
+Actual invocations selected the named role through agent_type, not a generic agent
+with a specialist label: /root/stage15_database used samass_database,
+/root/stage15_backend used samass_backend, and /root/stage15_security used
+samass_security concurrently. samass_qa reviews the reconciled strategy after those
+three finish. Frontend/docs/coordinator roles are advertised but are not claimed
+individually invocation-tested. Specialists have no write ownership in this mission.
+
+Team setup review: config contains role registrations, feature enablement and
+instructions only; seven role files preserve inherited host authority and forbid
+nested delegation. No executable hook, credential value, provider/MCP/model or
+sandbox/approval override was observed in the proposed checkpoint files. Local
+.git/hooks contains sample files only (zero active files), and effective
+core.hooksPath is unset. This is a bounded file review, not an audit of all host software.
+
+### Reconciled source/schema coverage
+
+Six business migrations cover information, categorie, client, produit, seller and
+similaire. The historical local database additionally has migrations (six entries).
+Counts last verified in Stage 14C: information 1, categorie 3, produit 3,
+client/seller/similaire 0. No connection or fresh metadata/count/hash check was made
+in this mission; current live schema remains to be compared with this proposal.
+All six existing migration files and three scaffold migrations remain unchanged.
+
+Complete app/model/Blade inspection identifies 16 literal business table names.
+Ten lack business migration coverage: commande, ligne_commande, transaction, user,
+role, permission, ligne_permission, vue, type_permission and offre. The earlier
+nine-table probe omitted template queries of role: permission.blade.php:40,
+modifier_permission.blade.php:102 and permissions.blade.php:102 under
+resources/views/parametre. Nine missing tables have dictionary definitions; offre
+has only an existence lookup on produit_id (AuthentificationController.php:831).
+Do not invent an offre stub, columns, owner, default state or lifecycle.
+
+| Existing table | Source responsibilities / preserved differences |
+| --- | --- |
+| information | Shared view data and InfoController CRUD; nullable strings/TEXT from migration 000001. |
+| categorie | Category CRUD, product joins, en/fr label lookups; migration 000002. |
+| client | Customer/vendor identity, contacts, credentials and notifications; profil/profile are distinct; roles is signed INT default 1, not an approved role mapping. Migration 000003 includes photo. |
+| produit | Catalogue/CRUD, category, price, publication, stock-like flags and dates; fou_id and client_id have inconsistent ownership use and both remain. Migration 000004 has DECIMAL(18,2), TEXT descriptions and signed nullable references. |
+| seller | Sales counters using produit_id/qte_vendu/commande_id, not seller accounts. Product aggregate versus order-specific meaning is unresolved. Migration 000005. |
+| similaire | Product media img/typefichier and produit_id, migration 000006. |
+
+Scaffold App\\User defaults to users, separate from custom singular user admin
+queries and client customer/vendor queries. Scaffold users uses unsigned BIGINT;
+do not join or merge it with signed legacy IDs. App\\Models\\Permission uses static
+DB calls to vue/type_permission/ligne_permission; it is not evidence of an active
+plural permissions-table workflow. Keep users/password_resets/failed_jobs scaffold
+migrations outside the future explicit business-path execution allowlist.
+No dynamic table names or Eloquent relationship methods were found in the inspected
+application; locale-dependent libelle/designation/description aliases are not extra
+physical columns. mes_pub.blade.php:95 expects designation without a matching alias;
+this is a later application mismatch, not a reason to add produit.designation.
+The API token guard has no scaffold api_token column; decide its intended identity
+contract in Stage 16 rather than silently adding another Stage 15 business column.
+
+### Proposed nine-table compatibility schema, pending approval
+
+Every defined new table: InnoDB; id SIGNED INT NOT NULL AUTO_INCREMENT PRIMARY KEY.
+All other columns below are NULL DEFAULT NULL, without automatic state values or
+timestamps. I = SIGNED INT, Vn = VARCHAR(n), D = DECIMAL(18,2). Match actual approved
+server charset/collation after metadata comparison. Exact singular names matter.
+These are proposed definitions, not claims of existing constraints or live schema.
+
+| Table | Proposed columns in addition to id |
+| --- | --- |
+| role | lib V255 |
+| vue | lib V255 |
+| type_permission | lib V255 |
+| user | login V255, password V255, role V255, nom_user V255, prenom V255, sexe V255, adresse V255, photo V255, tel V255 |
+| commande | reference V255, client_id I, etat V100, etat1 V100, datecmde DATE, montant D |
+| ligne_commande | commande_id I, produit_id I, client_id I, qte I, etat V100, somligne D, etat1 V100 |
+| transaction | commande_id I, client_id I, montant D, datecmde DATE, stripe_id V255, email V255, status V50, nom V255, datepaie DATE, heurepaie TIME, payment V255, paypal_id V255, fichier_preuve TEXT, zelle_id V255, tel V100, tx_reference V255, message TEXT, updated_at DATETIME |
+| permission | role_id I |
+| ligne_permission | permission_id I, vue_id I, role_id I, typepermission_id I |
+
+Explicit proposed deviations from the dictionary: new monetary columns use exact
+DECIMAL(18,2) instead of DOUBLE, matching produit.prix without deciding currency;
+transaction.email widens 100 to 255 to match client.email; fichier_preuve widens
+255 to TEXT because PaymentController.php:284/:388 writes JSON-encoded paths.
+tel/tx_reference/message/updated_at are required by current payment writes
+(PaymentController.php:34-75/:155-166) but absent from the dictionary. DATETIME NULL
+accepts now() without inventing created_at or automatic timestamp behavior. These
+choices require implementation approval; no existing values are converted.
+
+Nullable compatibility is deliberate: the new-cart line insert omits etat1
+(ProduitController.php:693), unlike the existing-cart insert (:652). Parent montant
+is not reliably populated at creation. Do not invent defaults to mask the mismatch.
+The resulting compatibility schema is insufficient for secure checkout acceptance.
+
+### Execution order, indexes and deferred constraints
+
+Future files under database/migrations, in this explicit order (names reserved as
+proposals only; verify no collision before authoring):
+
+1. 2026_10_23_000007_create_role_table.php
+2. 2026_10_23_000008_create_vue_table.php
+3. 2026_10_23_000009_create_type_permission_table.php
+4. 2026_10_23_000010_create_user_table.php
+5. 2026_10_23_000011_create_commande_table.php
+6. 2026_10_23_000012_create_ligne_commande_table.php
+7. 2026_10_23_000013_create_transaction_table.php
+8. 2026_10_23_000014_create_permission_table.php
+9. 2026_10_23_000015_create_ligne_permission_table.php
+
+The six existing business migrations precede these on an empty disposable target;
+an existing six-table target receives only the nine approved pending paths.
+user.role remains a string with no inferred FK. Ordering is parent-before-dependent
+preparation, not a claim that new FKs are already authorized. offre is excluded.
+
+| Table | Proposed initial nonunique indexes and query justification |
+| --- | --- |
+| commande | (client_id,etat) active cart/client history; etat1 fulfillment lookup. |
+| ligne_commande | (commande_id,client_id,produit_id) order/duplicate lookup; (client_id,etat) cart listing; produit_id deletion guard. |
+| transaction | commande_id attempt/order lookup; (client_id,status,id) client payment history; status admin summaries; tx_reference callbacks/polling. |
+| user | login custom admin lookup. |
+| vue / type_permission | lib authorization-name lookup. role needs its primary key only for confirmed current queries. |
+| permission | role_id permission-header lookup. |
+| ligne_permission | permission_id header child lookup; (role_id,vue_id,typepermission_id) authorization lookup. |
+
+Foreign keys, cascades, enums, additional NOT NULL/CHECK constraints and uniqueness
+remain decision-gated. Signed FK types must match parent size/sign; no default
+foreignId/unsigned-BIGINT substitution. Do not silently add duplicate standalone
+indexes already covered by a composite prefix. Additional provider/reference
+indexes require actual lookup evidence. Monetary/quantity positivity, role/header
+consistency, one-active-cart, unique order lines/grants/logins/emails/references and
+seller aggregation need explicit rules plus duplicate/orphan checks first.
+paypal_id stores payer_id (PaymentController.php:412), not a unique payment event.
+Nonunique tx_reference lookup is compatibility only; it supplies no replay safety.
+
+### Security and business decisions before enablement
+
+- Critical: ownership-free MD5 reset (AuthentificationController.php:69-80), custom
+  sessions/weak identity separation, incomplete record ownership and permission
+  enforcement remain blockers. No accounts, credentials, role seeds or default
+  grants are created. Permission::can dereferences missing lookup rows; empty
+  tables do not constitute deny-by-default authorization.
+- Critical: request-supplied amounts/customer/order IDs, browser-supplied PayPal
+  status, unsigned callback assumptions, repeatable GET finalization and disabled
+  PayGate TLS verification remain (PaymentController.php:25-62/:151/:400/:554/:718).
+  Schema additions can make currently table-blocked unsafe paths usable. Keep the
+  application local and customer/payment operations unenabled until Stages 16/17/
+  20/21 are separately repaired and verified; schema tests must bypass these flows.
+- Financial history: lines only preserve qte/somligne; invoice product names and
+  dispatch vendor/current price come from mutable produit (facture_commande.blade.php:
+  171-183; PaymentController.php:656-674; app/Mail/CommandeVendeur.php:29). Approve
+  immutable item/price/vendor/customer/currency snapshot and retention contracts
+  before checkout. Do not claim the compatibility schema supplies a financial ledger.
+- Currency: UI uses FCFA, Stripe hardcodes xaf and multiplies by 100, while PayPal
+  sends the labelled input unchanged as USD (payment-paypal.blade.php:51/:109-110).
+  No current conversion was found. Prior wording about USD conversion is not
+  verified conversion behavior. Decide currency, minor units, rounding and exchange
+  policy before payments or money constraints/backfills.
+- Ownership: product creation/dispatch uses fou_id and client.profil=Vendeur;
+  publications use client_id (AuthentificationController.php:815). Decide authority
+  without merging fields or assigning current ownerless fixtures. Preserve profil,
+  profile, client.roles, user.role and users until identity migration is approved.
+- Lifecycle: separate payment attempts, verified provider events, order fulfillment,
+  stock/reservations and immutable transition history. Event identity uniqueness,
+  collision-safe transaction references, atomic locked finalization and retry-safe
+  sales updates are required before payments; table names/columns for that later
+  architecture are intentionally not invented in this compatibility plan.
+- Integrity: order/permission inserts recover the last matching ID instead of the
+  inserted ID (ProduitController.php:686-688; PermissionController.php:97). Permission
+  deletion removes parent before children (:226-228); RESTRICT would reject it.
+  Repair atomically in later approved code work; never choose cascade to hide it.
+  Decide financial retention/deletion/anonymization before enforcing relationships.
+- offre: obtain authoritative schema/lifecycle or explicitly approve retirement
+  after impact review. Until then full Stage 15 remains unfinished.
+
+### Preservation, testing and recovery contract
+
+Before any future connection, approve the exact loopback MariaDB target and
+metadata/digest operations. Verify actual server/database identity, version, port,
+SQL mode, charset/collation, engine, migration ledger, columns/indexes/constraints,
+row counts and deterministic ordered digests. Hold credentials in memory; output
+only metadata/counts/digests, never rows or connection secrets. Stop on unexpected
+existing tables or mismatches; do not use hasTable to accept incompatible schemas.
+
+Before preserved-local writes, separately authorize a complete outside-Git backup
+of schema/data/migration ledger and restoration into an explicitly named distinct
+disposable database. Verify restored metadata/count/digest equivalence. Approve
+that target's create/write/restore/teardown operations explicitly; a proposed test
+name is not authorization to create it. samassmarketdb and the original project
+must never be disposable targets. No LocalStorefrontSeeder rerun or raw SQL import.
+
+Future test files proposed for Stage 15A: tests/Support/Stage15DatabaseGuard.php,
+tests/Unit/Stage15DatabaseGuardTest.php, tests/Unit/Stage15MigrationDefinitionTest.php,
+tests/Feature/Stage15MigrationTest.php, tests/stage15-bootstrap.php and a dedicated
+phpunit.stage15.xml. The coordinator owns test config/bootstrap integration. Keep
+the stock suite out of the migration test allowlist; do not weaken its protections.
+The guard must run before application bootstrap, reject the preserved
+database/unapproved host/port/URL/socket/prefix/replicas and require explicit approved
+test-target identity. Reject cached application configuration (including alternate
+APP_CONFIG_CACHE paths) before bootstrap, and reject DATABASE_URL/DB_URL,
+environment/config disagreement and migration/alternate-connection overrides. Do
+not clear caches to make tests pass. Laravel may skip .env
+when cached config exists. Validate the resolved runtime connection configuration
+again before connecting, and actual selected server/database identity before DDL;
+repeat validation whenever connection selection/configuration changes.
+Pure guard tests must assert unsafe inputs cause zero bootstrap, connection and
+migration/teardown calls; rejecting after those side effects is a failure. APP_ENV=testing
+alone is insufficient. Existing phpunit.xml:
+24-25 comments out database overrides; RefreshDatabase is imported but unused in
+Feature/ExampleTest. No stock suite, migrate-all or destructive reset trait is run.
+
+Required future evidence: PHP 8.4 lint; actual MariaDB signed-ID/precision/nullability/
+index assertions; clean six-plus-nine explicit-path deployment; synthetic six-table
+upgrade preservation; approved column read/write coverage; oversized email/path/
+UTF-8 and DECIMAL boundary/overflow tests; retry/no-pending behavior; injected
+partial-DDL/ledger failure and recovery; approved constraint negative cases; verified
+backup restore. Synthetic test data only, no provider/mail/HTTP financial execution.
+The initial schema does not reject all negative quantities/money, duplicate
+business keys or orphan references. Test that approved compatibility behavior
+honestly; negative constraint assertions apply only to actual approved constraints
+(primary keys, signed range, strict-mode overflow). New business constraints need
+separate approved rules and tests. No stock phpunit.xml/CreatesApplication change
+is included in the dedicated-harness allowlist. Prefer installed migration
+components without application-provider bootstrap; review any necessary shared
+bootstrap change separately if that isolation cannot be achieved.
+Cart GET updates commande.montant (liste_cart.blade.php:160); admin product GET
+updates dateent/statent (produit/liste.blade.php:101). Exclude these from
+read-only HTTP checks. Preserve runtime sessions before any separately approved
+guest browser regression, bind 127.0.0.1 and stop servers afterward.
+
+MariaDB CREATE/ALTER can commit implicitly, so a transaction wrapper cannot undo a
+failed schema batch. Record each completed DDL and ledger entry, stop on first
+failure, inspect before forward repair, and restore only under the exact approved
+recovery plan. Never broadly roll back the existing six-table/scaffold migrations;
+their down methods drop tables. Disposable rollback/drop tests require explicit
+target approval and must prove existing fixtures/ledger are untouched.
+
+Primary references checked for planning on 2026-10-23:
+[MariaDB implicit commits](https://mariadb.com/docs/server/reference/sql-statements/transactions/sql-statements-that-cause-an-implicit-commit),
+[foreign-key requirements](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys),
+and [exact versus floating money storage](https://mariadb.com/docs/server/mariadb-quickstart-guides/database-applications/database-design).
+Installed Laravel Blueprint.php:921 confirms signed integer defaults; do not copy
+PostgreSQL concurrent-index syntax or newer MariaDB online-DDL guarantees to 10.4.
+
+### Mission closeout and next authorization
+
+All four configured specialists completed. samass_qa's independent static review
+is PASS for the bounded planning strategy with the guard/configuration/constraint
+corrections above incorporated; it is not runtime acceptance. Its five read-only
+inspection commands exited 0, and it executed no PHPUnit assertion. The initial
+three specialists likewise executed no application/database tests. Coordinator
+spot-checks confirmed role queries, cart insert optionality, parent-first permission
+deletes, payment field writes, financial-history joins and installed signed-integer
+definitions. Corrected incidental search/patch quoting/context failures did not
+change application files or execute application/database code.
+
+The coordinator changed only ENGINEERING_STATE.md, PRODUCTION_ROADMAP.md and the
+current/historical activation wording in AGENT_TEAM.md. Rehashing the 342-file
+baseline found 339 byte-identical files, only those three documents changed, and
+no added/missing files. Existing AGENTS.md and all eight .codex files are preserved.
+The proposed checkpoint is exactly these twelve
+team/instruction/documentation files; no application/dependency/runtime/data file
+belongs to it. A bounded credential-shape/trailing-whitespace scan found zero
+matches; Git diff whitespace checks passed. Final byte-preservation and staged
+review results belong to the approved checkpoint verification, not to a claimed
+database checksum. No test server was started and no process needs cleanup.
+
+Stage 15 planning is complete within source-only limits. Stage 15 implementation
+remains NOT COMPLETE, including unresolved offre and missing live metadata checks.
+Baseline commit is f0236448fb3e15b196380234ef259a57ef2b25b6; any later configuration/
+documentation checkpoint is identified by Git log/final report. Commit/push must
+use the normal protected-Git user approval flow; no bypass/global config changes.
+
+Exact requested Stage 15A approval: read-only metadata/count/deterministic-digest
+comparison on local MariaDB 127.0.0.1:3306/samassmarketdb and source authoring of
+the nine migration files plus six dedicated test/config/guard files listed above,
+with coordinator documentation updates. Accept the proposed new DECIMAL(18,2),
+email V255/proof TEXT, NULL optionality and nonunique indexes as compatibility
+choices, not a secure business model. Guard/lint/source-only tests may run without
+DB access. No DB writes, database creation, application/auth/payment edits, providers
+or business enablement are covered. Later disposable testing needs its exact
+database name/operations approved; preserved-local migration/backup/recovery needs
+another explicit operation approval after successful disposable evidence.
 
 ## Stage 14B canonical execution evidence (2026-10-23 UTC)
 
