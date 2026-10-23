@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage15-bootstrap.php"
+         cacheResult="false"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true">
+    <!-- Deliberately no directory discovery, application bootstrap or DB suite. -->
+    <testsuites>
+        <testsuite name="Stage15Pure">
+            <file>tests/Unit/Stage15DatabaseGuardTest.php</file>
+            <file>tests/Unit/Stage15MigrationDefinitionTest.php</file>
+        </testsuite>
+    </testsuites>
+    <php>
+        <!-- Ambient opt-in cannot turn this default command into a DB run. -->
+        <env name="STAGE15_MODE" value="pure" force="true"/>
+    </php>
+</phpunit>

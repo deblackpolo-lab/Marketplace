@@ -17,6 +17,11 @@ Normal push exited 0 and remote main matched that SHA. Team workflow/configurati
 and Stage 15 planning records below are newer documentation/configuration work;
 inspect Git status/log for their separately reviewed checkpoint/publication state.
 
+Stage 15 planning/team checkpoint e372d80af12e67e9fad24ab9076dfe3cad857289 was
+committed and pushed through the prior reviewed permission flow. Stage 15A below
+starts from that clean main baseline. Its source/test/documentation changes are
+uncommitted; the current user expressly prohibits commit/push without new approval.
+
 ## Stack and local requirements
 
 - Windows; standalone PHP 8.4.27 at C:\php84\php.exe, x64 NTS; Composer 2.10.3. Keep XAMPP unchanged. No Docker, Podman, WSL, or VMs.
@@ -54,6 +59,7 @@ Historical Stage 1–14 evidence belongs to the original workspace. Stages 14B/1
 | 14C | PASS: reproduced the modal-transition test race, verified all five corrected desktop scenarios plus four mobile scenarios, bilingual popups and locale-aware links. No application repair required. |
 | Post-14C team setup | Approved 14B/14C records committed/pushed as f023644. Initial parser/loader and role-directed probes passed; the original native-activation limitation is historical. Current configured-role invocation evidence is recorded in the Stage 15 planning section below. |
 | Stage 15 planning | User-approved static schema reconciliation in canonical Marketplace on 2026-10-23. Ten source-referenced missing tables identified, nine with a proposed definition and offre unresolved. Implementation, database metadata revalidation and migration execution remain pending. |
+| Stage 15A | PASS for approved source/test preparation on 2026-10-23 at main/e372d80. Nine new migration files and six dedicated guard/test/config files authored. Coordinator pure suite: 147 tests, 1,905 assertions PASS; 14 new PHP files lint and PHPUnit XSD PASS. Two approved read-only database snapshots match. No migration execution or database-changing tests; Stage 15B remains unauthorized. |
 
 Original local checkpoints: bce145d2e3195b638b7f10f16e1d1987a5ce43ea (six dependency/bootstrap files) and e5406b5f6eb1291ab35fa9021e2eb93af939bc7a (five migrations and seeder). Stage 14 repairs were uncommitted in the original folder and are included here. The original repository/history is preserved locally and must never be pushed to this canonical repository.
 
@@ -116,14 +122,17 @@ earlier trust/activation limitations describe the initial setup session only.
 Seven custom role names are available in this session, with three subagent slots
 in addition to the coordinator. Global Codex settings remain unchanged.
 
-Exact next proposed milestone: Stage 15A, approved local read-only metadata
-comparison and source-only migration/test-harness authoring for the nine defined
-tables. First approve the exact metadata target (127.0.0.1:3306, samassmarketdb),
-the proposed column/width/precision/nullability choices below, and the file scope.
-No migration execution, test database creation, seeding, imports, authentication,
-payments or existing-data conversion is included. offre remains a separate decision
-gate. Disposable-database writes and later preserved-local-database migrations
-each require their own target-specific approval and recovery evidence.
+Stage 15A source/test preparation and local read-only metadata verification are
+complete within the limits below. Exact next task: review its 17-file change set,
+then approve Stage 15B's named disposable MariaDB target, strict-session setup and
+backup/restore/rehearsal operations. A proposed name is
+samass_stage15_test_stage15b on 127.0.0.1:3306; it has NOT been created or inspected.
+No current samassmarketdb write or migration is included. Its preserved baseline
+must remain outside disposable testing. Current server defaults are non-strict;
+creating another database alone will not satisfy the harness's strict-mode gate.
+Resolve the approved isolated session/server setup before any future execution.
+offre and security/business enablement remain separate gates. Commit/push requires
+separate explicit user approval regardless of the host's Full Access setting.
 
 New Codex/ChatGPT sessions: read AGENTS.md, this file and PRODUCTION_ROADMAP.md; inspect main/HEAD/status/current files; establish which workspace has actual runtime evidence; state the next bounded task and obtain any required operation-specific authorization. There is no .env or vendor in GitHub, so clone alone is not a runnable installation.
 
@@ -250,7 +259,7 @@ this is a later application mismatch, not a reason to add produit.designation.
 The API token guard has no scaffold api_token column; decide its intended identity
 contract in Stage 16 rather than silently adding another Stage 15 business column.
 
-### Proposed nine-table compatibility schema, pending approval
+### Nine-table compatibility schema approved for Stage 15A source authoring
 
 Every defined new table: InnoDB; id SIGNED INT NOT NULL AUTO_INCREMENT PRIMARY KEY.
 All other columns below are NULL DEFAULT NULL, without automatic state values or
@@ -472,6 +481,202 @@ DB access. No DB writes, database creation, application/auth/payment edits, prov
 or business enablement are covered. Later disposable testing needs its exact
 database name/operations approved; preserved-local migration/backup/recovery needs
 another explicit operation approval after successful disposable evidence.
+
+## Stage 15A database foundation source implementation (2026-10-23 UTC)
+
+### Authorization, baseline and actual team
+
+User approved the exact nine-table plan and six-file safeguards, allowed coordinator
+SELECT/metadata checks only on 127.0.0.1:3306/samassmarketdb, and prohibited migration
+execution, database/business writes, database creation/deletion, provider/production
+access, application/auth/payment changes, dependency changes and unapproved Git
+publication. The initial permissions-only stop made no file changes. The owner then
+explicitly accepted danger-full-access/approval_policy=never for local Stage 15A;
+this supersedes the earlier restricted-session prerequisite and is not a failure.
+Full Access does not expand task authorization. No global/agent settings changed.
+Prior workspace-write statements above are historical planning-session evidence.
+
+Canonical workspace: C:\Users\Nana Kwadwo\Documents\Marketplace. Branch main,
+HEAD e372d80af12e67e9fad24ab9076dfe3cad857289, initially clean/staged-empty.
+Re-read AGENTS.md and the three project records plus role/config/source/test files.
+Used the existing actual configured-role agents, with no model overrides/children:
+
+| Actual agent | Stage 15A responsibility / result |
+| --- | --- |
+| /root/stage15_database (samass_database) | Sole author of nine new migrations; 9/9 PHP 8.4 lint PASS; exact approved schema/index contract. |
+| /root/stage15_backend (samass_backend) | Independent read-only source/controller/model/route/Blade comparison against all nine actual migrations: PASS, no discrepancy. |
+| /root/stage15_qa (samass_qa) | Sole author of six new test/config/guard files, including explicit serial ownership of dedicated config/bootstrap. Final pure suite PASS. |
+| /root/stage15_security (samass_security) | Independent read-only review of actual migrations/harness and corrected code; final static PASS, including baseline/full restore-manifest followup. |
+
+Database/backend/QA ran first (three subagents); security ran after the first two
+completed. Later QA/security correction passes stayed below the same cap. Only the
+coordinator performed database checks and edited permanent records. No overlapping
+writers or nested delegation. AGENT_TEAM.md is unchanged: team requirements did
+not change; the current host/user authorization is recorded here instead.
+
+### Exact new files and source compatibility
+
+Created under database/migrations, in approved order:
+
+1. 2026_10_23_000007_create_role_table.php
+2. 2026_10_23_000008_create_vue_table.php
+3. 2026_10_23_000009_create_type_permission_table.php
+4. 2026_10_23_000010_create_user_table.php
+5. 2026_10_23_000011_create_commande_table.php
+6. 2026_10_23_000012_create_ligne_commande_table.php
+7. 2026_10_23_000013_create_transaction_table.php
+8. 2026_10_23_000014_create_permission_table.php
+9. 2026_10_23_000015_create_ligne_permission_table.php
+
+Exact columns and nonunique indexes match the approved table/index matrices above.
+InnoDB and signed auto-increment INT identifiers/references are preserved; optional
+fields are nullable. New money storage is DECIMAL(18,2); transaction.email is
+VARCHAR255, fichier_preuve/message TEXT and updated_at nullable DATETIME. No
+speculative FK, cascade, uniqueness, enum, automatic state, identity merge or offre.
+All nine down() methods explicitly drop their corresponding new table only; their
+existence grants no permission to execute destructive rollback. No migration up(),
+down() or pretend was invoked. Existing six business/three scaffold migrations,
+business code, Composer manifests/lock and stock test/bootstrap config are untouched.
+
+Created exactly these six dedicated files:
+
+- phpunit.stage15.xml
+- tests/stage15-bootstrap.php
+- tests/Support/Stage15DatabaseGuard.php
+- tests/Unit/Stage15DatabaseGuardTest.php
+- tests/Unit/Stage15MigrationDefinitionTest.php
+- tests/Feature/Stage15MigrationTest.php
+
+Default XML explicitly lists only the two pure test classes, forces source-only
+mode and disables result caching. No application TestCase, .env, providers or
+application bootstrap is loaded. Source definition tests parse/token-check the
+migration files without including, instantiating or executing them. PDO identity
+tests use mocks with native constructors disabled; no real connection/SQL there.
+
+Disposable mode requires independent human approval expressed through exact
+process-only STAGE15_* inputs; an approval JSON/string does not itself grant human
+authorization. Guard rejects samassmarketdb, non-allowlisted targets, unexpected
+host/port/version, URL/socket/prefix/replica/alternate connections, changed resolved
+configuration, cached config/APP_CONFIG_CACHE and conflicting environment sources.
+Native openPdo additionally hard-rejects source-only/missing mode. Future queries
+recheck the exact verified PDO/config/server/database identity and strict SQL mode.
+Errors omit driver SQL/bindings/chains; dedicated bootstrap enforces private trace
+arguments through process-only zend.exception_ignore_args=1, without php.ini edits.
+
+Future Feature scenarios are EXCLUDED from default execution and were not run.
+Prepared coverage: clean explicit business-path installation, synthetic six-table
+upgrade preservation, actual types/engine/collation/index order, optional transaction
+combinations, nullable fields/negative compatibility, signed-ID and exact decimal/
+email/path boundaries, second-run no-op, incompatible tables and DDL-before-ledger
+failure/retry. Recovery drops only a role table that the isolated rehearsal itself
+created, and requires explicit drop_tables approval; failure teardown only disconnects.
+No reset/fresh/refresh trait, application HTTP/provider flow or seeder is used.
+
+Restore scenario verifies an independently captured/restored manifest; it performs
+no backup/import/restore/database creation. Pure manifest validation accepts exactly
+the sorted baseline seven-table or complete sixteen-table inventory, with exact
+snapshot keys, backup/restoration references, SHA-256 digests and integer counts.
+It rejects arbitrary subsets/extra tables, including scaffold tables/offre.
+
+### Actual local database evidence and preservation
+
+Coordinator used standalone PHP 8.4/PDO and array-backed Dotenv to read existing
+local credentials in memory, without application bootstrap or config changes.
+Exactly the approved target was selected. Only SELECT and SHOW CREATE TABLE metadata
+operations were used; no unrelated database was queried and no raw record/secret
+was emitted. Before/after checks confirmed:
+
+- MariaDB 10.4.32, port 3306, database samassmarketdb; utf8mb4/utf8mb4_unicode_ci.
+- Exactly information, categorie, client, produit, seller, similaire and migrations;
+  all InnoDB, existing signed business IDs, expected columns/defaults/index shapes,
+  no foreign keys or unexpected tables.
+- Counts: information 1, categorie 3, produit 3, client/seller/similaire 0 each,
+  migrations 6. Ledger IDs/batches 1 through 6 contain exactly existing business
+  migrations 000001 through 000006. No new migration was applied.
+- Metadata fingerprint before and after:
+  8b528953fdf793d79aab6562d84322a84ca2a9635848b32d1676601904c6d7ee.
+  SHOW CREATE TABLE hashes and ordered-row SHA-256 hashes for every table, counts,
+  metadata and ledger matched exactly across the two current snapshots.
+
+Schema/ledger/counts match current existing migration sources and documented fixture
+baseline. This does not claim a new comparison to unavailable historical row-hash
+files. Current ordered rows were hashed in memory, never logged/exported. Metadata
+fingerprint hashes ordered table/column/index arrays; per-table row hashes use PDO
+associative rows ordered by id and JSON with unescaped Unicode/slashes.
+
+Observed SQL mode: NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION. There is no
+STRICT mode. It was not changed. Future guard deliberately fails until an explicitly
+approved strict disposable session/server setup is available. The native test
+connector does not issue SET sql_mode; a new database alone cannot change this.
+No global setting or current samassmarketdb session repair is implicitly authorized.
+
+A 416-file baseline covered all 342 tracked files plus existing .env/runtime files.
+After implementation/pure tests and before documentation, all 416 were byte-identical,
+with no missing/new files in those existing paths. Existing sessions/manifests/logs,
+.env and source were preserved; no .phpunit runtime artifact appeared. Only the
+fifteen approved new source/test files were added before the two doc edits. The
+original marketsamassgroup folder was not operated on. No test server was started.
+
+### Validation, independent review and remaining limits
+
+Coordinator independently executed:
+
+    C:\php84\php.exe vendor/phpunit/phpunit/phpunit -c phpunit.stage15.xml --testsuite Stage15Pure --do-not-cache-result
+
+PHP 8.4.27 / PHPUnit 12.5.40: exit 0, 147 tests, 1,905 assertions, no failures or
+warnings (reported 0.561 seconds, 22 MiB). QA separately obtained the same counts.
+All 14 new PHP files passed individual PHP 8.4 syntax checks (exit 0); dedicated XML
+validated against installed PHPUnit XSD with LIBXML_NONET (exit 0). No stock suite,
+Feature scenario, migration execution or database-changing test was run.
+
+Backend/source compatibility and security static review PASS. Corrected ordinary
+in-scope test issues before final review: preserve composite index column order;
+distinguish provider string IDs from signed reference IDs; assert complete runtime
+types/engine/collation; sanitize driver errors and trace arguments; support exact
+seven/sixteen-table restore evidence. Security re-reviewed the corrections. Static
+review does not establish actual MariaDB DDL, backup/restore or recovery execution.
+
+Final change-scope check: exactly 15 intended untracked files plus the two modified
+permanent documents, with no staged changes; HEAD remains e372d80. git diff --check
+and explicit trailing-whitespace checks over all 17 files passed. Credential-shape
+review produced one candidate in a pure unit test: the deliberately synthetic
+changed-password placeholder, not a usable credential. Independent security review
+found no real secret/data exposure in the new files. No php.exe test process or
+.phpunit cache/result artifact remained after validation. No commit/push/merge.
+
+Unresolved offre, owner/identity mappings, currencies/minor units, state transitions,
+immutable financial snapshots, safe deletion, verified provider events and payment
+idempotency remain as previously recorded. Critical MD5/reset/authorization/payment/
+TLS defects remain production blockers. Nullable/nonunique compatibility is not a
+secure account/checkout contract. Stage 15A PASS means source/test preparation only;
+full Stage 15 and all database execution acceptance remain unfinished.
+
+### Exact next task: Stage 15B approval proposal (not begun)
+
+1. Review this 17-file source/documentation set. No staging, commit, push or merge
+   is authorized; obtain separate publication approval if a checkpoint is desired.
+2. Approve the exact disposable target, e.g. 127.0.0.1:3306 /
+   samass_stage15_test_stage15b (rehearsal) and samass_stage15_test_restore15b
+   (restore verification), and operations separately: database creation if
+   absent, test DDL/DML/migration ledger, synthetic fixtures, the rehearsal's
+   role-table drops, backup restoration/import, and any later teardown. The name
+   is a proposal, not a created/verified target. Do not create users/grants implicitly.
+3. Approve a concrete isolated strict SQL-mode setup. Current harness requires it
+   and refuses SET/session changes; if per-test session initialization is chosen,
+   review a narrowly permission-gated harness change before execution. Do not
+   silently modify the XAMPP server's global defaults or the preserved connection.
+4. Under explicit backup/restore approval, capture the preserved seven-table
+   schema/data/ledger outside Git, restore to a separately named approved target,
+   and compare metadata/count/digests using an independently captured baseline
+   manifest. The verifier reads only; it cannot itself prove backup creation.
+5. On an approved EMPTY rehearsal target, execute only the explicit six-plus-nine
+   migration paths through the isolated Feature scenario; verify synthetic upgrade,
+   boundaries, retry/partial-DDL/ledger recovery and preserved-local fingerprints.
+   Use another approved empty target if the restoration target is already populated.
+   Retain failure state for inspection; no automatic broad rollback/reset/cleanup.
+6. Only after disposable/restore gates pass, request a distinct exact-path backup/
+   migration/recovery approval for writes to samassmarketdb. Stage 15B disposable
+   permission alone must not authorize preserved-local or production operations.
 
 ## Stage 14B canonical execution evidence (2026-10-23 UTC)
 
