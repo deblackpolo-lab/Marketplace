@@ -6,20 +6,39 @@ Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This
 
 Stage 14A: completed private GitHub source publication. Initial fresh root commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed and remote/document contents verified; details and validation limits are recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
 
+## Stage 14B: Canonical workspace bootstrap and verification
+
+- Objective: Run the canonical Marketplace workspace locally without business-source or database changes.
+- Status: Initially PARTIAL; final local acceptance PASS on 2026-10-23 with Stage 14C follow-up evidence, awaiting engineering review. Baseline main/f09b108b9f53f938e4801bad5276464f039567ce in C:\Users\Nana Kwadwo\Documents\Marketplace.
+- Completed evidence: 120 exact locked packages installed with plugins/scripts disabled (exit 0); Laravel 13.38.0, autoload, manifest/lock, platform checks and locked audit including abandoned-package policy passed. Fresh ignored environment/key and DB-disabled discovery/version/route-list boot passed. Read-only local DB schema/record hashes matched before and after testing. Sixteen bilingual HTML pages, six popup endpoints, eight expected 404s and 18 local assets passed HTTP checks.
+- Historical browser blocker: after closing a French popup and immediately clicking English, page stayed at /fr. Stage 14C reproduced a modal-transition test race, corrected the procedure and verified bilingual home/category popups plus all five desktop switching scenarios and four mobile scenarios. No application-source repair was required. Browser error/warning capture was empty; no PHP exception log appeared. External resources were blocked by a test-only loopback proxy.
+- Preservation: only engineering state/roadmap tracked edits; ignored vendor/.env/manifests/views/sessions created. Database hashes, original project inventory, composer files and business code preserved. Local servers stopped; no migrations, seeders, payment/mail requests, commits or pushes.
+- Acceptance criteria: Local bootstrap and targeted guest tests now pass, including corrected browser interaction checks. Preserve all security protections and existing fixtures. Detailed commands, evidence and limits are in ENGINEERING_STATE.md; this does not establish production readiness.
+- Exact next task: Review Stage 14C, then separately approve Stage 15 read-only schema reconciliation. Do not repeat installation, create another key or reinitialize data.
+
+## Stage 14C: Language-switch investigation
+
+- Status: PASS on 2026-10-23; confirmed browser-test defect, no application-source changes.
+- Root cause/evidence: an immediate post-close click occurred while the modal/backdrop still covered the English link; no /en request reached the application. A too-early Close during opening was also ignored by Bootstrap's transition guard. Normal completed cleanup left no overlay. The existing /en selector link correctly updates the session and redirects to the canonical English /; category prefixes behave the same way.
+- Procedure correction: observe the settled popup, click Close normally, await hidden modal and detached backdrop, click language link normally, then await final URL and translated content. No force clicks or fixed sleep workarounds.
+- Verification: A–E desktop passed (1366x900; fresh-session E at 1280x720), A–D mobile passed (390x844). Fresh anonymous application session was verified by a cookie-free first localhost request; same browser process, no separate profile claim. Bilingual home/category popup content, locale-aware product links, placeholders and close cleanup passed. Trace: 592 local 200 responses, ten 302 responses, zero failed local responses; captured console errors/warnings empty.
+- Preservation: local DB schema/record hashes unchanged, .env/source/dependencies unchanged, original 572-file inventory unchanged. Runtime backed up; tabs/servers stopped and viewport overrides reset. Only the two permanent documents modified; no migration, seeder, Composer operation, commit or push.
+- Limits/next: external CDN, physical devices, authenticated/admin/cart/checkout/payments remain untested. Existing production-security blockers remain. Stage 15 may start only as a separately approved read-only reconciliation task.
+
 ## Stage 14: Storefront repairs
 
 - Objective: Storefront repairs.
-- Status: Completed and runtime-tested in ORIGINAL workspace; copied here, clean-workspace runtime pending.
+- Status: Completed in ORIGINAL workspace; canonical HTTP retest passed in Stage 14B and targeted browser acceptance passed in Stage 14C.
 - Acceptance criteria: Public bilingual browsing, valid/invalid popups, locale-aware product links, empty media and image fallbacks pass without fixture mutations.
-- Dependencies/blockers: New workspace must be bootstrapped separately; other legacy routes remain insecure.
+- Dependencies/blockers: Canonical installation/console/browser checks verified; other legacy routes remain insecure.
 - Verification/commit reference: Stage 14: 16 HTML, six popup, four invalid-ID checks; three browser popup interactions; original checkpoints bce145d/e5406b5 cover earlier work; clean source commit ac1405a319bebb175cde6003d187ebea7ed591ab includes the formerly uncommitted repairs.
 
 ## Stage 15: Complete business database
 
 - Objective: Complete business database.
-- Status: Planned; six business tables and synthetic fixtures already exist locally.
+- Status: Ready for separately approved read-only reconciliation, not started. Six business tables and synthetic fixtures already exist locally; Stage 14B/14C local gates passed.
 - Acceptance criteria: Reconcile every controller read/write and legacy table; design reviewed migrations, constraints/indexes, preservation and recovery tests; resolve offre and missing transaction fields.
-- Dependencies/blockers: Clean-workspace bootstrap; ownership/business-rule decisions; no wholesale SQL import.
+- Dependencies/blockers: User approval of bounded reconciliation; ownership/business-rule decisions; no wholesale SQL import. Installation, local read-only DB connection and targeted browser verification already passed.
 - Verification/commit reference: Current six migrations are present; remaining-table runtime evidence unavailable.
 
 ## Stage 16: Secure authentication
@@ -144,4 +163,4 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 
 ## Exact next approved-scope candidate
 
-Controlled local bootstrap of the clean Marketplace workspace, with locked dependency installation, a fresh private local environment/key and approved cache generation; verify existing local fixtures read-only, without migrations/seeders. Then seek approval for Stage 15 schema reconciliation. Update this roadmap and engineering state together after every authorized implementation task.
+Review Stage 14C, then approve Stage 15 read-only reconciliation of every controller/model table and column against existing schema and the sanitized legacy dictionary, followed by a proposed migration/ownership plan. No database writes, imports, migrations, seeders or implicit implementation authorization in that initial reconciliation. Do not repeat bootstrap or change the working language selector. Update this roadmap and engineering state together after every authorized implementation task.
