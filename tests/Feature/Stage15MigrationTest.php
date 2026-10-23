@@ -29,6 +29,9 @@ require_once dirname(__DIR__).'/stage15-bootstrap.php';
  * After separate target/operation approval, use --no-configuration, the dedicated
  * bootstrap and this explicit file, STAGE15_MODE=approved-disposable, explicit
  * STAGE15_DB_* process variables and STAGE15_APPROVAL_JSON (never a .env file).
+ * Exactly rehearsal/samass_stage15_rehearsal or verify-restored-backup/
+ * samass_stage15_restore is accepted. Explicit set_session_sql_mode approval
+ * permits one fixed SET SESSION only, between matching target identity checks.
  * The target must already exist. No database is created/dropped automatically.
  * Rehearsal leaves synthetic tables/data for inspection, including after failure.
  * Backup/restore is a separate approved native operation; the restore scenario
@@ -296,7 +299,7 @@ final class Stage15MigrationTest extends TestCase
             self::assertContains($table, [...array_values(Guard::MIGRATIONS), 'migrations']);
             $create = (array) $this->connection->selectOne('SHOW CREATE TABLE `'.$table.'`');
             $rows = array_map(static fn ($row): array => (array) $row, $this->connection->table($table)->orderBy('id')->get()->all());
-            $result[$table] = ['schema_sha256' => hash('sha256', (string) array_values($create)[1]), 'rows_sha256' => hash('sha256', json_encode($rows, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)), 'count' => count($rows)];
+            $result[$table] = Guard::snapshotDigest((string) array_values($create)[1], $rows);
         }
 
         return $result;

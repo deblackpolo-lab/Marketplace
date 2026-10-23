@@ -11,6 +11,7 @@
         <testsuite name="Stage15Pure">
             <file>tests/Unit/Stage15DatabaseGuardTest.php</file>
             <file>tests/Unit/Stage15MigrationDefinitionTest.php</file>
+            <file>tests/Unit/Stage15RehearsalCommandTest.php</file>
         </testsuite>
     </testsuites>
     <php>

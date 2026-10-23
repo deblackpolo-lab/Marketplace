@@ -13,6 +13,20 @@ final class Stage15DatabaseGuard
 {
     public const CONNECTION = 'stage15_disposable';
 
+    public const SCENARIOS = [
+        'rehearsal' => [
+            'database' => 'samass_stage15_rehearsal',
+            'operations' => ['connect', 'migrate', 'fixtures', 'drop_tables', 'set_session_sql_mode'],
+        ],
+        'verify-restored-backup' => [
+            'database' => 'samass_stage15_restore',
+            'operations' => ['connect', 'restore', 'set_session_sql_mode'],
+        ],
+    ];
+
+    public const SESSION_SQL_MODE = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+    public const SESSION_MODE_STATEMENT = "SET SESSION sql_mode = '".self::SESSION_SQL_MODE."'";
+
     public const MIGRATIONS = [
         '2026_10_23_000001_create_information_table.php' => 'information',
         '2026_10_23_000002_create_categorie_table.php' => 'categorie',
@@ -49,7 +63,7 @@ final class Stage15DatabaseGuard
         $result = [];
         foreach ([getenv(), $_ENV, $_SERVER] as $source) {
             foreach ($source as $key => $value) {
-                if (!is_string($key) || !preg_match('/^(DB_|DATABASE_|STAGE15_|APP_ENV$|APP_CONFIG_CACHE$)/', $key)) {
+                if (!is_string($key) || !preg_match('/^(DB_|DATABASE_|MYSQL_|STAGE15_|APP_ENV$|APP_CONFIG_CACHE$)/', $key)) {
                     continue;
                 }
                 if (isset($result[$key]) && $result[$key] !== $value) {
@@ -126,14 +140,23 @@ final class Stage15DatabaseGuard
         }
         $this->assertConfiguration($this->config, self::environment(), is_file($root.'/bootstrap/cache/config.php'));
         $this->assertOperation('connect');
+        $this->assertOperation('set_session_sql_mode');
+        if ($this->config['username'] !== 'samass_stage15_test' || $this->config['password'] === '') {
+            self::deny('private scoped writer credentials required');
+        }
         try {
             $pdo = new PDO(
                 'mysql:host='.$this->config['host'].';port='.$this->config['port'].';dbname='.$this->config['database'].';charset=utf8mb4',
                 $this->config['username'],
                 $this->config['password'],
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false],
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false, PDO::MYSQL_ATTR_MULTI_STATEMENTS => false],
             );
-            $this->assertPdoIdentity($pdo);
+            // The only SET in this harness; exact target is SELECT-verified first.
+            $this->initializeSessionUsing(
+                fn (): array => $this->readPdoIdentity($pdo),
+                static fn (string $statement): int|false => $pdo->exec($statement),
+                STAGE15_SOURCE_ONLY,
+            );
 
             return $pdo;
         } catch (Throwable) {
@@ -145,32 +168,165 @@ final class Stage15DatabaseGuard
     public function assertPdoIdentity(PDO $pdo): void
     {
         try {
-            if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql') {
-                self::deny('unexpected driver');
-            }
-            $identity = $pdo->query('SELECT DATABASE() AS db, @@port AS port, VERSION() AS version, @@character_set_database AS charset, @@collation_database AS collation, @@sql_mode AS sql_mode')->fetch(PDO::FETCH_ASSOC);
-            $this->assertIdentity($identity);
+            $this->assertIdentity($this->readPdoIdentity($pdo));
         } catch (Throwable) {
             self::deny('runtime identity verification failed');
         }
     }
 
-    public function assertIdentity(array $identity): void
+    /**
+     * Injectable policy for pure mocks. This method cannot open a connection.
+     * The native connector separately enforces immutable STAGE15_SOURCE_ONLY.
+     * Only openPdo supplies native callbacks, after the source-only gate passes.
+     */
+    public function initializeSessionUsing(callable $readIdentity, callable $setFixedMode, bool $sourceOnly = true): void
+    {
+        if ($sourceOnly) {
+            self::deny('source-only runner cannot initialize sessions');
+        }
+        $this->assertOperation('set_session_sql_mode');
+        $this->assertTargetIdentity($readIdentity());
+        if ($setFixedMode(self::SESSION_MODE_STATEMENT) === false) {
+            self::deny('session initialization failed');
+        }
+        $this->assertIdentity($readIdentity());
+    }
+
+    private function readPdoIdentity(PDO $pdo): array
+    {
+        if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql') {
+            self::deny('unexpected driver');
+        }
+        $identity = $pdo->query('SELECT DATABASE() AS db, @@port AS port, VERSION() AS version, @@character_set_database AS charset, @@collation_database AS collation, @@sql_mode AS sql_mode, CURRENT_USER() AS account, CURRENT_ROLE() AS active_role')->fetch(PDO::FETCH_ASSOC);
+        if (!is_array($identity)) {
+            self::deny('runtime identity unavailable');
+        }
+        if (!array_key_exists('active_role', $identity) || $identity['active_role'] !== null) {
+            self::deny('active roles prohibited');
+        }
+        self::assertScopedGrants(
+            array_map(static fn (array $row): string => (string) array_values($row)[0], $pdo->query('SHOW GRANTS')->fetchAll(PDO::FETCH_ASSOC)),
+            'writer',
+            $identity['account'] ?? '',
+        );
+
+        return $identity;
+    }
+
+    private function assertTargetIdentity(array $identity): void
     {
         foreach (['db' => 'database', 'port' => 'port', 'version' => 'server_version', 'charset' => 'charset', 'collation' => 'collation'] as $actual => $approved) {
             if (!isset($identity[$actual]) || (string) $identity[$actual] !== (string) $this->approval[$approved]) {
                 self::deny('runtime identity mismatch');
             }
         }
-        if (!str_contains($identity['version'], 'MariaDB') || !preg_match('/(?:^|,)STRICT_(?:TRANS_TABLES|ALL_TABLES)(?:,|$)/', $identity['sql_mode'] ?? '')) {
-            self::deny('MariaDB strict mode required');
+        if (!str_contains($identity['version'], 'MariaDB')) {
+            self::deny('MariaDB identity required');
         }
+    }
+
+    public function assertIdentity(array $identity): void
+    {
+        $this->assertTargetIdentity($identity);
+        $expected = explode(',', self::SESSION_SQL_MODE);
+        $actual = is_string($identity['sql_mode'] ?? null) ? explode(',', $identity['sql_mode']) : [];
+        sort($expected);
+        sort($actual);
+        if ($actual !== $expected) {
+            self::deny('exact approved strict session mode required');
+        }
+    }
+
+    /**
+     * Shared codec for independently captured backup/restore evidence. Caller must
+     * supply SELECT * rows ordered by id, associative columns in schema order,
+     * PDO::ATTR_STRINGIFY_FETCHES=false; DECIMAL values remain strings. JSON uses
+     * literal Unicode and DEFAULT escaped slashes, with no formatting/newline.
+     */
+    public static function snapshotDigest(string $showCreateTable, array $orderedRows): array
+    {
+        return [
+            'schema_sha256' => hash('sha256', $showCreateTable),
+            'rows_sha256' => hash('sha256', json_encode($orderedRows, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)),
+            'count' => count($orderedRows),
+        ];
     }
 
     public function assertOperation(string $operation): void
     {
         if (!in_array($operation, $this->approval['operations'], true)) {
             self::deny('operation lacks explicit approval');
+        }
+    }
+
+    /**
+     * Deliberately small SHOW GRANTS grammar, not an SQL interpreter. Backticks
+     * do NOT make database-pattern underscores literal: exact schema grants must
+     * escape them. Roles, PROXY, global privileges, grant option and unknown
+     * clauses fail closed. Never include a grant/account/hash in diagnostics.
+     */
+    public static function assertScopedGrants(#[\SensitiveParameter] array $grants, string $profile, #[\SensitiveParameter] ?string $currentAccount = null): void
+    {
+        $tables = ['categorie', 'client', 'information', 'migrations', 'produit', 'seller', 'similaire'];
+        $expectedUser = match ($profile) {
+            'backup' => 'samass_stage15_backup',
+            'writer' => 'samass_stage15_test',
+            default => self::deny('unknown privilege profile'),
+        };
+        $expectedPrivileges = $profile === 'backup' ? ['SELECT'] : ['ALTER', 'CREATE', 'DROP', 'INSERT', 'SELECT'];
+        $expectedScopes = $profile === 'backup' ? $tables : ['samass_stage15_rehearsal', 'samass_stage15_restore'];
+        $seen = [];
+        $subject = null;
+        if ($grants === [] || !array_is_list($grants)) {
+            self::deny('scoped privilege evidence required');
+        }
+        foreach ($grants as $grant) {
+            if (!is_string($grant) || !preg_match('/\AGRANT ([A-Z ,]+) ON (\*|`(?:[^`]|``)+`)\.(\*|`(?:[^`]|``)+`) TO `([^`]+)`@`([^`]+)`(?: IDENTIFIED BY PASSWORD \'[^\'\r\n]*\')?\z/D', $grant, $match)) {
+                self::deny('unsupported privilege statement');
+            }
+            if ($match[4] !== $expectedUser || $match[5] !== '127.0.0.1') {
+                self::deny('unexpected scoped account');
+            }
+            $thisSubject = $match[4].'@'.$match[5];
+            if (($subject !== null && $subject !== $thisSubject) || ($currentAccount !== null && $currentAccount !== $thisSubject)) {
+                self::deny('scoped account identity mismatch');
+            }
+            $subject = $thisSubject;
+            $privileges = explode(', ', $match[1]);
+            sort($privileges);
+            if ($match[2] === '*' || $match[3] === '*' && $profile === 'backup') {
+                if ($match[2] === '*' && $match[3] === '*' && $privileges === ['USAGE']) {
+                    continue;
+                }
+                self::deny('global or broad privileges prohibited');
+            }
+            $rawSchema = substr($match[2], 1, -1);
+            // Only escaped pattern metacharacters are literal in schema grants.
+            if (preg_match('/(?<!\\\\)[_%]/', $rawSchema) || preg_match('/\\\\(?![_%])/', $rawSchema)) {
+                self::deny('wildcard privilege schema prohibited');
+            }
+            $schema = str_replace(['\\_', '\\%'], ['_', '%'], $rawSchema);
+            if ($profile === 'backup') {
+                $scope = substr($match[3], 1, -1);
+                if ($schema !== 'samassmarketdb' || !in_array($scope, $tables, true) || $privileges !== $expectedPrivileges) {
+                    self::deny('backup privileges must be seven exact SELECT grants');
+                }
+            } else {
+                $scope = $schema;
+                if ($match[3] !== '*' || !in_array($scope, $expectedScopes, true) || $privileges !== $expectedPrivileges) {
+                    self::deny('writer privileges must match both exact schemas');
+                }
+            }
+            if (isset($seen[$scope])) {
+                self::deny('duplicate privilege scope');
+            }
+            $seen[$scope] = true;
+        }
+        $actual = array_keys($seen);
+        sort($actual);
+        sort($expectedScopes);
+        if ($actual !== $expectedScopes) {
+            self::deny('incomplete scoped privileges');
         }
     }
 
@@ -251,27 +407,35 @@ final class Stage15DatabaseGuard
         #[\SensitiveParameter] array $environment,
         bool $cachedConfigExists,
     ): void {
-        $approvalKeys = ['approval_id', 'host', 'port', 'database', 'server_version', 'charset', 'collation', 'operations'];
+        $approvalKeys = ['approval_id', 'scenario', 'host', 'port', 'database', 'server_version', 'charset', 'collation', 'operations'];
         if (array_diff($approvalKeys, array_keys($this->approval)) || array_diff(array_keys($this->approval), $approvalKeys)) {
             self::deny('incomplete approval');
         }
         if (!is_array($this->approval['operations']) || array_filter($this->approval['operations'], static fn ($operation): bool => !is_string($operation))) {
             self::deny('invalid operation approval');
         }
+        if (!is_string($this->approval['scenario']) || !isset(self::SCENARIOS[$this->approval['scenario']])) {
+            self::deny('unapproved scenario');
+        }
+        $scenario = self::SCENARIOS[$this->approval['scenario']];
+        $approvedOperations = $this->approval['operations'];
+        $expectedOperations = $scenario['operations'];
+        sort($approvedOperations);
+        sort($expectedOperations);
+        if (!array_is_list($this->approval['operations']) || $approvedOperations !== $expectedOperations) {
+            self::deny('scenario operation approval mismatch');
+        }
         if (!is_string($this->approval['approval_id']) || trim($this->approval['approval_id']) === ''
             || $this->approval['host'] !== '127.0.0.1'
             || !(is_string($this->approval['port']) || is_int($this->approval['port']))
-            || !preg_match('/^[1-9][0-9]{0,4}$/', (string) $this->approval['port'])
-            || (int) $this->approval['port'] > 65535
+            || (string) $this->approval['port'] !== '3306'
             || !is_string($this->approval['database'])
             || strcasecmp($this->approval['database'], 'samassmarketdb') === 0
-            || !preg_match('/^samass_stage15_test_[a-z0-9_]{1,44}$/D', $this->approval['database'])
-            || !is_string($this->approval['server_version']) || !str_contains($this->approval['server_version'], 'MariaDB')
+            || $this->approval['database'] !== $scenario['database']
+            || $this->approval['server_version'] !== '10.4.32-MariaDB'
             || $this->approval['charset'] !== 'utf8mb4'
-            || !is_string($this->approval['collation']) || !preg_match('/^utf8mb4_[a-z0-9_]+$/D', $this->approval['collation'])
-            || !is_array($this->approval['operations'])
-            || array_diff(['connect'], $this->approval['operations'])
-            || array_diff($this->approval['operations'], ['connect', 'migrate', 'fixtures', 'restore', 'drop_tables'])) {
+            || $this->approval['collation'] !== 'utf8mb4_unicode_ci'
+            || !is_array($this->approval['operations'])) {
             self::deny('unapproved disposable target');
         }
         $keys = ['name', 'driver', 'host', 'port', 'database', 'username', 'password', 'charset', 'collation', 'prefix', 'strict'];
@@ -287,12 +451,13 @@ final class Stage15DatabaseGuard
             }
         }
         if ($cachedConfigExists || !empty($environment['APP_CONFIG_CACHE']) || !empty($environment['__conflict'])
-            || ($environment['STAGE15_MODE'] ?? '') !== 'approved-disposable') {
+            || ($environment['STAGE15_MODE'] ?? '') !== 'approved-disposable'
+            || ($environment['STAGE15_SCENARIO'] ?? '') !== $this->approval['scenario']) {
             self::deny('cached configuration or execution mode');
         }
         $aliases = ['DB_CONNECTION' => 'name', 'DB_HOST' => 'host', 'DB_PORT' => 'port', 'DB_DATABASE' => 'database', 'DB_USERNAME' => 'username', 'DB_PASSWORD' => 'password'];
         foreach ($environment as $key => $value) {
-            if (preg_match('/^(DB_|DATABASE_)/', (string) $key) && $value !== '' && $value !== null && $value !== false) {
+            if (preg_match('/^(DB_|DATABASE_|MYSQL_)/', (string) $key) && $value !== '' && $value !== null && $value !== false) {
                 if (!is_scalar($value) || !isset($aliases[$key]) || (string) $value !== (string) $config[$aliases[$key]]) {
                     self::deny('ambient connection override or disagreement');
                 }

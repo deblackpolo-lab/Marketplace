@@ -19,8 +19,733 @@ inspect Git status/log for their separately reviewed checkpoint/publication stat
 
 Stage 15 planning/team checkpoint e372d80af12e67e9fad24ab9076dfe3cad857289 was
 committed and pushed through the prior reviewed permission flow. Stage 15A below
-starts from that clean main baseline. Its source/test/documentation changes are
-uncommitted; the current user expressly prohibits commit/push without new approval.
+started from that clean main baseline. Its exact 17-file checkpoint was explicitly
+authorized in the Stage 15B request and committed/pushed as
+b8b3942dff85c67bfe344c1dd179c10fe2ba559f. New Stage 15B preparation remains
+uncommitted; checkpoint authorization does not authorize publishing later changes.
+
+## Stage 15B: controlled database rehearsal closeout (2026-10-23 UTC)
+
+**PASS for the explicitly approved local disposable rehearsal.** Canonical
+C:\Users\Nana Kwadwo\Documents\Marketplace, main, HEAD/origin-main
+b8b3942dff85c67bfe344c1dd179c10fe2ba559f. The owner's latest request authorized
+the bounded backup, two disposable databases, strict sessions, migration/Feature
+and recovery scenarios, restoration and success-gated cleanup. That approval is
+now consumed. No Stage 15C/16, protected-source writes or publication occurred.
+Earlier preparation/provisioning statements below are historical and superseded
+by this execution closeout; never replay their commands from documentation alone.
+
+### Current execution evidence and preservation
+
+- Actual configured samass_database, samass_backend, samass_security and samass_qa
+  were reused as /root/stage15_database, /root/stage15_backend,
+  /root/stage15_security and /root/stage15_qa. Maximum three concurrent subagents,
+  no descendants. Database/backend independently reviewed exact source readiness;
+  Security and QA independently reviewed source and actual sanitized execution
+  records before cleanup. Coordinator alone executed native operations and owns
+  these two permanent records. Agent reviews did not replay SQL or inspect secrets.
+- Starting Git status was the expected six tracked modifications and two untracked
+  driver/test files, index empty. All 433 inventoried project/source/.env/runtime
+  files were byte-identical after execution and before documentation. Existing
+  uncommitted implementation/configuration was retained; no application, migration,
+  dependency, .env, agent configuration or global configuration change was needed.
+- Mandatory native preflight PASS: TCP127.0.0.1:3306, MariaDB10.4.32-MariaDB,
+  hostname King; both exact disposable names ABSENT. A separate existing-owner
+  connection performed SELECT/SHOW-only full-inventory/object attestation and
+  account/logging checks; it was never used for rehearsal writes or as fallback.
+  No other protected-database connection or active InnoDB transaction was present
+  at the final preflight. No test/application server was started or application
+  provider executed.
+  Existing XAMPP Apache processes were left untouched; no HTTP requests were made.
+- Full protected samassmarketdb inventory: seven InnoDB BASE TABLEs, no hidden
+  extra table/view, trigger, event, routine or FK. Expected columns/defaults/indexes,
+  actual AUTO_INCREMENT schema hashes, ordered-record hashes and six migration
+  IDs/names/batches matched the accepted baseline before, after tests and after
+  cleanup. Counts remain categorie3/client0/information1/migrations6/produit3/
+  seller0/similaire0. Metadata fingerprint remains
+  8b528953fdf793d79aab6562d84322a84ca2a9635848b32d1676601904c6d7ee.
+- Both fresh scoped TCP identities, NULL active roles and actual private SHOW GRANTS
+  parsing PASS. Writer remains SELECT/INSERT/CREATE/ALTER/DROP on only the two
+  literal database names; protected COUNT access was denied. Reader remains SELECT
+  on the exact seven protected tables. No account, privilege or role was changed.
+- Ambient/alternate URL/socket/cache overrides absent; cached application config
+  absent. Isolated guards pass before vendor/application bootstrap and never load
+  application .env/config/providers. Native credentials were decrypted from existing
+  CurrentUser-DPAPI ciphertext in memory, passed only through child-process inputs,
+  never argv, project files, output or plaintext credential storage. No admin fallback.
+
+### Backup, native tests, recovery and restoration
+
+Run ID: **20261023T231732Z-10f4a57f**. Private retained evidence directory:
+C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage15b-20261023T231732Z-10f4a57f.
+Fresh-directory native ACL/reparse/owner preflight PASS before archive bytes;
+native per-file privacy checks PASS afterward. Only the current Windows user,
+SYSTEM and Administrators have allowed access. No existing ACL was weakened.
+
+1. Scoped-reader backup PASS: repeatable-read consistent READ ONLY transaction,
+   two independent seven-table captures in the same snapshot and post-transaction
+   drift check. Archive, manifest and checksums were written exclusively/private.
+   An independent verifier checked all file hashes, canonical schemas/typed rows/
+   counters/ledger, shared digest codec and equality to the separate preflight
+   source fingerprint manifest BEFORE disposable database creation.
+2. Scoped-writer CREATE PASS for exactly samass_stage15_rehearsal and
+   samass_stage15_restore, utf8mb4/utf8mb4_unicode_ci, absent-name rechecks and
+   own-run intent/per-database/final receipts. No IF NOT EXISTS or target reuse.
+3. Scoped-writer restore PASS: exactly seven canonical CREATE definitions and
+   explicit-column prepared record inserts into the empty restore target only.
+   Original schema/counters, typed rows, seven counts and six ledger records matched
+   the independently captured manifest exactly; restoreverified.json retained.
+4. Native rehearsal Feature PASS: PHP8.4.27/PHPUnit12.5.40, exit0,
+   **1 test / 418 assertions**, no warnings/skips/stderr. Used only the fifteen
+   explicit business paths, installing six baseline definitions/fixtures then nine
+   approved new definitions. Verified sixteen tables/fifteen ledger entries,
+   signed IDs, DECIMAL(18,2), nullability, lengths, engine/collation, nonunique
+   index order, optional payment fields, UTF-8/long proof values and strict overflow
+   rejection. Compatibility permits documented negative/orphan/duplicate values;
+   this is not business-integrity or payment acceptance.
+5. Recovery assertions PASS: incompatible unledgered role conflicts; its own first
+   synthetic role drop; injected ledger-log failure AFTER successful role DDL;
+   six-entry ledger/six-table fixture preservation; retry conflicts with persisted
+   unledgered DDL; its own second role drop; successful nine-path completion and
+   fifteen-path second-run no-op with unchanged snapshots. These were intentional
+   bounded failure scenarios. No unexpected workflow failure or uncontrolled repair.
+6. Separate restored-backup Feature PASS: **1 test / 10 assertions**, exit0,
+   no warnings/skips/stderr. Restore's seven schema/ordered-row/count digests and
+   six migration records exactly matched the independent source manifest.
+7. Each actual selected disposable driver/Feature/acceptance/cleanup connection
+   checked exact account/grants/target before one fixed SESSION initialization and
+   verified STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,
+   ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION. No-database bootstrap
+   connections handled only fixed schema CREATE/DROP. Global and protected-session
+   modes stayed NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION. General/slow/
+   binary/performance logging flags remained0, no audit plugin/settings changes.
+8. Pure guards/source/fake-driver suite also PASS: **328 tests / 2,764 assertions**,
+   exit0, PHP8.4.27/PHPUnit12.5.40. This is separate from the two native Feature runs.
+
+Archive SHA-256: f700ab2732d6eedd6d9868293d115b89579204b9d6140897830f5553a5b6c59e.
+Manifest SHA-256: 5eb59b9deadc5c2a1bc68e388bc80165259ba90e04af9eff4fdfe046bfd382fc.
+checksums.json SHA-256: ac3177f1af01a93bf4c4c7342eaab79b21e7a0d8cb4e6f034ae62d082b562f17.
+Use Guard::snapshotDigest's default slash escaping and typed PDO scalar values;
+the historical Stage15A slash-unescaped row codec is not the restore manifest.
+
+### Independent review, cleanup and exact next task
+
+Database reconciled actual results with source: PASS. Security and QA independently
+compared sanitized preflight/acceptance/restored fingerprints and native test
+outputs: PASS, no cleanup blocker. After these actual reviews, coordinator prepared
+the true success.json/test-result.json records and pinned their hashes under review
+reference owner-controlled-stage15b-20261023/coordinator-security-qa-reviewed-
+20261023T231732Z-10f4a57f. This refers to the owner's conditional cleanup approval
+and coordinator/specialist result review; it is not a new human message or an
+automatic cryptographic execution attestation.
+
+Cleanup PASS, exit0: driver independently rechecked creation provenance, reviewed
+test/restore/protected equality and complete final rehearsal snapshot including
+post-boundary AUTO_INCREMENT counters, strict sessions and grants immediately
+before each exact DROP DATABASE. Only the two approved disposable targets were
+deleted. Own-run dropped-0.json/dropped-1.json retained. Post-cleanup full metadata,
+scoped access/grants and protected fingerprints/ledger/count/global-mode/logging
+checks PASS, both disposable names ABSENT. Thirteen driver evidence files passed
+native privacy/read/hash and same-run creation/drop receipt verification. Backup,
+manifest, checksums, success/test records and sanitized execution results remain
+private outside Git; no evidence or account was deleted. Final Security/QA reviews
+use independently inspected recorded evidence, not separate SQL execution.
+
+Secret-free inspection/launcher/verifier code and sanitized test output retained at
+C:\Users\Nana Kwadwo\AppData\Local\Temp\samass-stage15-execute-20261023T231732Z-10f4a57f;
+execution-results-sanitized.json is also retained in the private backup directory.
+No unexpected failure state remains. Future mismatch means stop/retain evidence,
+never replay creates/cleanup, widen grants, reset data or use administrator fallback.
+
+Current mission edits only ENGINEERING_STATE.md and PRODUCTION_ROADMAP.md. All
+other431 inventoried files remain byte-identical, no new/missing project files;
+index empty, same eight outstanding files, main/HEAD/origin-main b8b3942. No
+commit/push, PHPUnit cache, PHP test process or new server remains. Full Stage15
+is unfinished: offre and identity/ownership/currency/state/financial-history and
+critical authentication/authorization/payment/TLS decisions remain open.
+
+**Exact next task:** review a separate Stage15C protected-local migration proposal
+for samassmarketdb, with explicit nine pending paths, maintenance/preservation,
+fresh verified backup, appropriately scoped migration credentials/privileges,
+strict-session and partial-DDL/ledger recovery authority. Existing test credentials
+cannot access this protected database. Stage15B's technical rehearsal gate PASS
+makes that proposal ready for separate review/approval; no protected-local SQL,
+new grants/accounts, business enablement, Stage16 or publication is authorized.
+
+## Stage 15B: preparation and scoped provisioning history (superseded above)
+
+**PARTIAL.** Canonical C:\Users\Nana Kwadwo\Documents\Marketplace, branch main.
+Stage 15A checkpoint PASS; disposable database execution remains UNAUTHORIZED and
+UNEXECUTED. This section supersedes the historical Stage 15A next-task wording,
+example target names and connector's former refusal to initialize session mode.
+The owner's Stage 15B request explicitly requires a second target-specific human
+approval after this preflight. Full Access / approval_policy=never is intentional
+and does not replace that gate. Stage 15C, authentication and payment work excluded.
+
+### Scoped credential provisioning closeout (2026-10-23 UTC)
+
+**PASS for the specifically approved account step only.** The owner authorized
+exactly the two CREATE USER and nine GRANT statements below, local pre/post
+read-only verification and permanent record updates. Canonical Marketplace/main,
+HEAD/origin-main b8b3942dff85c67bfe344c1dd179c10fe2ba559f. Existing eight outstanding
+files were retained; no staging, commit or push. Overall Stage 15B remains PARTIAL.
+
+Coordinator performed native execution after independent configured Database and
+Security reviews of the exact SQL and temporary secret-free helpers. Both reviews
+passed. At most three concurrent subagents, no nested delegation. Native execution
+ran ONCE, exit 0, completed **11/11: two CREATE USER and nine GRANT**. No account
+replacement, ALTER USER, revocation, deletion, privilege repair or extra statement.
+QA and Security independently reviewed sanitized native results, preserved baseline
+and the exact helper source: PASS, no scope mismatch. Their reviews did not replay
+SQL or decrypt credentials. Security additionally verified the actual vault
+directory's owner/protected inheritance, exactly three allowed identities and no
+reparse ancestors through read-only ACL metadata, without reading ciphertext.
+
+Preflight immediately before provisioning confirmed:
+
+- TCP 127.0.0.1:3306, MariaDB 10.4.32-MariaDB, hostname King, server_id 1,
+  C:\xampp\mysql\data\. Both account names absent across all host variants.
+- Exactly seven protected InnoDB BASE TABLEs, no triggers/events/routines and both
+  disposable names absent. Schema/index/default/counter/ordered-row hashes,
+  counts and six original migration records matched the accepted baseline.
+- general_log=0, slow_query_log=0, log_bin=0, performance_schema=0 and no audit
+  plugins. No logging/global settings were changed; unsafe/unknown logging would
+  have stopped execution. SQL mode was exactly the recorded nonstrict baseline.
+- Independent normalized comparison of all 11 runtime templates against the
+  approved document block passed; identifier pattern bytes retained one literal
+  backslash before each underscore. PDO quoted only private password literals.
+
+Credentials: two independent 32-byte cryptographic random values, printable encoded
+in memory. Before the first CREATE USER, a fresh outside-Git vault was created with
+inheritance disabled and allow rules only for current Windows SID, SYSTEM and
+Administrators. Owner/reparse/ACL checks passed. Only CurrentUser-DPAPI ciphertext
+was written; flush and decryption round-trip comparison passed before SQL began.
+Plaintext reached PHP only through redirected stdin, never argv, environment,
+project files, output, documentation or log streams. Raw grants/password hashes
+were parsed privately and never printed or retained in unencrypted receipts.
+
+Private credential recovery reference (never commit/copy its contents):
+C:\Users\Nana Kwadwo\.codex\secrets\samass-stage15-20261023T230515Z-3f490a6a\credentials.dpapi.
+It is bound to the same Windows user's DPAPI identity. Future approved operations
+must decrypt in memory and pass only their scoped credentials through process-only
+inputs; do not put them in .env or use the administrative account for tests.
+Nonsecret progress/final receipts are retained in that same private directory.
+
+Actual fresh TCP verification, WITHOUT database-changing tests:
+
+- samass_stage15_test@127.0.0.1: exact CURRENT_USER, CURRENT_ROLE NULL; private
+  SHOW GRANTS parser PASS for only SELECT/INSERT/CREATE/ALTER/DROP on the two
+  literal escaped database scopes. SELECT 1 succeeded; SELECT COUNT(*) on protected
+  samassmarketdb.information was denied with a permission error as required.
+- samass_stage15_backup@127.0.0.1: exact CURRENT_USER, CURRENT_ROLE NULL; private
+  SHOW GRANTS parser PASS for only seven individual table SELECT grants. SELECT 1,
+  protected metadata/SHOW CREATE/counts/ordered-row digests and ledger reads passed;
+  its complete visible approved snapshot matched the administrator baseline.
+- Parser accepted the server's real SHOW GRANTS presentation without any source
+  change; global USAGE only, no global access privilege, role/PROXY/GRANT OPTION,
+  wildcard scope, extra table/schema or localhost identity fallback. Administrative
+  read-only account inventory confirmed exactly these two new @127.0.0.1 rows.
+
+Administrative post-verification confirmed full protected inventory/no extra
+objects, every schema/row hash/counter/count and six ledger rows unchanged; global
+SQL mode and all logging flags unchanged. Counts: categorie 3, client 0,
+information 1, migrations 6, produit 3, seller 0, similaire 0. Metadata fingerprint
+remains 8b528953fdf793d79aab6562d84322a84ca2a9635848b32d1676601904c6d7ee.
+Global mode remains NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION. Both
+samass_stage15_rehearsal and samass_stage15_restore remain ABSENT.
+
+No CREATE/DROP DATABASE, strict/session/global SET, migration, seeder, application
+bootstrap, backup/export/import/restore, cleanup, Feature test, business-record
+write, payment/provider/production operation or installation occurred. Only the
+approved account/privilege system records changed. Account access verification is
+actual native evidence; CREATE/ALTER/DROP/INSERT capabilities on disposable data
+are verified as grants only, never exercised in this approval.
+
+Source regression before execution: PHP 8.4.27/PHPUnit 12.5.40, dedicated pure suite
+PASS **328 tests / 2,764 assertions**, exit 0 (1.461 seconds / 22 MiB); temporary
+PHP helper lint and PowerShell parser PASS. No project executable/test source was
+changed. Temporary secret-free code/baseline/sanitized result evidence is outside
+the repository under AppData\Local\Temp\samass-stage15-provision-4a0bc6f5455b4dc48f99a5972b2edf20.
+These are provisioning evidence/helpers, not database backups or general SQL tools.
+
+Final project preservation: all 433 starting files accounted for; 431 byte-identical
+and only ENGINEERING_STATE.md/PRODUCTION_ROADMAP.md edited in this account step,
+no added/missing project files. All six prior code/test/config changes retained
+byte-for-byte. .env/runtime/migrations/application/agent configuration unchanged.
+git diff --check PASS, staged index empty, HEAD/origin-main still b8b3942. Overall
+working status remains the prior six tracked modifications plus two new files;
+no commit/push, PHP process, PHPUnit cache or test server. Private vault and
+temporary provisioning evidence are outside Git; no credential/plaintext export.
+
+**Exact next task:** obtain separate explicit target-operation approval for the
+bounded Stage 15B private backup/disposable creation/strict-session/rehearsal/
+restore workflow below, with any successful cleanup separately included. Provisioning
+approval is exhausted; do not rerun account SQL or begin that database execution.
+Preserve ciphertext and accounts; later revocation/deletion needs its own approval.
+
+### Previous owner decision: scoped access and driver source only
+
+The owner accepted the preflight/preparation and authorized bounded driver source
+implementation plus non-destructive tests. **The globally privileged account is
+prohibited for migration, restoration, cleanup and automated database-changing
+tests.** The earlier option to accept that account's risk is withdrawn. Credential
+provisioning itself requires a new owner approval; no CREATE USER, GRANT, database
+creation/deletion, restore, migrations, Feature writes or global changes are
+authorized in this source-only continuation. No actual backup is authorized/run.
+
+Current baseline: main/b8b3942dff85c67bfe344c1dd179c10fe2ba559f, with the five
+accepted uncommitted preparation files preserved. A new 431-file source/.env/runtime
+hash inventory was captured before this continuation. Coordinator owns XML and
+permanent records, Backend owns the new driver and Guard integration, Database
+prepares scoped SQL, Security reviews read-only and QA owns independent pure tests.
+At most three concurrent specialists, no nested delegation, no database connection
+or SQL execution in this continuation. Earlier database observations below are
+accepted preflight evidence, not a new live check or newly provisioned access.
+
+### Exact scoped account SQL approved and executed (DO NOT RERUN)
+
+Provisioned distinct local accounts: samass_stage15_test@127.0.0.1 and
+samass_stage15_backup@127.0.0.1. These identifiers are public operational names,
+not credentials. Use distinct randomly generated private passwords, never examples
+below. Check for pre-existing account/host identities before provisioning; stop
+rather than replacing/reusing an existing account or appending unknown privileges.
+No wildcard %, localhost fallback, shared administrator credentials or role grants.
+Verify authenticated CURRENT_USER(), effective grants and role state on actual TCP
+connections after authorized provisioning; host resolution must not be assumed.
+
+| Account | Exact scope | Privileges | Reason |
+| --- | --- | --- | --- |
+| samass_stage15_test | Literal samass_stage15_rehearsal.* and samass_stage15_restore.* only | SELECT, INSERT, CREATE, ALTER, DROP | Metadata/digest reads, fixture/ledger/restore inserts, table/database creation, Laravel ALTER TABLE ADD INDEX, synthetic own-role drops and separately approved cleanup. |
+| samass_stage15_backup | Seven individual samassmarketdb tables: categorie, client, information, migrations, produit, seller, similaire | SELECT only | Complete baseline read/SHOW CREATE/consistent snapshot; no schema wildcard or unrelated source tables. |
+
+No UPDATE, DELETE, INDEX, TRIGGER, EVENT, ROUTINE, EXECUTE, FILE, PROCESS, SUPER,
+global SHOW DATABASES or GRANT OPTION. ALTER already permits ALTER-created indexes;
+the installed Laravel MySqlGrammar::compileIndex -> compileKey emits ALTER TABLE.
+Do not add broader privileges to resolve a failed check without a reviewed reason.
+USAGE on *.* is a no-privilege account declaration, not permission to access data.
+SHOW GRANTS is inspected only in memory: authentication/hash clauses are private.
+
+Administrative provisioning is a separately approved operation performed once by
+the owner/DBA, never by the rehearsal driver. The exact 11-statement SQL template
+below contains deliberately non-executable password placeholders. Generate/quote
+private password literals in memory through an approved private provisioning path;
+do not paste passwords into chat, shell argv, committed SQL or public command logs.
+No IF NOT EXISTS, OR REPLACE, FLUSH PRIVILEGES, account deletion or grant repair.
+
+```sql
+CREATE USER 'samass_stage15_test'@'127.0.0.1'
+  IDENTIFIED BY <private_writer_password_literal>;
+CREATE USER 'samass_stage15_backup'@'127.0.0.1'
+  IDENTIFIED BY <private_backup_password_literal>;
+
+GRANT SELECT, INSERT, CREATE, ALTER, DROP
+  ON `samass\_stage15\_rehearsal`.*
+  TO 'samass_stage15_test'@'127.0.0.1';
+GRANT SELECT, INSERT, CREATE, ALTER, DROP
+  ON `samass\_stage15\_restore`.*
+  TO 'samass_stage15_test'@'127.0.0.1';
+
+GRANT SELECT ON `samassmarketdb`.`categorie`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`client`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`information`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`migrations`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`produit`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`seller`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+GRANT SELECT ON `samassmarketdb`.`similaire`
+  TO 'samass_stage15_backup'@'127.0.0.1';
+```
+
+Every underscore in database-level GRANT patterns is escaped even inside backticks;
+backticks alone do not remove wildcard meaning. Database CREATE/DSN names remain
+samass_stage15_rehearsal and samass_stage15_restore without those escapes. The
+parser must verify stored effective scopes, not merely the proposed SQL's spelling.
+Only USAGE may appear globally; reject roles/PROXY/GRANT OPTION, broader scopes,
+unknown syntax, wildcard grants and duplicate/column-limited substitutes.
+
+The original pre-execution contract was satisfied: sanitized account-existence/host
+checks under the owner's authorized administrative provisioning authority, followed
+by fresh scoped TCP connections with
+SELECT CURRENT_USER(), CURRENT_ROLE(), VERSION(), @@port and SHOW GRANTS, without
+printing raw identity/authentication clauses. Exact Windows/TCP account matching
+and actual SHOW GRANTS presentation now PASS, as recorded above. A future attempt
+encountering an existing account must stop without changing/reusing it. Do not
+grant privileges to silence parser failures or run
+write-based denial probes against protected data. No admin fallback in the driver.
+Creating accounts does not authorize creating the two databases or running tests.
+
+Visibility limit: seven table-level SELECT grants expose the approved tables,
+not necessarily every protected-schema object or trigger. Their metadata cannot
+prove there are no hidden/ungranted tables or triggers. The owner/DBA must separately
+confirm complete protected inventory/no triggers in read-only metadata preflight
+under specifically approved authority, and retain that attestation before backup.
+The current provisioning pre/post attestation passed; reverify if the database
+changes before a later approved backup. Do not widen the reader's grants to make
+that claim. Driver evidence covers only the approved visible seven tables.
+Writer schema-level privileges cover full visibility of its own two targets only.
+
+Database specialist checked official MariaDB references for the proposal:
+[GRANT privileges and scope patterns](https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant),
+[SHOW CREATE TABLE requires SELECT](https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-create-table),
+and [CREATE USER and host matching](https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user).
+Static references do not establish current account provisioning or live privilege
+behavior. Future account removal/revocation requires its own explicit approval.
+
+The account provisioning approval above is now consumed and verification passed.
+The SQL block is retained as an exact historical execution record with placeholders,
+not an instruction to run it again. No driver backup/create/restore/cleanup, strict
+SET or Feature execution was included. The next approval is target-operation-specific.
+
+### Scoped-driver continuation validation and handoff (2026-10-23 UTC)
+
+- Re-read permanent records/current source, verified canonical Marketplace/main,
+  HEAD and origin/main b8b3942, staged-empty and exactly the five accepted initial
+  modifications. No commit/push or database connection in this continuation.
+- Actual configured samass_database proposed the exact scoped SQL and corrected
+  ALTER privilege requirements; samass_backend authored driver/Guard integration;
+  samass_qa independently authored the new pure driver suite and extended Guard
+  tests; samass_security independently reviewed actual source and provisioning
+  plan. At most three simultaneous subagents, no descendants or overlapping writers.
+- Coordinator final dedicated pure command:
+
+      & 'C:\php84\php.exe' vendor/phpunit/phpunit/phpunit -c phpunit.stage15.xml --testsuite Stage15Pure --do-not-cache-result
+
+  PASS, exit 0, PHP 8.4.27 / PHPUnit 12.5.40: **328 tests, 2,764 assertions**,
+  0.628 seconds / 22 MiB, no failures/warnings. QA and Security independently matched counts;
+  the new driver file contributes 116 tests / 635 assertions. All 16 relevant PHP
+  files lint PASS; installed PHPUnit XML/XSD with LIBXML_NONET PASS; final changed
+  PHP syntax rechecks and git diff --check PASS. XML lists three exact pure classes,
+  still forces pure mode and excludes Feature/directory discovery/result caching.
+- Pure adapters store records/artifacts only in memory. Passing cases include all
+  four driver actions; denial cases include malformed approvals/ambient overrides,
+  unrelated targets, globally privileged/role/PROXY/wildcard/localhost accounts,
+  unsafe private store, malicious DDL/typed values, mismatched manifest/checksums,
+  six-entry ledger drift, counter limits, strict-mode failure and changed identity.
+  Partial CREATE/INSERT/DROP failures retain synthetic state and receipts. Missing
+  or drifted cleanup review/source/target evidence prevents destructive fake calls.
+- Independent ordinary findings corrected before final validation: matching
+  localhost fallback, private-store error redaction, ambient MYSQL collection,
+  native pure-mode enforcement, typed/counter/ledger validation, fixed absolute ACL
+  executable with minimal child environment, and strict cleanup snapshots. Previous
+  accepted preparation remains intact; no business rules or application changes.
+- Proposed SQL remains unexecuted. No account/user/grant creation, privilege probe
+  by DDL/DML, native PDO/ACL/file archive operation, SQL transaction/SET, database
+  create/drop, migration up/down/pretend, Feature run, backup, restore or cleanup.
+  No real database runtime PASS claimed. Actual Windows private-directory/ACL,
+  scoped account matching, SHOW GRANTS/SHOW CREATE presentation, exhausted-counter
+  behavior and restoration remain unverified until separately authorized execution.
+- Remaining gate is credential provisioning and its read-only verification only.
+  The administrative account may be used for that exact future owner-approved
+  provisioning/metadata review, never migrations/restoration/tests/cleanup. No
+  authentication/payment work, production/provider access, installs or Stage 15C.
+- Final Security verdict: PASS for actual source/provisioning/test preparation,
+  with no outstanding confirmed in-scope blocker. Native execution limitations,
+  scoped metadata visibility, maintenance window and external human-review trust
+  boundaries remain explicit. All four configured specialists completed.
+- Final preservation: 431 starting files -> 433 current files, exactly the new
+  driver and Unit test added, no missing files; 426 originals byte-identical.
+  Only state/roadmap/XML/Guard/GuardTest differ from this continuation's baseline.
+  The previously modified Feature file is byte-identical to its accepted initial
+  content; previous preparation was extended, not reset. Application/migrations/
+  .env/runtime/agent configuration unchanged. Credential-shape and trailing-space
+  scans PASS; no PHP process or PHPUnit cache remains. No server started.
+- Git closeout: main/HEAD/origin-main b8b3942 unchanged; six tracked modifications
+  plus two new files, none staged, no commit or push. Tracked modifications are
+  docs/ENGINEERING_STATE.md, docs/PRODUCTION_ROADMAP.md, phpunit.stage15.xml,
+  tests/Support/Stage15DatabaseGuard.php, tests/Unit/Stage15DatabaseGuardTest.php,
+  and the accepted prior tests/Feature/Stage15MigrationTest.php. Only the first
+  five were edited in this continuation. New files are the driver/Unit test above.
+
+### Checkpoint, team and safe validation
+
+- Expected starting HEAD e372d80af12e67e9fad24ab9076dfe3cad857289 verified, with
+  exactly nine new migrations, six new dedicated testing/configuration files and
+  two changed permanent documents; nothing already staged. No unexpected work.
+- Reused actual configured samass_database, samass_backend and samass_security
+  for independent read-only checkpoint reviews, then samass_qa for guard/test
+  preparation. At most three concurrent subagents, no nested delegation.
+  Database and backend approved the nine compatibility definitions; security
+  found no new checkpoint credential/data exposure or permission weakening.
+- Coordinator reran the pure suite before checkpoint: PHP 8.4.27 / PHPUnit
+  12.5.40, 147 tests / 1,905 assertions PASS; 14 new PHP syntax checks and
+  installed PHPUnit XSD validation PASS. No Feature or migration execution.
+- Staged only the 17 approved files, checked staged contents against reviewed
+  working blobs, scanned token/key shapes, reviewed the staged diff and passed
+  git diff --cached --check. Deliberately synthetic test values are not credentials.
+  No active Git hooks or unexpected push destination were found.
+- Commit b8b3942dff85c67bfe344c1dd179c10fe2ba559f, message
+  "feat: prepare Stage 15A database foundation safeguards", normal push exit 0.
+  HEAD, origin/main and a fresh remote refs/heads/main query matched. Tree was
+  clean immediately afterward. No force push, escalation or permission bypass.
+
+### Actual read-only preflight
+
+- Verified 127.0.0.1:3306, MariaDB 10.4.32-MariaDB, server hostname King,
+  server_id 1, lower_case_table_names 1, datadir C:\xampp\mysql\data\.
+  Local listener process 2148 is c:\xampp\mysql\bin\mysqld.exe. Listener is
+  bound to ::; no network/server configuration was changed. Test DSNs pin loopback.
+- Exact proposed names samass_stage15_rehearsal and samass_stage15_restore are
+  ABSENT in information_schema.SCHEMATA. Sanitized SHOW GRANTS review confirms
+  global ALL PRIVILEGES, sufficient visibility to establish current absence;
+  absence must be rechecked immediately before creation. No account/hash printed.
+- **Privilege limitation:** the available local account is globally privileged,
+  with no separate exact-target-scoped grants. Guard instructions are not database
+  privilege isolation. No account/grant changes were made or authorized. Prefer
+  owner/DBA-provided SELECT-only backup credentials and a writer scoped to these
+  two disposable schemas (exact SELECT/INSERT/CREATE/ALTER/DROP, no
+  global privileges, GRANT OPTION or access to samassmarketdb). The current owner
+  decision prohibits using the broad account for test writes; no acceptance bypass.
+- Existing .env safely inspected in memory: mysql, 127.0.0.1:3306/samassmarketdb;
+  no DB_URL, DATABASE_URL, DB_SOCKET or APP_CONFIG_CACHE override. No ambient
+  DB_ / DATABASE_ / MYSQL_ / APP_CONFIG_CACHE keys; bootstrap/cache/config.php
+  absent. Credentials remain private. No .env/global configuration edits.
+- Application config/database.php still defines mysql, sqlite, pgsql and sqlsrv
+  and uses DATABASE_URL. The isolated runner never loads this file, Laravel
+  Application/providers, .env, default test config or an alternate resolver.
+- Protected inventory remains exactly categorie/client/information/migrations/
+  produit/seller/similaire, all InnoDB; no triggers. Counts respectively
+  3/0/1/6/3/0/0. Six ledger entries 000001-000006 retain IDs/batches 1-6.
+  Types, indexes, defaults, schema and row digests match Stage 15A. Metadata
+  fingerprint: 8b528953fdf793d79aab6562d84322a84ca2a9635848b32d1676601904c6d7ee.
+- Server/global/current preserved-connection mode remains
+  NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION. It lacks STRICT and was
+  not changed. Current connection charset utf8mb4, connection collation
+  utf8mb4_general_ci; protected database collation utf8mb4_unicode_ci. Preserve
+  presentation settings for exact SHOW CREATE/row digest comparisons.
+
+### Source preparation and runtime boundary
+
+QA modified only Guard, its Unit test and the dedicated Feature file; the other
+three dedicated files and all migrations/application/dependency/config files stay
+unchanged from checkpoint. Final exact scenario/name mapping:
+rehearsal -> samass_stage15_rehearsal; verify-restored-backup ->
+samass_stage15_restore, always 127.0.0.1:3306 and utf8mb4_unicode_ci.
+Process scenario and approval scenario must agree. A JSON approval value is an
+execution input, never evidence of human approval by itself.
+
+The proposed connection policy requires named set_session_sql_mode approval:
+verify driver/database/version/port/charset/collation BEFORE one fixed
+SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION',
+then reread and verify the exact mode token set and target identity. No GLOBAL
+statement, caller SQL, options/init command, unrelated connection, or later SET
+through Laravel's query hook is allowed. Pure-mode native connection denial stays.
+Only disposable sessions may receive this initialization after owner approval;
+backup/preserved sessions remain read-only and their mode unchanged.
+
+The final guard hardpins port 3306, version 10.4.32-MariaDB and collation
+utf8mb4_unicode_ci even when approval/config agree on another value; independent
+coordinator/backend/security review caught and corrected that earlier mismatch.
+Native PDO multi-statements are disabled. Pure spies verify zero callbacks for
+wrong target/missing session approval/pure mode, setter ordering/failure and exact
+post-mode/identity; shared snapshotDigest tests pin Unicode/slashes/scalar types.
+
+Coordinator final pure suite: exit 0, 176 tests / 1,994 assertions, 0.614 seconds,
+22 MiB. QA and independent Security obtained the same passing counts. All 14
+relevant PHP files lint PASS and dedicated PHPUnit XML/XSD PASS. Backend separately
+passed three changed-PHP lints and final source/test-strategy review; Security
+passed final source/procedure/privacy review, retaining the GLOBAL privilege
+approval limitation. git diff --check passed. No real SET, transaction control, backup exporter, import,
+CREATE/DROP DATABASE, migration up/down/pretend or Feature test has run.
+
+### Exact proposed operations requiring owner approval
+
+1. Recheck this local server/process identity, both names' absence and protected
+   baseline. Fail if either proposed target already exists; never reuse/drop a
+   pre-existing database. Record databases created by this run in private evidence.
+2. On a standalone protected-source PDO, verify exact seven-table inventory,
+   InnoDB/no triggers, schema/counter metadata and unchanged baseline; execute
+   SET TRANSACTION ISOLATION LEVEL REPEATABLE READ followed by
+   START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY for a consistent backup
+   read. SELECT each exact table ORDER BY id; SHOW CREATE TABLE each; COMMIT ends
+   the read-only transaction (ROLLBACK only to end a failed read). No source
+   DDL/DML, locks, grants, mode changes or migrations. Stop if schema/counters
+   change during capture; do not assume transactional DDL protection.
+3. Capture a narrow logical JSON archive containing only those seven tables'
+   exact CREATE definitions, complete ordered typed rows and original
+   AUTO_INCREMENT counters. Store outside Git in a fresh private directory
+   C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage15b-<UTC-run-id>\,
+   with inherited access checked to exclude other ordinary users. Never print
+   rows/passwords or put credentials in argv/archive. Independently capture
+   the verifier manifest directly from the same consistent source snapshot, not
+   derived only from the archive. Save archive SHA-256, manifest SHA-256 and capture references.
+   Exact snapshot codec: Guard::snapshotDigest(SHOW CREATE result[1], PDO_ASSOC
+   SELECT * ORDER BY id rows), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE,
+   default slash escaping and preserved PDO scalar types/column order. The
+   earlier Stage 15A slash-unescaped row hashes are NOT restore manifest inputs.
+4. Create only these two databases, WITHOUT IF NOT EXISTS, via an individually
+   reviewed bootstrap connection after server/absence checks:
+
+       CREATE DATABASE `samass_stage15_rehearsal` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+       CREATE DATABASE `samass_stage15_restore` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+   Never issue USE or accept arbitrary/qualified caller SQL. Creation connection
+   has no selected business database. Reverify target identity on dedicated PDOs.
+5. Restore the checksum-verified archive ONLY to the empty exact restore target
+   under the fixed approved strict session. Validate archive shape/table/column
+   inventory and one CREATE TABLE statement per table against independently
+   captured source metadata, not a general SQL script. Disable multi-statements;
+   execute the seven reviewed unqualified CREATE definitions and parameterized
+   INSERT statements with explicit columns. Preserve nulls/decimal strings/IDs,
+   dates/text, all six migration rows/batches and actual AUTO_INCREMENT values
+   from SHOW CREATE (never MAX(id)+1). No routines/events/triggers/users/grants,
+   DEFINER, USE, mode directives or cross-schema statements. Recheck exact
+   target/config before every DDL/DML. Verify full seven-table schema/count/row
+   and ledger manifest; stop/retain partial target if any mismatch occurs.
+6. On the separate EMPTY rehearsal database, run the explicit Feature scenario
+   below, using only Guard::MIGRATIONS' 15 paths, never general artisan migrate.
+   It creates a migrations ledger, applies existing six business definitions,
+   inserts synthetic fixtures, exercises incompatible role-table failure and
+   post-DDL ledger-log failure/retry, drops its own synthetic role table twice,
+   then applies the nine new files and checks all 16 tables/15 ledger records.
+   It tests second-run no-op, types/index order/precision/boundaries and six-table
+   preservation. No scaffold migrations, seeders, fresh/reset/refresh/rollback.
+7. Run separate restored-backup verifier against samass_stage15_restore with
+   independently captured seven-table manifest and backup/restoration references.
+   Verifier SELECT/metadata only after its explicitly approved session mode.
+   Repeat protected-source snapshots afterward; require same schema/rows/counts/
+   ledger/global mode, reconcile partial-DDL evidence with Security and QA.
+8. Only if separately included in the owner's approval, after successful review
+   and private evidence retention, verify exact identity and this run's creation
+   records, disconnect target users and execute individually:
+
+       DROP DATABASE `samass_stage15_rehearsal`;
+       DROP DATABASE `samass_stage15_restore`;
+
+   No IF EXISTS, wildcard cleanup, automatic finally/teardown drops or deletion
+   on failure. Retain failed targets/archive for diagnosis and obtain a new exact
+   recovery decision if the bounded plan cannot complete. Never restore/migrate
+   samassmarketdb; recovery here means retained evidence and disposable targets.
+
+The source-only continuation implements tests/Support/Stage15RehearsalCommand.php,
+tests/Unit/Stage15RehearsalCommandTest.php and explicit third pure-test registration
+in phpunit.stage15.xml, extending Guard/GuardTest without discarding prior work.
+The driver imports no application, .env, vendor autoloader or SQL dump. Importing
+it declares classes only; the native CLI activates only for direct execution with
+separately approved per-action process inputs. Pure mode hard-denies native PDO
+and filesystem adapters. Current implementation/review evidence below is source
+and in-memory testing only, not an executed backup or rehearsal.
+
+Driver commands exist in source but MUST NOT be run before later operation approval:
+
+    & 'C:\php84\php.exe' tests/Support/Stage15RehearsalCommand.php backup
+    & 'C:\php84\php.exe' tests/Support/Stage15RehearsalCommand.php create
+    & 'C:\php84\php.exe' tests/Support/Stage15RehearsalCommand.php restore
+    & 'C:\php84\php.exe' tests/Support/Stage15RehearsalCommand.php cleanup
+
+Inputs: STAGE15_DRIVER_MODE=approved-driver and STAGE15_DRIVER_APPROVAL_JSON with
+exact keys approval_id,run_id,host,port,server_version,charset,collation,
+evidence_directory,action,operations,evidence_sha256,review. Run ID is
+YYYYMMDDTHHMMSSZ-<eight lowercase hex>; directory is exactly EVIDENCE_ROOT plus
+stage15b-<run-id>, already created privately by the owner under separate file-operation
+authorization. Driver does not create/repair directories or ACLs. Credentials are
+only STAGE15_BACKUP_USERNAME/PASSWORD and STAGE15_WRITER_USERNAME/PASSWORD,
+using the exact two scoped account names above. Never read .env or use admin fallback.
+Reject cached config, ambient DB_/DATABASE_/MYSQL_/APP_CONFIG_CACHE overrides,
+malformed/action-mismatched envelopes and source-only native activation.
+
+Exact ordered operations per action:
+
+- backup: connect_backup,read_only_snapshot,write_private_evidence.
+- create: connect_writer,create_databases,write_private_evidence.
+- restore: connect_writer,set_session_sql_mode,restore,write_private_evidence.
+- cleanup: connect_backup,connect_writer,set_session_sql_mode,cleanup,write_private_evidence.
+
+Backup requires empty evidence_sha256 and null review. Later actions pin the SHA-256
+of checksums.json returned by backup, validating archive/manifest bytes and run
+references before connection. Only cleanup accepts review: exact keys
+human_review_reference,success_sha256,test_result_sha256. No JSON value itself
+supplies human authorization. No SQL/name/path argument, default action, credential
+argv, automatic cleanup or execution on import.
+
+Implementation safeguards:
+
+- Standalone backup uses only the scoped reader, identity/grant/role checks, one
+  read-only consistent transaction, two independent captures within that snapshot,
+  fixed seven-table schema/ledger validation and private exclusive evidence writes.
+  Source SQL mode stays unchanged; no source DDL/DML. Transaction exit uses COMMIT
+  or read-only ROLLBACK on failure. Hold an owner-controlled maintenance window:
+  transactional rows do not make concurrent DDL/metadata atomic.
+- Archive format samass-stage15-v1 contains exact source/run/table keys, typed
+  complete rows, original CREATE text and counters. Validation compares exact
+  columns/defaults/types/indexes to the six existing migration definitions and
+  unsigned-INT migration ledger. It renders new canonical statements; archive SQL
+  is never executed. Reject comments, extra/qualified statements, foreign objects,
+  unknown options, incompatible values and malformed/changed evidence. Preserve
+  signed IDs/DECIMAL strings/NULLs/UTF-8/counters and exact six ledger records.
+  Zero primary IDs and invalid/zero dates are unsupported under this fixed session
+  policy and fail before target writes; do not silently convert them or change mode.
+- Native PDO pins loopback/port/names/account profiles, native prepares, typed
+  fetches and disabled multi-statements. Actual scoped CURRENT_USER/CURRENT_ROLE/
+  SHOW GRANTS checks precede fixed strict SET, repeat before sensitive operations,
+  and reject broader access or unknown syntax. Selected disposable restore/cleanup
+  connections and the separate Feature harness verify the complete strict mode
+  token set. No-database create/drop bootstrap handles fixed schema DDL only.
+- Restore requires checksum provenance, this run's creation receipts and an EMPTY
+  exact restore target. Execute only canonical CREATE and explicit-column prepared
+  INSERT, then compare all seven SHOW CREATE/typed ordered-row/count hashes with
+  the independently captured source manifest, including counters and ledger.
+- Private evidence is only under the fixed outside-Git root. Native Windows audit
+  checks real paths, every ancestor for reparse points, current-user ownership and
+  allow ACEs limited to current SID/SYSTEM/Administrators before access and before
+  writing protected bytes. It pins absolute Windows PowerShell, passes a minimal
+  OS-only environment, creates files exclusively, refuses overwrites and performs
+  no ACL repair. Actual native filesystem/ACL behavior remains UNEXECUTED.
+- Failures redact driver chains, query bindings, authentication clauses and record
+  contents; disconnect and retain partial schema/files. Partial create/drop receipts
+  remain for diagnosis; no rollback/reset/finally cleanup or automatic privilege repair.
+- Cleanup requires exact creation/restore receipts and separately human-reviewed
+  success.json/test-result.json hashes, actual Feature PASS evidence and matching
+  protected/restored/full rehearsal snapshots. Recheck targets immediately before
+  exact drops; stop on drift. These review files must be prepared from actual future
+  results and approved by the coordinator/owner, not fabricated by the driver.
+  That external human-review provenance is a trust boundary, not an automated test
+  attestation. Exclusive maintenance is required against concurrent privileged DDL.
+
+### Exact future test commands (DO NOT RUN before target approval)
+
+From canonical Marketplace, prepare process-only STAGE15_MODE=approved-disposable,
+STAGE15_DB_HOST=127.0.0.1, STAGE15_DB_PORT=3306, private STAGE15_DB_USERNAME/PASSWORD,
+exact STAGE15_DB_DATABASE and matching STAGE15_SCENARIO. Preserve/restore ambient
+variables in finally; never modify .env or print approval/credentials. Provide
+STAGE15_APPROVAL_JSON with owner-approval reference, exact scenario/target/server
+version 10.4.32-MariaDB/charset utf8mb4/collation utf8mb4_unicode_ci and operations:
+rehearsal connect,set_session_sql_mode,migrate,fixtures,drop_tables;
+restore verifier connect,set_session_sql_mode,restore. For restore verification
+also pass STAGE15_RESTORE_MANIFEST_JSON, hashes/references only, never data rows.
+
+    & 'C:\php84\php.exe' vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap tests/stage15-bootstrap.php --do-not-cache-result --fail-on-warning --fail-on-risky --fail-on-skipped --fail-on-empty-test-suite --filter testExplicitDisposableRehearsalPreservesSixTablesAndExercisesRecovery tests/Feature/Stage15MigrationTest.php
+    & 'C:\php84\php.exe' vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap tests/stage15-bootstrap.php --do-not-cache-result --fail-on-warning --fail-on-risky --fail-on-skipped --fail-on-empty-test-suite --filter testSeparatelyRestoredBackupMatchesApprovedManifest tests/Feature/Stage15MigrationTest.php
+
+These commands do not export/import/create/drop databases. Those separately
+approved driver operations must precede/follow them in the order above. A nonzero
+exit, wrong identity, drifted config/mode/manifest, unexpected table/ledger/data,
+existing target, broader-than-approved operation or inability to protect archive
+privacy stops execution; no repair shortcut. Current critical auth/payment/TLS/
+ownership/currency/offre blockers remain; no business-route bootstrap is permitted.
+
+At the accepted preflight closeout, read-only protected snapshots matched exactly:
+schema/rows/counts/ledger/metadata fingerprint unchanged, both proposed target
+names still absent and global SQL mode unchanged. No backup or restoration exists
+from Stage 15B and no disposable runtime PASS is claimed. Five tracked files remain
+modified, none staged: this document, roadmap, Guard, Guard Unit test and Feature
+test. New Stage 15B edits are not committed/pushed. Final SHA-256 comparison against
+the 431-file starting inventory confirms 426 files byte-identical and only these
+five approved files changed, with no additions/missing files; .env, runtime,
+migrations, application and agent configuration are preserved. Final token-shape
+scan and git diff --check passed, staged index empty, and a fresh remote main query
+matched b8b3942. That preparation's specialists completed; no server was started.
+This is historical preflight-closeout evidence. The scoped-driver continuation
+does not reconnect to the database and will record its own source/test/file evidence.
+
+**Exact next task:** scoped provisioning/read-only verification passed as recorded
+at the top. Obtain separate exact-target operation approval before any backup,
+strict SET, database creation/restoration/cleanup or Feature execution. Stage 15B
+remains PARTIAL; never treat the account grants as permission to execute tests.
 
 ## Stack and local requirements
 
@@ -60,6 +785,7 @@ Historical Stage 1–14 evidence belongs to the original workspace. Stages 14B/1
 | Post-14C team setup | Approved 14B/14C records committed/pushed as f023644. Initial parser/loader and role-directed probes passed; the original native-activation limitation is historical. Current configured-role invocation evidence is recorded in the Stage 15 planning section below. |
 | Stage 15 planning | User-approved static schema reconciliation in canonical Marketplace on 2026-10-23. Ten source-referenced missing tables identified, nine with a proposed definition and offre unresolved. Implementation, database metadata revalidation and migration execution remain pending. |
 | Stage 15A | PASS for approved source/test preparation on 2026-10-23 at main/e372d80. Nine new migration files and six dedicated guard/test/config files authored. Coordinator pure suite: 147 tests, 1,905 assertions PASS; 14 new PHP files lint and PHPUnit XSD PASS. Two approved read-only database snapshots match. No migration execution or database-changing tests; Stage 15B remains unauthorized. |
+| Stage 15B | PASS for bounded local disposable execution, 2026-10-23, canonical main/b8b3942. Scoped backup7/independent manifest/create2/restore7 PASS; native rehearsal1test418assertions and restoreverifier1test10assertions PASS; pure328/2764 PASS. Both synthetic role recovery drops/partial-DDL-ledger retry/no-op PASS. QA/Security recorded-evidence review PASS, exact2DB cleanup PASS, protected7/globalmode unchanged and targets absent. Evidence/limits/next Stage15C approval gate are at the top. |
 
 Original local checkpoints: bce145d2e3195b638b7f10f16e1d1987a5ce43ea (six dependency/bootstrap files) and e5406b5f6eb1291ab35fa9021e2eb93af939bc7a (five migrations and seeder). Stage 14 repairs were uncommitted in the original folder and are included here. The original repository/history is preserved locally and must never be pushed to this canonical repository.
 
@@ -122,15 +848,17 @@ earlier trust/activation limitations describe the initial setup session only.
 Seven custom role names are available in this session, with three subagent slots
 in addition to the coordinator. Global Codex settings remain unchanged.
 
-Stage 15A source/test preparation and local read-only metadata verification are
-complete within the limits below. Exact next task: review its 17-file change set,
-then approve Stage 15B's named disposable MariaDB target, strict-session setup and
-backup/restore/rehearsal operations. A proposed name is
-samass_stage15_test_stage15b on 127.0.0.1:3306; it has NOT been created or inspected.
-No current samassmarketdb write or migration is included. Its preserved baseline
-must remain outside disposable testing. Current server defaults are non-strict;
-creating another database alone will not satisfy the harness's strict-mode gate.
-Resolve the approved isolated session/server setup before any future execution.
+Stage15A checkpoint b8b3942 is pushed. Stage15B bounded local execution PASS is
+recorded at the top: private backup/independent manifest, exact two disposable
+targets, strict sessions, nine new migrations, both Feature/recovery scenarios,
+restoration, independent QA/Security evidence review and success-gated cleanup.
+Both disposable names are now absent; protected samassmarketdb remains unchanged.
+The eight existing outstanding source/config/document files are uncommitted.
+Exact next task is review/approval of a separate Stage15C protected-local migration
+proposal, including exact nine pending paths, fresh backup/preservation checks,
+appropriately scoped credentials and partial-DDL/ledger recovery authority. The
+current test account cannot access samassmarketdb; no administrator fallback.
+No future SQL is authorized by this handoff or consumed Stage15B approval.
 offre and security/business enablement remain separate gates. Commit/push requires
 separate explicit user approval regardless of the host's Full Access setting.
 
@@ -484,6 +1212,10 @@ another explicit operation approval after successful disposable evidence.
 
 ## Stage 15A database foundation source implementation (2026-10-23 UTC)
 
+Historical closeout below records the state before checkpoint publication. Current
+checkpoint, exact target names, source preparation and next task are in the Stage
+15B section at the top; its approval gate supersedes Stage 15A's example proposal.
+
 ### Authorization, baseline and actual team
 
 User approved the exact nine-table plan and six-file safeguards, allowed coordinator
@@ -651,7 +1383,7 @@ TLS defects remain production blockers. Nullable/nonunique compatibility is not 
 secure account/checkout contract. Stage 15A PASS means source/test preparation only;
 full Stage 15 and all database execution acceptance remain unfinished.
 
-### Exact next task: Stage 15B approval proposal (not begun)
+### Historical next task at Stage 15A closeout (superseded by Stage 15B above)
 
 1. Review this 17-file source/documentation set. No staging, commit, push or merge
    is authorized; obtain separate publication approval if a checkpoint is desired.
