@@ -4,7 +4,7 @@ Last Updated: 2026-10-23 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-Stage 14A: clean private GitHub snapshot and permanent memory passed pre-publication static/security checks; remote publication is pending; publication verification is recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
+Stage 14A: completed private GitHub source publication. Initial fresh root commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed and remote/document contents verified; details and validation limits are recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
 
 ## Stage 14: Storefront repairs
 
@@ -12,7 +12,7 @@ Stage 14A: clean private GitHub snapshot and permanent memory passed pre-publica
 - Status: Completed and runtime-tested in ORIGINAL workspace; copied here, clean-workspace runtime pending.
 - Acceptance criteria: Public bilingual browsing, valid/invalid popups, locale-aware product links, empty media and image fallbacks pass without fixture mutations.
 - Dependencies/blockers: New workspace must be bootstrapped separately; other legacy routes remain insecure.
-- Verification/commit reference: Stage 14: 16 HTML, six popup, four invalid-ID checks; three browser popup interactions; original checkpoints bce145d/e5406b5 cover earlier work, repairs were uncommitted.
+- Verification/commit reference: Stage 14: 16 HTML, six popup, four invalid-ID checks; three browser popup interactions; original checkpoints bce145d/e5406b5 cover earlier work; clean source commit ac1405a319bebb175cde6003d187ebea7ed591ab includes the formerly uncommitted repairs.
 
 ## Stage 15: Complete business database
 

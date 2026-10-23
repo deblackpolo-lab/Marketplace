@@ -6,9 +6,9 @@ Last Updated: 2026-10-23 (UTC)
 
 Samass Market is an existing general multi-vendor e-commerce marketplace, modernized from Laravel 7. Preserve useful features and existing data. It is not a pharmacy-specific application; legacy artwork is not a business-model decision.
 
-Canonical target: https://github.com/deblackpolo-lab/Marketplace (private). Clean workspace: sibling folder Marketplace under the developer's Documents directory. Primary branch: main. Stage 14A starts fresh history; legacy hashes below are provenance references only, never ancestors to push. Use git status, git log, and git rev-parse HEAD for the current exact revision.
+Canonical repository: https://github.com/deblackpolo-lab/Marketplace (private). Clean workspace: sibling folder Marketplace under the developer's Documents directory. Primary branch: main. Stage 14A starts fresh history; legacy hashes below are provenance references only, never ancestors to push. Use git status, git log, and git rev-parse HEAD for the current exact revision.
 
-Publication status: clean snapshot prepared; final staged checks and remote verification pending. Do not infer that publication has passed until this section is updated with verified evidence.
+Publication status: Stage 14A source publication VERIFIED on 2026-10-23. Initial clean source commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed normally to private origin/main (exit 0). Git remote SHA and authenticated GitHub API content checks matched AGENTS.md, this handoff, the roadmap and README. A documentation-only follow-up records this evidence; use git rev-parse HEAD / origin/main for the latest exact documentation commit.
 
 ## Stack and local requirements
 
@@ -42,7 +42,7 @@ Runtime evidence below belongs to the original local workspace, not this clean w
 | 12 | Five ordered storefront migrations and explicit local-only synthetic seeder prepared, statically validated. |
 | 13 | Five migrations and seeder passed (exit 0 each); 17 initial HTTP checks ended in 200. Missing similaire and image issues identified. |
 | 14 | New similaire migration passed; 16 storefront HTML pages, six popup requests and four invalid-ID checks passed. English/French popup controls clicked in browser; fallback images loaded; language-aware links verified. |
-| 14A | Fresh-history snapshot/security sanitation/documentation in progress; see publication status and final validation log. |
+| 14A | Clean private GitHub source snapshot published and remote-verified; permanent instructions, state and roadmap established. Clean-workspace runtime remains pending. |
 
 Original local checkpoints: bce145d2e3195b638b7f10f16e1d1987a5ce43ea (six dependency/bootstrap files) and e5406b5f6eb1291ab35fa9021e2eb93af939bc7a (five migrations and seeder). Stage 14 repairs were uncommitted in the original folder and are included here. The original repository/history is preserved locally and must never be pushed to this canonical repository.
 
@@ -131,3 +131,5 @@ This data dictionary contains column definitions only, extracted from the old sc
 Initial-history whitespace checks apply to all copied files, including legacy lines. The clean snapshot normalizes trailing whitespace, extra blank EOF lines, and mixed space-before-tab indentation in 112 copied text files. Original files and binary assets are untouched. All other copied source compares exactly after this documented whitespace normalization, apart from the two credential-only sanitation files above. No feature rewrite or Stage 14 repair was started during Stage 14A.
 
 Stage 14A pre-publication checks: 318 original source files accounted for; 333 intended staged files reviewed; 208 text files scanned for credential shapes and original sensitive literals with no findings; 38 static image metadata checks found no GPS metadata. All 87 standalone PHP source files passed syntax checks after formatting; Composer manifest/lock validation and standalone storefront JavaScript syntax passed. Actual sanitized seller credential expressions refused unset values and retained their configured hash path in isolated checks; no application/database code was executed. The staged whitespace check passed. New-workspace runtime and a new dependency-advisory audit were not run.
+
+- 2026-10-23: Stage 14A initial source commit ac1405a319bebb175cde6003d187ebea7ed591ab published to private main with no original Git ancestors. Remote document contents matched the committed blobs. All 572 original non-vendor files and original HEAD e5406b5 were verified unchanged; no database connections/writes or application bootstrap occurred in this task. The new workspace has a clean source tree and no .env/vendor. Next task remains separately authorized clean-workspace bootstrap, not repeat migrations or Stage 14 repairs.
