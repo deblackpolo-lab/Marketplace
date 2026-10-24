@@ -2,6 +2,12 @@
 
 Last Updated: 2026-10-24 (UTC)
 
+Current reviewed source checkpoint: ba30112d9c0ce58ba2ecff9f1a5d5dd1e9092a06,
+published normally to private origin/main on2026-10-24; postcommit pure924/8,093
+PASS. This publication record is a documentation-only follow-up; inspect actual
+Git HEAD/origin/main for that follow-up's exact revision. Stage15 development
+foundation and bounded guest handoff PASS; Stage16 is planning only.
+
 ## Project, source of truth, and business model
 
 Samass Market is an existing general multi-vendor e-commerce marketplace, modernized from Laravel 7. Preserve useful features and existing data. It is not a pharmacy-specific application; legacy artwork is not a business-model decision.
@@ -133,11 +139,11 @@ Owner must approve identity/status/uniqueness/recovery/logout policies, exact so
 and schema scope, scoped runtime credentials and isolated synthetic authentication
 test writes. offre remains deferred; dependent product deletion stays unapproved.
 
-Publication is explicitly authorized for the accepted scoped Stage15 checkpoint,
+Publication was explicitly authorized for the accepted scoped Stage15 checkpoint,
 after staged review. Origin was freshly verified private/main/push-enabled and
-remote main matched c4c1ee5. No embedded remote credentials. Final commit/push
-evidence will be recorded after execution; older historical publication restrictions
-below describe their original requests and do not cancel this authorization.
+remote main matched c4c1ee5 before publication. No embedded remote credentials.
+Normal push and matching remote evidence are recorded below; older historical
+restrictions describe their original requests and do not cancel this authorization.
 The handoff's agreed Stage15 development foundation and bounded guest integration
 are complete. Exact next implementation milestone is owner-approved Stage16 secure
 identity/recovery/session/throttle work under the decisions and isolation contract
@@ -195,6 +201,40 @@ Both PHP syntax checks and diff whitespace checks PASS. Security independently
 reviewed the source/test diff; final corrected checkpoint/publication follows below.
 Source hashes: inspection support68498032f1911ba222b9e4fe74f341c4b438c73f87493be86132b07ed997e269;
 inspection Unit7bca0c7a5568d6a4474249f48c5ed1cac750b3963ea99f7be8e3f46820569ae7.
+
+### Actual Git publication and final boundary: PASS
+
+Security independently reran the corrected pure suite:924tests/8,093assertions,
+exit0. Exact four-file correction staging was reviewed: State/Roadmap/inspection
+support/inspection Unit, index contents equal reviewed files, zero extra changes,
+cached whitespace and sensitive-shape scans PASS. Corrective commit
+ba30112d9c0ce58ba2ecff9f1a5d5dd1e9092a06 follows the21-file checkpoint above.
+Coordinator reran the full pure suite AFTER that commit:924/8,093 PASS exit0,
+thereby exercising actual later-HEAD refusal branches; no native/Feature/SQL.
+
+Normal git push origin main exited0: c4c1ee5..ba30112, no force/history overwrite.
+Fresh remote refs/heads/main exactly matched local ba30112d9c0ce58ba2ecff9f1a5d5dd1e9092a06.
+Working tree/index/untracked inventory were clean after push. Only accepted
+Stage15 source,tests,permanent instructions and documents were published; no
+credentials/.env/private diagnostics/backups/runtime/dependencies or legacy history.
+This two-document publication receipt is itself an authorized reviewed follow-up;
+its exact commit/remote result is reported by final Git verification, avoiding a
+self-referential fabricated commit hash in its own contents.
+
+Task changes beyond preserved starting work: ENGINEERING_STATE,PRODUCTION_ROADMAP,
+STAGE15_DEV_V2_RUNBOOK,STAGE16_AUTH_ASSESSMENT; Unit DevelopmentPlan/ProtectedMigrationCommand/
+IndependentInspection tests; Support IndependentInspection. All other449-baseline
+paths, original .env/key/runtime and initialization source/migration/guard/seeder
+hashes remain preserved. All test servers/owned browser context are stopped/closed.
+
+**Exact next authorization:** approve the bounded Stage16 secure-authentication
+milestone from STAGE16_AUTH_ASSESSMENT.md, adopting/revising client/customer/seller
+and administrator/status/uniqueness/recovery/verification/logout policies; name exact
+models/controllers/requests/config/routes/forms/schema scope, critical legacy reset
+and public permission-boundary closures, fictional identities, scoped runtime CRUD
+credentials and isolated database-changing tests. No accounts/grants/schema/auth
+code or persistent switch follow automatically. offre/dependent deletion remains
+deferred. Production and real payment/customer operations remain blocked.
 
 ## Stage 15 Laravel-native initialization: PASS (2026-10-24 UTC)
 
