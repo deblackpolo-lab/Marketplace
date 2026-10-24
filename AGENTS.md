@@ -15,6 +15,7 @@ These instructions apply to this repository and all development stages. Explicit
 11. Commit/push only when the current user or established task authorization permits it and applicable security/review checks pass. Otherwise leave changes reviewable and request the required approval. Stage exact intended files, inspect the staged diff, scan for secrets/data, and run git diff --cached --check. Never force-push or import the legacy sensitive Git history.
 12. Keep local test servers bound to 127.0.0.1 and stop them after testing unless the user requests otherwise. Inspect/backup existing runtime files: Laravel session garbage collection can delete expired files during browsing. Runtime artifacts must remain untracked.
 13. End with a concise self-contained report: exact changed files, tests/results and their limits, commit/push status, blockers, and the smallest next action.
+14. Prefer built-in framework capabilities where practical. If a custom development safeguard repeatedly blocks legitimate work because of its own defects, reconsider the approach with proportionate safeguards instead of continually expanding it. Preserve existing source, tests and evidence. Keep target, privilege, credential and task-approval boundaries; maintain stronger safeguards for production, real customer information and financial transactions.
 
 ## Permanent multi-agent milestone workflow
 

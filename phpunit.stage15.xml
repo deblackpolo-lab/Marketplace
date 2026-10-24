@@ -12,10 +12,16 @@
             <file>tests/Unit/Stage15DatabaseGuardTest.php</file>
             <file>tests/Unit/Stage15MigrationDefinitionTest.php</file>
             <file>tests/Unit/Stage15RehearsalCommandTest.php</file>
+            <file>tests/Unit/Stage15ProtectedMigrationGuardTest.php</file>
+            <file>tests/Unit/Stage15ProtectedMigrationCommandTest.php</file>
+            <file>tests/Unit/Stage15IndependentInspectionTest.php</file>
+            <file>tests/Unit/DevelopmentStorefrontSeederTest.php</file>
+            <file>tests/Unit/Stage15DevelopmentPlanTest.php</file>
         </testsuite>
     </testsuites>
     <php>
         <!-- Ambient opt-in cannot turn this default command into a DB run. -->
         <env name="STAGE15_MODE" value="pure" force="true"/>
+        <env name="STAGE15C_MODE" value="pure" force="true"/>
     </php>
 </phpunit>

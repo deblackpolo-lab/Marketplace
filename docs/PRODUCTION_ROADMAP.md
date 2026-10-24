@@ -1,10 +1,232 @@
 # Samass Market production roadmap
 
-Last Updated: 2026-10-23 (UTC)
+Last Updated: 2026-10-24 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
 Stage 14A: completed private GitHub source publication. Initial fresh root commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed and remote/document contents verified; details and validation limits are recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
+
+## Stage 15 handoff / Stage 16 readiness (2026-10-24 UTC)
+
+- Owner-approved guest integration and reviewed private-main checkpoint begin from
+  canonical Marketplace/main/c4c1ee5; existing five tracked/sixteen untracked files
+  preserved. Actual Database, Backend, Frontend, Security, QA and Documentation
+  roles used in waves of at most three, no children.
+- Fresh native read-only verification PASS:15 business tables+ledger,15 migration
+  records,28secondary indexes,seven fictional records; exact accepted physical/
+  schema/rows/counters/ledger and protected original seven-table/global/log baseline.
+- Private loopback guest harness isolates process configuration and runtime, backs
+  up original runtime and enforces strict READ ONLY connections/SELECT fences.
+  Initial launcher metadata typo and Windows absolute-cache path handling corrected
+  in temporary source using built-in Laravel support; failed runs preserved.
+- Final guest acceptance PASS:30HTTP cases (16HTML/sixJSON/eightexpected404),
+  eight normal popup open/close cases across English/French home/category and
+  desktop1366/mobile390, canonical URL+translated-content locale switches,
+  catalogue/detail rendering and local assets. No application fix needed. One
+  initial card-title assertion corrected for existing deliberate truncation;
+  full translated name/price pass JSON/direct detail checks.
+- Final native before/after equality PASS against accepted development/protected
+  fingerprints/records/counters/ledger/objects/globalmode/logs;72GETmetadata
+  (45verified200/19redirects/8expected404),no unexpected status. Server stopped,
+  context closed/listener absent;79originalruntime backups,449hashes/no missing,
+  only fourdocs/twoUnit tests changed by handoff; .env/runtime unchanged.
+  Private evidence stage15handoff-20261024T220821Z-c32acbf0. Expected external
+  CSPdenials are distinct from JS faults; unpublished/lightbox/auth/payment remain
+  untested. Publication evidence follows its reviewed execution in State.
+- Pure QA PASS917tests/7,988assertions. Checkpoint-aware test assertions preserve
+  historical source pins and intentional CLI refusal after HEAD changes. Old
+  initialization tools/failed-run evidence remain preserved; no rerun authorized.
+- Stage16 source architecture/acceptance assessment is ready for owner decision:
+  native client/admin guards on client/singular user, fictional modern-hash
+  identities, separate recovery brokers, signed authenticated verification,
+  throttling and session lifecycle. No auth implementation or runtime acceptance.
+  Exact next implementation: owner-approved Stage16 identity/recovery/session/
+  throttle milestone. Owner approval must settle status/profile/uniqueness/recovery/session policies,
+  exact source/schema changes, scoped runtime credentials and isolated test writes.
+  Tokenless reset/public permission mutations must close before enablement;
+  broader record policies remain Stage17. offre/dependent deletion remain deferred.
+- No migrations/seeders/accounts/grants/persistent switch/auth/payment/production
+  operations in this handoff. Source/evidence and final status in engineering state.
+
+## Stage 15 Laravel-native initialization: technical foundation PASS
+
+- 2026-10-24 UTC, canonical Marketplace/main/c4c1ee5. Actual Database, Backend,
+  Security, QA and Documentation roles, maximum3 concurrent/no descendants.
+- Owner selected standard Laravel capabilities:95-line private settings adapter,
+  built-in configuration parser before normal factory, exact15 native --path
+  migrations and separate unchanged guarded db:seed. Small private stdin launcher;
+  no old runner/Gate dependency, guard expansion or application-code changes.
+- Source/disabled-lifecycle PASS: PHP8.4.27/Laravel13.38.0,15 exact hashes,
+  unchanged guard/seeder,27 QA lifecycle cases/88assertions and917pure/7986assertions.
+  Separate native evidence follows; source tests alone establish no database state.
+- Fresh qualified preflight PASS existing empty dev_v2/protected baseline. Actual
+  restricted PDO identity/grants/NULLrole/strict6 verified before native writes.
+- Native migrate ONCE PASS15/15; native empty verification PASS16tables/112columns/
+  28secondary+16primary indexes, fourDECIMAL(18,2),15 ordered batch1 ledger rows,
+  all15business tables empty. Qualified pre-seed preservation PASS.
+- Native guarded seed ONCE PASS; verification exactinformation1/categorie3/produit3,
+  approved fictional values/publication/counters, other12business tables0/ledger
+  unchanged. Exact target object inventory; no scaffold or unexpected records.
+- Final qualified protected PASS: original7 schema/counter/row/count/6ledger and
+  globalmode/logging unchanged. All7 phases exit0/no timeout/stderr/retry. Database,
+  Security and QA independent source/record acceptance PASS, not independent SQL.
+- Private evidence stage15devv2-20261024T131554Z-b5b46056; hashes/source archive and
+  precise validation limits in State. All449 files identical before docs; current
+  project edits only permanent instructions/team/state/roadmap/runbook.
+- **Agreed fifteen-table development technical foundation COMPLETE.** offre
+  explicitly deferred/dependent deletion unapproved. Persistent application still
+  selects original database; no switch/browser/auth/payment/Stage16/production.
+  Consumed initialization approval authorizes no rerun, provisioning or cleanup.
+- Permanent AGENTS/team principle: use practical framework capabilities; reconsider
+  repeatedly defective custom development safeguards, preserve tooling/evidence,
+  and maintain stronger production/customer/financial protections.
+- Exact next task: separately approve Stage16 after identity/provider/password
+  transition/recovery/activation decisions and test scope. App-account provisioning,
+  persistent switch, guest browser acceptance and Git publication remain separate.
+
+## Previous controlled recovery: PARTIAL / native preflight halted
+
+- 2026-10-24 UTC, canonical Marketplace/main/c4c1ee5. Actual Database, Backend,
+  Security, QA and Documentation specialists used; maximum three concurrent,
+  no children. Existing uncommitted work preserved; no commit/push.
+- Authorized source recovery PASS on production corrective iteration1. Real
+  DB-disabled Laravel/NullHandler bootstrap allows lazy manager resolution with
+  zero connections/PDO/SQL; four expected-negative boundaries PASS. Actual shared
+  gate26cases/179assertions and fresh pure917tests/7986assertions PASS, distinct
+  from native acceptance. Bounded60s child, durable private/terminal failure latch,
+  exclusive intents/completions and hash-bound source/receipt gates reviewed.
+- Fresh qualified/scoped preflight PASS: exactKing/TCP/MariaDB/setup/NULLrole,
+  literal approved grants/protected denial, six-token strict scoped SESSION,
+  zero target objects and protected full seven-table/schema/row/count/six-ledger
+  baseline unchanged. Historical copied preflight flags are not fresh checks.
+- ONE corrected-adapter migrate launch STOPPED at native_preflight before Kernel
+  migrate,0started/0ended,session/SQLfamily null, childexit1/no timeout/stderr.
+  Both failure latches remain. No retry, seeder or later phase. Source reveals
+  empty url-key removal by Laravel versus raw serialized fingerprint mismatch;
+  source diagnosis is consistent with generic receipt, not a captured stacktrace.
+- Separate bounded read-only diagnostic PASS: target0tables/0objects/noledger,
+  one account/samegrants, protected original+fresh fingerprints/records/6ledger,
+  globalmode/logging unchanged. Independent Security/QA safe-halt/preservation
+  review PASS; initialization remains NOT accepted. Evidence/hashes in State.
+- Next owner decision: bounded harmless URL-representation normalization with
+  nonempty URL/drift rejection and DB-disabled real connection-lifecycle tests,
+  including adapter/seeder consumers and source pins; independent review before
+  any newly authorized single attempt. Do not repeat provisioning/create, bypass
+  latches, retry/repair/drop/cleanup or widen privileges. No correction after stop.
+- Stage15 technical foundation NOT complete:0/15migrations,0/7fixtures. offre
+  deferred/dependent deletion unapproved; Stage16 and runtime/switch/publication
+  remain separate scopes. Only permanent records change in the project.
+
+## Previous controlled resume: PARTIAL / preflight probe halted
+
+- Current result, 2026-10-24 UTC, canonical Marketplace/main/c4c1ee5: owner-approved
+  controlled resume halted before native execution under the first-failure rule.
+  Actual Database, Backend, Security, QA and Documentation roles used, at most
+  three concurrent subagents, no children. Existing uncommitted work preserved.
+- All fifteen source hashes and the exact reviewed corrected adapter e7373ff...
+  match. Syntax/pure Env checks PASS; fresh independent QA regression
+  **917 tests /7,986 assertions PASS**. These are source/pure evidence.
+- The DB-disabled application/bootstrap probe stopped because its extra guard
+  rejected Laravel's ordinary lazy DatabaseManager resolution. No Connection/PDO
+  or SQL occurred; actual null-handler/bootstrap acceptance was not reached.
+  This is probe instrumentation failure, not a corrected-adapter/native failure.
+- No continuation launcher phase, fresh native preflight, DPAPI credential access,
+  migration or seeder ran. Original adapter/receipts/account/database retained;
+  prior empty-target/protected equality is historical, NOT freshly reverified.
+- Security/QA independently reviewed failure source and receipts: stop/privacy/
+  preservation evidence PASS, initialization NOT accepted. All449 files matched
+  before docs. Only state/roadmap updated; no application/runtime/.env changes.
+- Next owner decision: authorize correction/review of the DB-disabled probe to
+  permit lazy manager resolution while denying actual connections, and a durable
+  launcher failure latch for outer-catch/pre-intent failures. Then permit one
+  controlled initialization only if logging proof and all fresh qualified/scoped/
+  protected/empty-target/strict checks pass. No reprovision/create/retry/repair.
+- Stage15 remains incomplete. offre explicitly deferred, dependent deletion
+  unapproved; Stage16, persistent switch, browser/auth/payment and publication
+  remain separate scopes. Evidence/hashes/limits are in ENGINEERING_STATE.md.
+
+## Previous fresh initialization: PARTIAL / controlled resume required
+
+- Owner-authorized execution on 2026-10-24, canonical Marketplace/main/c4c1ee5.
+  Database, Backend, Security, QA and Documentation roles used, maximum three
+  concurrent subagents, no children. Existing source/recovery work preserved.
+- Qualified preflight PASS: exact local King/MariaDB10.4.32, new schema and account
+  absent with full visibility, protected baseline and logging unchanged.
+- Exactly one setup CREATE USER +one scoped GRANT +one scoped CREATE DATABASE PASS.
+  Account samass_dev_v2_setup@127.0.0.1 has only SELECT/INSERT/CREATE/ALTER on literal
+  samassmarket\_dev\_v2.*; private DPAPI credential storage/recovery verified.
+  Every DCL/create writer checked strict SESSION mode; global mode unchanged.
+- Migration helper stopped in bootstrap before PDO or migration SQL. Laravel Env
+  converted its unquoted LOG_CHANNEL=null to PHP null, failing the helper's
+  literal null-channel assertion. **Migrations0/15, fixtures0/7; no ledger.**
+  This is adapter failure, not native migration/ledger failure.
+- Workflow halted under the owner's stop rule. Retained new database is empty:
+  zero tables/objects, one unchanged scoped account; qualified read-only failure
+  diagnostic and independent QA/Security recorded-result reviews PASS. Protected
+  seven schema/row/count/metadata/six-ledger/global-mode/logging baseline unchanged.
+- Original failed helper/launch intent retained. One-literal corrected source
+  adapter passes PHP8.4 lint and pure Env checks but remains UNEXECUTED.
+  Fresh full pure regression917tests/7986assertions PASS is source-only evidence;
+  native migrations and fixture acceptance remain unrun.
+- Current goal BLOCKED at one controlled-resume decision on existing own-run
+  resources: fresh identity/grant/empty-target/protected checks, corrected adapter,
+  fifteen pinned migrations, strict native schema/index/ledger acceptance and one
+  guarded fictional seeder. No re-CREATE/re-GRANT, retry, repair/drop/cleanup.
+- offre is already explicitly deferred by the owner; dependent product deletion
+  remains unapproved. Stage15 cannot close until actual foundation acceptance;
+  Stage16 implementation, app-account/switch/browser/payment/production/publication
+  require separate approval. Full evidence and exact continuation scope are in
+  ENGINEERING_STATE.md; do not replay the historical proposal below.
+
+## Autonomous Stage 15 source preparation goal (2026-10-24 UTC)
+
+- Authorized source-only goal COMPLETE; source audit and pure regression PASS.
+  At that historical source-only handoff, initialization was unapproved and UNRUN.
+  Canonical Marketplace/main,
+  HEAD c4c1ee5, prior work preserved; full Stage 15 remains incomplete.
+- Actual Database, Backend, Security, QA, Frontend and Documentation roles used in
+  waves of at most three concurrent subagents, no children. Final independent
+  Security and QA source/documentation reviews PASS.
+- Fifteen migration hashes and PHP 8.4 syntax match the approved definitions:
+  109 business columns, signed INT identifiers, DECIMAL(18,2), 28 secondary indexes.
+  No migration edits, invented constraints, offre schema or business-rule changes.
+- Added tests/Support/Stage15DevelopmentPlan.php, tools/stage15-dev-plan.php and
+  tests/Unit/Stage15DevelopmentPlanTest.php; shared pure XML explicitly adds that
+  eighth test file. The helper validates fixed source pins and emits future argv;
+  no native connector, executor, credential input or application bootstrap.
+- Its offline snapshot API verifies exact unseeded sixteen-table SHOW CREATE/
+  counts/counters and fifteen batch-1 ledger entries. It always reports
+  native_verified=false, execution_authorized=false and availability UNKNOWN;
+  synthetic or supplied metadata is not native provenance or hidden-object proof.
+- Coordinator, independent QA and Security: **917 tests / 7,986 assertions PASS**, exit 0,
+  PHP 8.4.27/PHPUnit 12.5.40; new coverage 112/414. Three new PHP lints and XML/XSD
+  PASS. Audited inert CLI --check PASS/source_only=true/native_ready=false/
+  connection_attempted=false. No SQL or live database connection in this goal;
+  earlier known-seven preservation fingerprints remain historical evidence.
+- docs/STAGE15_DEV_V2_RUNBOOK.md consolidates the future approval/command/acceptance/
+  failure plan. docs/STAGE16_AUTH_ASSESSMENT.md is an optional source-only assessment,
+  not Stage 16 implementation. Both are reviewable preparation.
+- Frontend review confirms the seven fictional records suffice for planned guest
+  smoke, but catalogue cards and category image links can enter cart/login flows.
+  Use direct /produits HTML details and reviewed home/category .data-detail controls;
+  /Produits JSON is case-sensitive. All new native/browser acceptance is UNRUN.
+- Next decision remains qualified fresh name/account preflight, two setup account
+  SQL statements, scoped exact CREATE DATABASE, fifteen pinned migration paths,
+  native strict/schema/ledger acceptance and one fictional seeder only on
+  samassmarket_dev_v2. No automatic retry/repair/destructive recovery/cleanup.
+  Later app-account, guest runtime and persistent connection switch need separate
+  approval. Preserve samassmarketdb, keys/runtime/backups and protected C-2 evidence.
+- Full Stage 15 still needs an offre definition or explicit deferral/retirement.
+  Read-only Stage 16 planning identifies critical reset/MD5/session/authorization
+  defects and identity/activation decisions; auth changes need milestone approval.
+  No commit/push or production/provider operation is authorized.
+- Preservation: 444 original inventoried files retained, 441 byte-identical,
+  state/roadmap/XML changed and five files added, 449 total, none missing.
+  All 80 environment/runtime path hashes match. Existing runner/tests/seeders,
+  migrations, application/dependencies and agent configuration are unchanged.
+  Git main/c4c1ee5, empty index, three tracked modifications plus sixteen untracked
+  files; no commit/push, server or PHPUnit cache. Next work requires the exact
+  initialization decision; no further authorized implementation remains.
 
 ## Stage 14B: Canonical workspace bootstrap and verification
 
@@ -65,14 +287,14 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 ## Stage 15: Complete business database
 
 - Objective: Complete business database.
-- Status: Overall Stage15 NOT complete. Stage15A source/test preparation and Stage15B controlled disposable rehearsal PASS in canonical Marketplace on 2026-10-23. Protected samassmarketdb still has only six business tables plus ledger; nine new migrations were executed only on the approved disposable rehearsal database, subsequently deleted. Stage15C protected-local execution needs separate approval. Historical planning/source-only limitations below are superseded only by the current Stage15B closeout.
-- Source coverage: 16 literal business tables across controllers/models/Blade. Six exist in the protected database; Stage15A adds migration source for nine more and Stage15B verified them on disposable targets. role is actively queried in Blade (correcting the earlier nine-controller-table probe). offre has only a produit_id lookup and remains definition-blocked. Protected-local execution and application workflow acceptance remain unverified.
-- Proposed source implementation: nine new explicit-path migrations, suffixes 000007-000015, ordered role, vue, type_permission, user, commande, ligne_commande, transaction, permission, ligne_permission. InnoDB/signed INT IDs, nullable legacy compatibility, new money DECIMAL(18,2), source-required transaction.tel/tx_reference/message/updated_at; proposed transaction.email VARCHAR255 and fichier_preuve TEXT. Exact columns/indexes/files and primary MariaDB references are in ENGINEERING_STATE.md.
+- Status: PASS for the agreed fifteen-table local development technical foundation, 2026-10-24, canonical Marketplace/main/c4c1ee5. Standard Laravel migrations15/15, sixteen-table/112-column/28-secondary-index/15-ledger acceptance, seven fictional fixtures and protected preservation independently reviewed. offre explicitly deferred and dependent deletion unapproved; production/business/auth/payment readiness is not certified. Earlier stopped runner attempts remain historical.
+- Source coverage: 16 literal business tables across controllers/models/Blade. Original protected database still has six business tables, preserved. New samassmarket_dev_v2 has all15 approved business tables plus ledger; offre explicitly deferred. role remains actively queried in Blade. No original-database upgrade or application workflow acceptance is claimed.
+- Approved source implemented and natively verified: nine additional migrations000007-000015, ordered role, vue, type_permission, user, commande, ligne_commande, transaction, permission, ligne_permission, alongside original six. InnoDB/signed INT IDs, nullable compatibility, money DECIMAL(18,2), transaction.tel/tx_reference/message/updated_at/email VARCHAR255/fichier_preuve TEXT as approved. Exact definitions/indexes/pins in State; no new business constraints invented.
 - Integrity gates: do not rewrite the six applied migrations or run the scaffold set. Defer FKs/cascades/enums/uniqueness/NOT NULL tightening pending live orphan/duplicate/type/ownership/retention decisions. PayPal payer_id is not a unique payment event; multiple attempts per order must remain possible. Schema-only compatibility cannot certify authorization, historical snapshots, currency arithmetic or replay safety.
 - Security/business blockers: ownership-free reset/MD5, incomplete authorization, browser-trusted payment data, TLS disabled, repeatable finalization; fou_id/client_id and user/users/client identity mappings; role 1/default grants; currency/minor units/rounding; order/payment/fulfillment states; immutable customer/item/vendor/price snapshots; seller granularity and offre lifecycle. Keep customer/payment operations unenabled; added tables can activate unsafe routes.
 - Test/preservation strategy: dedicated phpunit.stage15.xml/bootstrap and pure guard rejection tests proving zero bootstrap/connection/migration/teardown calls. Reject samassmarketdb/unapproved targets, cached config/APP_CONFIG_CACHE, URLs, replicas and connection overrides before bootstrap; recheck actual target before writes. No reset traits. PHP 8.4 lint, actual signed types/precision/indexes, explicit-path clean install/synthetic upgrade preservation, optional transaction fields/long values, repeat/no-op/conflict/partial-DDL/ledger recovery and verified restore. Only approved constraints may be asserted; compatibility permits negative/orphan/duplicate business values pending later rules. Stock phpunit.xml does not isolate the DB and stays unchanged; cart/admin GETs can write and are excluded.
-- Evidence: Stage15B actual scoped backup/create/restore/strict-session/migration/Feature/recovery/cleanup acceptance PASS; protected schema/rows/counters/ledger/globalmode unchanged. Scope and native versus pure review limits are in ENGINEERING_STATE.md. Stage15A checkpoint b8b3942 is pushed; Stage15B preparation/documents remain uncommitted.
-- Exact next milestone requiring separate approval: Stage15C protected-local migration proposal, exact nine pending paths, scoped migration credentials, verified fresh backup, maintenance/preservation and partial-DDL/ledger recovery authority. No protected-local execution or production/business enablement is approved; offre remains definition-blocked.
+- Evidence: current native Laravel initialization/fixture/protected acceptance PASS,2026-10-24, private stage15devv2-20261024T131554Z-b5b46056, main/c4c1ee5; no new commit/push. Stage15B backup/restore/Feature/recovery/cleanup remains separate historical PASS; accepted checkpoint c4c1ee59413e10fdd96614b6418668af0324610a is published. All newer source/instruction/document work remains uncommitted.
+- Current selected route: initialized samassmarket_dev_v2, using native Laravel configuration parsing/commands with unchanged guard/seeder. Initialization consumed successfully; do not rerun/provision/create/clean up. Preserve original samassmarketdb and C-2 source/tests/evidence. offre deferred/dependent deletion unapproved; Stage16 implementation/runtime switching do not follow automatically.
 
 ## Stage 15A: Database foundation source and testing safeguards
 
@@ -275,13 +497,298 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
   cleanup. Do not rerun account SQL, migrate samassmarketdb, publish changes or
   begin Stage 15C. Account removal/revocation also needs separate approval.
 
+## Stage 15C: Checkpoint and safe migration preflight
+
+Historical accepted preflight snapshot. Stage15C-1 below supersedes its missing
+runner and next-source-task wording; database/backup evidence remains historical.
+
+- Status: **preflight/fresh backup PASS; implementation PARTIAL, not execution-ready**,
+  2026-10-23 UTC, canonical Marketplace/main. No accounts/grants, migration,
+  protected schema/record writes, restore, strict migration session or Stage16.
+- Accepted Stage15B exact-eight-file checkpoint committed/pushed normally as
+  c4c1ee59413e10fdd96614b6418668af0324610a; staged blob/scope/secret/whitespace
+  checks PASS, local HEAD/origin-main/fresh remote main identical, tree clean
+  immediately afterward. Current C findings modify only state/roadmap, uncommitted.
+- Actual configured Database, Backend, Security and QA reused read-only, maximum
+  three simultaneous subagents/no descendants. Compatibility/minimum grants/source
+  checkpoint and independent recorded preflight/backup evidence reviews PASS.
+- Current regression PASS328puretests/2764assertions; five changed-PHP lints,
+  dedicated XML/XSD and pinned PHP8.4.27/Laravel13.38.0 PASS. B native1/418 and
+  restore1/10/cleanup remain separately identified prior verified evidence, not rerun.
+- Live read-only pre/post PASS: King/TCP127.0.0.1:3306/MariaDB10.4.32/samassmarketdb,
+  exactly seven InnoDB tables, six ledger IDs/names/batches1–6; counts categorie3,
+  client0,information1,migrations6,produit3,seller0,similaire0. Full structures/indexes/
+  defaults/counters/record fingerprints match B, no views/triggers/routines/events/
+  FKs/extra tables. Both disposable names absent; all nine new tables absent and
+  migrations pending. Proposed migrator absent across all host variants.
+- Existing scoped identities/NULLroles/grants/protected-read denial unchanged;
+  owner connection SELECT/SHOW metadata only. Global/protected SQL mode remains
+  NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION, logging unchanged, no cache/
+  URL/socket/ambient alternate config. No active protected peer/transaction at
+  preflight and no application/provider/HTTP bootstrap.
+- Fresh consistent SELECT-only backup PASS, run20261023T232834Z-56fa7ee6:
+  C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage15b-20261023T232834Z-56fa7ee6.
+  The fixed B driver requires that directory prefix; this is a fresh C backup.
+  Private native owner/ACL/reparse gate, independent same-snapshot manifest,
+  archive/schema/typed-record/counter/ledger checksums and independent preflight
+  equality PASS. Schema/data payload equals previously restored B archive; fresh
+  archive was NOT restored. Exact hashes/recovery procedure are in engineering state.
+- Exact minimum proposal, independently reviewed for MariaDB10.4.32: new
+  samass_stage15_migrator@127.0.0.1, CREATE on role; CREATE,ALTER on each of
+  vue,type_permission,user,commande,ligne_commande,transaction,permission,
+  ligne_permission; SELECT,INSERT on migrations only. One CREATE USER +ten literal
+  table GRANTs, UNEXECUTED. CREATE-containing grants may precede absent tables;
+  installed Laravel's fifteen ALTER ADD INDEX statements need ALTER, no separate
+  INDEX/new-table INSERT. No original-six/global/schema wildcard/DROP/DELETE/
+  UPDATE/GRANTOPTION/roles/PROXY. Full new-table verification uses separately
+  approved read-only inspector; do not add SELECT to migrator implicitly.
+- Critical execution prerequisite: protected-local runner DOES NOT EXIST. Existing
+  disposable Guard correctly denies samassmarketdb and must remain unchanged.
+  Proposed tools/stage15c-migrate.php commands in engineering state are UNRUNNABLE
+  until separately authored/reviewed. Require pure-default approval/path/hash/ledger/
+  environment gates before native access; exact scoped identity/grants before fixed
+  strict SESSION on every actual migration PDO, exact post-mode/query checks,
+  no app/bootstrap/alternate/reconnect/global SET. No protected session SET ran.
+- Proposed nine one-file commands, explicit order000007–000015, produce batches7–15.
+  Only current-file CREATE/approved ALTER ADD INDEX plus prepared ledger append;
+  independent original-six/prefix preservation after each step. Expected final
+  fifteen business tables plus migrations, fifteen ledger entries, nine new EMPTY
+  tables with exact definitions/indexes. Do not replay B fixtures/boundary writes
+  or either synthetic role DROP against the protected database.
+- Failure plan: first mismatch/error stops/disconnects and retains partial DDL/index/
+  ledger evidence. No automatic retry/down/drop/delete/repair/manual ledger append/
+  restore/admin fallback. Destructive or forward recovery needs a new exact owner
+  decision; baseline archive is not recovery authority. Tested restoration targets
+  and creation receipts likewise need a new target-specific approval.
+- Next approval: source-only separate protected runner/guard/tests implementation
+  and independent review first. Provisioning requires separate exact eleven SQL
+  statements/private credential storage/read-only verification approval. Later
+  protected execution requires explicit exact nine paths, strict sessions/ledger
+  appends and independent preservation checks, after actual runner/account/backup
+  gates pass. Account privileges and native runner behavior remain untested.
+  Stage15C/full Stage15 unfinished; offre/auth/payment/ownership/TLS/currency/history
+  blockers remain. No current C publication or Stage16 authorization.
+
+## Stage 15C-1: Protected migration runner source preparation
+
+Historical C-1 closeout; C-2 below supersedes its missing-inspector/source-task
+wording while preserving the original source/pure and unexecuted-native evidence.
+
+- Status: **PARTIAL overall; source/pure validation PASS, native NOT ready**,
+  2026-10-23 UTC, canonical Marketplace/main/c4c1ee59413e10fdd96614b6418668af0324610a.
+  Previous two C-preflight document changes preserved; index empty, no commit/push.
+- Actual samass_database implemented CLI/support; samass_backend independently
+  reviewed Laravel13.38.0 integration; samass_security independently audited;
+  samass_qa authored dedicated Unit tests and independently reviewed final root
+  regressions. At most three concurrent subagents, no children. Root owns shared
+  XML/docs. Final Backend, Security and QA source/pure reviews PASS with native limits.
+- Created tools/stage15c-migrate.php, tests/Support/Stage15ProtectedMigrationGuard.php,
+  tests/Support/Stage15ProtectedMigrationCommand.php,
+  tests/Unit/Stage15ProtectedMigrationGuardTest.php and
+  tests/Unit/Stage15ProtectedMigrationCommandTest.php. Modified phpunit.stage15.xml,
+  docs/ENGINEERING_STATE.md and this roadmap only. All nine approved migrations,
+  original application, B guards/bootstrap/Feature tests, Composer, agent/global
+  configuration and local environment/runtime preserved.
+- Implemented source: canonical/checkpoint/runtime/path/hash/accepted-backup pins;
+  original-six schema/count/ordered-record preservation; exact new-table metadata,
+  defaults/indexes/constraints and live-empty contract; ordered ledger rows plus
+  preserved ledger schema/nextcounter7+completed; one-file batch7–15 orchestration.
+  Scoped PDO and private exclusive Windows evidence-store declarations exist,
+  gated by explicit native enable AND immutable source-only=false. Current CLI
+  never enables them; pure/approved up both exit2. --check alone reports
+  SOURCE_ONLY_PASS/native_ready=false/connection_attempted=false.
+- Fixed native target/identity/grants: King/TCP127.0.0.1:3306/10.4.32-MariaDB/
+  samassmarketdb/samass_stage15_migrator@127.0.0.1/NULLrole, exact proposed grants.
+  Actual PDO identity/grants before fixed strict SESSION, same-token revalidation
+  at each write. Locked installed Laravel Migrator/repository, SQL fence and
+  prepared ledger append after independent DDL verification; no administrator
+  fallback, app bootstrap, alternate/reconnect/retry/transaction/destructive path.
+  Final verification precedes adapter/wrapper revocation and complete receipt;
+  actual physical disconnection/native ACL behavior is untested.
+- Coordinator, independent QA and independent Security each PASS **583 pure tests /
+  4,402 assertions**, PHP8.4.27/PHPUnit12.5.40, exit0. Five new PHP lints and
+  dedicated XML/XSD PASS. Exact command and corrected review findings are in
+  ENGINEERING_STATE.md. Tests use arrays, constructor-free PDO mocks and minimal
+  synthetic-env CLI source/refusal child processes. No migration file or native
+  executor was run; no database connection, SQL, vault/archive/customer-data read,
+  account/grant/backup/restore/cleanup or global setting operation occurred.
+- Remaining blocker: trusted LIVE independent inspector and native integration
+  are unimplemented. Minimal migrator and seven-table reader cannot prove hidden
+  inventory/new-table exact counts; no privilege widening, administrator fallback,
+  estimates or approval/old JSON as live proof. Protected preservation references
+  the accepted prior C preflight, not a new live fingerprint check in this task.
+- Exact next task: explicitly resolve/approve live inspector authority/interface,
+  implement and independently review source integration/pure tests preserving
+  existing grants. Separately approve the existing exact eleven SQL statements
+  (one CREATE USER +ten literal-table GRANTs), private storage and read-only checks.
+  New-profile disposable native acceptance and then exact-nine-file protected
+  strict-session/DDL/ledger/preservation execution each need separate explicit
+  target/operation approval after fresh safeguards pass. No SQL authorized here.
+- First mismatch or partial DDL/ledger/evidence failure stops and retains state;
+  no automatic repair/rollback/drop/restore/cleanup or administrator recovery.
+  Any exact recovery requires new owner approval. Full Stage15C/Stage15 and
+  offre/auth/payment/ownership/currency/TLS/history blockers remain unfinished;
+  Stage16 and publication are not authorized.
+
+## Stage 15C: Simplified fresh development database preparation
+
+- Selected target: **samassmarket_dev_v2**. Source/plan preparation PASS on
+  2026-10-24; initialization and application switching remain unapproved/unrun.
+  Full Stage15 remains incomplete. Canonical Marketplace/main, HEAD c4c1ee5;
+  existing protected runner, C-2 tests and original seeder are preserved.
+- Actual Database, Backend, Security and QA roles used, at most three concurrent
+  subagents, no children. Coordinator owns shared XML and documentation.
+- Existing backup-account read-only verification PASS: King/TCP127.0.0.1:3306/
+  MariaDB10.4.32, exact backup identity/NULL role/seven SELECT grants. Two complete
+  known-seven schema/count/ordered-record/ledger snapshots match accepted C
+  evidence; counts3/0/1/6/3/0/0, SQL mode unchanged. No writes or privileged runner.
+  This does not certify a full hidden-object inventory.
+- **Name availability remains UNVERIFIED.** Exact SCHEMATA lookup returned no row
+  under restricted visibility. A qualified owner/DBA must establish absence and
+  recheck immediately before future creation; no name/account adoption or reuse.
+- Three proposed SQL statements: setup CREATE USER, SELECT/INSERT/CREATE/ALTER
+  grant on escaped literal `samassmarket\_dev\_v2`.*, and scoped CREATE DATABASE.
+  Exact SQL/private credential handling are in engineering state. No global,
+  DROP, DELETE, UPDATE, GRANT OPTION, TRIGGER, EVENT or protected access.
+- One standard migration invocation with exactly15 business paths, 000001–000015,
+  no --step: expected15 ledger rows, IDs1–15/all batch1/next16. Exclude starter
+  users/password_resets/failed_jobs, unresolved offre and schema-dump loading.
+  Require --no-interaction and omit --force so Laravel cannot auto-create the
+  missing database. No default discovery, --seed, reset/fresh/refresh or rollback.
+- Native acceptance must verify16 InnoDB/UTF8 tables including ledger,28 approved
+  secondary indexes, signed business IDs/unsigned ledger ID, DECIMAL(18,2),
+  columns/defaults/nullability/index order/counters and exact ledger. No speculative
+  FKs/cascades/uniqueness/enums/business defaults. Standard strict Laravel PDO
+  includes ONLY_FULL_GROUP_BY; global SQL mode remains untouched.
+- Added database/seeds/DevelopmentDatabaseGuard.php,
+  database/seeds/DevelopmentStorefrontSeeder.php and
+  tests/Unit/DevelopmentStorefrontSeederTest.php; appended one exact pure XML file
+  and updated these two records. Original LocalStorefrontSeeder and C-2 source/
+  tests remain byte-identical. The separate fixture copy creates only1 fictional
+  information row/3 categories/3 products; all other12 business tables stay empty.
+- Coordinator, independent QA and Security PASS **805 tests /7,572 assertions**,
+  PHP8.4.27/PHPUnit12.5.40, exit0. New coverage83/507; three PHP lints and XML/XSD
+  PASS. Tests use pure guards, literal-only fixture equivalence and the new seeder
+  with actual Laravel transaction methods over constructor-free PDO mocks.
+  No native seeder, migration, Artisan, application or browser execution.
+- Future workflow: qualified absence/private scoped provisioning → exact new
+  CREATE → process-only target configuration before Laravel bootstrap → explicit
+  migrations → independent schema/ledger/empty-table checks → one approved fictional
+  seeder → fixture and isolated guest acceptance → later local application switch.
+  Future autoload preparation must register the global seeder class; no dependency
+  or autoload generation occurred here.
+- Use a separate later samass_dev_v2_app identity with15 individual business-table
+  CRUD grants, excluding migrations, rather than storing setup DDL credentials in
+  the application. That account, guest HTTP/browser tests and persistent local
+  configuration switching need separate approval. Preserve APP_KEY/runtime,
+  production target, original database/backups and existing .env until acceptance.
+- Proposed guest smoke scope: English/French home/catalogue/category/detail/
+  popups, normal modal-close/language transitions, missing404s and local assets,
+  desktop/mobile; loopback only, providers blocked, runtime preserved, servers
+  stopped. Exclude cart/admin GETs, login, checkout, payment and mail workflows.
+- Any existence/grant/identity/source/config/strict/schema/ledger/fixture failure
+  stops and retains the new database/prefix/diagnostics. No automatic retry,
+  ledger repair, extra privilege, drop/recreate, protected restore or cleanup.
+  Ordinary fixture transaction rollback is distinct from destructive DDL recovery.
+- Next approval: qualified name/account preflight plus exactly the proposed
+  setup CREATE USER/GRANT/CREATE DATABASE,15 pinned migrations, strict/schema/ledger
+  verification and one fictional seeder on samassmarket_dev_v2 only, including
+  private credentials and protected read-only comparison. No writes are authorized
+  by this preparation; later app account/browser/switch scope remains separate.
+- This can finish the15-table technical foundation after native acceptance.
+  Full Stage15 still needs an authoritative offre decision or explicit deferral/
+  retirement; Stage16 needs its own approval after agreed database acceptance.
+  No current authentication/payment changes, production access, commit or push.
+
+## Stage 15C-2: Independent inspection source completion
+
+Historical protected-route closeout, retained unchanged in source/evidence. The
+fresh dev_v2 plan above supersedes the previous next protected-route proposal.
+
+- Status: **PASS for authorized source-only completion and pure validation**,
+  2026-10-24 UTC; full Stage15C/native execution remains unverified.
+  Protected native execution remains blocked. Canonical Marketplace/main,
+  HEAD c4c1ee59413e10fdd96614b6418668af0324610a, initial438files/3trackedmods/
+  5newPHP, index empty; original C-1 work and nine migration hashes preserved.
+- Actual configured Database researches version-specific visibility read-only;
+  Backend implements bounded source; Security independently reviews; QA owns
+  isolated Unit tests. Database finishes before QA activation; maximum three
+  concurrent subagents, no children. Coordinator owns shared XML/docs.
+- Selected architecture: one separately launched trusted existing-DBA read-only
+  supervisor, one restricted migrator child, private anonymous stdin/stdout pipes
+  with explicit minimal child environment. Owner credentials/PDO remain in parent;
+  no new accounts/grants, elevated migration connection, crypto protocol or service.
+- Root cause: MariaDB10.4.32 filters table/view/trigger/event/routine/FK metadata;
+  a seven-table SELECT reader cannot attest complete absence. Do not grant TRIGGER
+  or EVENT merely to see metadata. Correction: proposed CREATE/ALTER grants DO
+  allow scoped new-table SHOW CREATE, so child independently verifies it and its
+  ledger/visible inventory. Exact row counts/hidden objects still need full DBA
+  visibility under separately authorized fixed SELECT/SHOW-only code. Primary
+  version-source references and authority limits are in ENGINEERING_STATE.md.
+- Four fresh live phases: preflight, bound strict ready, DDL-complete before ledger,
+  and complete. Bind run/request/phase/time/checkpoint/all9hashes/expectedprefix/
+  fixedserver/database and actual scoped connection ID. Missing/stale/modified/
+  incomplete/repeated/contradictory data blocks. Reconnection, session/ledger/schema
+  drift and unavailable inspector stop execution. Existing preservation, SQL fence,
+  private failure evidence and no-destructive-recovery guards remain mandatory.
+- Trust limits: owner-exclusive maintenance required; double capture is not atomic
+  against another DBA. Existing DBA authority is confined by reviewed read-only
+  code, not by a newly SELECT-only account. Private pipes are not a signature or
+  defense against a dishonest same-OS-owner operator. PHP Windows pipe limitations
+  mean freshness rejection is distinct from hard blocking-I/O cancellation; native
+  Windows transport/grants/session/schema behavior remains unverified.
+- Created tests/Support/Stage15IndependentInspection.php, tools/stage15c-inspect.php
+  and tests/Unit/Stage15IndependentInspectionTest.php. Extended three C-1 runner/
+  support files and both C-1 Unit files; modified shared XML and these two records.
+  Exact paths are in engineering state. Default pure XML explicitly names six
+  files; no Feature/directory discovery. New --inspect-only native source path
+  requires only named existing DBA read authority, no migrator secret/account,
+  child/strictSET/DDL. --supervise is a distinct future one-step authority; both
+  direct inspector actions and direct migration up stay closed by default.
+- Coordinator, QA and Security independently PASS **722 tests /7,065 assertions**,
+  PHP8.4.27/PHPUnit12.5.40, exit0; Backend matched. Eight PHP lints, XML/XSD,
+  whitespace and bounded sensitive-shape checks PASS. Real parent/channel/schema/
+  Command/process-loop classes run with synthetic query rows/memory streams/mock
+  PDO/clocks and explicit pure-only original-digest seam. Actual codec vectors are
+  separate; native factories prohibit test digest/launcher overrides. This is not
+  native hash/SQL/Windows transport/DDL acceptance. Review findings corrected,
+  source/pure reviews PASS, no confirmed in-scope issue remains.
+- Preservation:438before→441after,430 byte-identical/eight intended existing paths
+  changed/three added/none missing. Original application, migrations, B guards/
+  bootstrap/Feature, dependencies, agent/global, environment/key/runtime unchanged.
+  No actual DB connection/SQL, native executor, migration inclusion, private vault/
+  archive/customer-record read, provisioning, backup, restore, disposable creation,
+  fixture write, application switch or Stage16 operation occurred. Historical C
+  preflight is the last live protected fingerprint evidence. main/c4c1ee5,
+  three tracked modifications/eight untracked PHP files, index empty, no commit/push.
+- Failure retains partial DB state and existing intent/statement evidence; forced
+  child stop can prevent the final failure receipt from flushing. No automatic
+  retry/down/drop/restore/repair/cleanup or privilege widening. Windows blocking
+  I/O has no claimed hard cancellation deadline; native acceptance remains gated.
+- Simpler alternative evaluated only: separate non-disposable development database
+  (candidate samassmarket_dev), fifteen explicit rehearsed definitions, fictional
+  fixtures, native verification then separately approved local connection switch.
+  Preserve protected original/backups/key/runtime; configuration reversion can keep
+  both DBs. Existing seeder hardpins the protected DB and B guards/accounts only
+  allow two disposable names, so new exact-target profile/fixture guards and owner
+  create/grant/migration/fixture/switch approval are required. No inherited cleanup.
+  Prefer this route for continued fictional-data development if owner agrees;
+  do not endlessly expand custom protected-migration security infrastructure.
+- Exact next protected-route approval: native read-only inspector preflight on
+  King/127.0.0.1:3306/10.4.32-MariaDB/samassmarketdb with named existing DBA identity
+  and maintenance authority only, no migration child. Separate11statement migrator
+  provisioning/storage/verification, new-profile disposable acceptance and later
+  exact-nine-file protected strict-session/DDL/ledger/preservation authority remain
+  necessary. Fresh-dev creation/fixtures/switch need a separate target plan instead.
+  No publication approval; offre/auth/payment/ownership/currency/TLS/history remain.
+
 ## Stage 16: Secure authentication
 
 - Objective: Secure authentication.
 - Status: Planned; critical blocker.
 - Acceptance criteria: Laravel password hashing, ownership-proving reset/invitation flow, individual seller credentials, throttling, session rotation/invalidation and regression tests.
 - Dependencies/blockers: Account/data migration policy; existing custom client/user/session logic.
-- Verification/commit reference: Known reset/MD5/shared-default defects; no secure-auth acceptance evidence.
+- Verification/commit reference: Read-only source assessment and prioritized test/decision plan in docs/STAGE16_AUTH_ASSESSMENT.md (2026-10-24); known reset/MD5/session/ownership defects persist. No secure-auth implementation or runtime acceptance evidence.
 
 ## Stage 17: Roles, authorization, and ownership
 
@@ -397,4 +904,4 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
 
 ## Exact next approved-scope candidate
 
-Stage15B controlled disposable rehearsal PASS; both targets cleaned up, private backup/evidence retained and protected database unchanged. Review a separate Stage15C proposal for the exact nine pending migrations on samassmarketdb, appropriately scoped credentials/privileges, fresh verified backup, strict-session policy and partial-DDL/ledger recovery plan. Existing test writer cannot access the protected database; no administrator fallback. No Stage15C execution, new grants/accounts, account removal, Stage16, auth/payment/business enablement or publication is authorized. Do not replay consumed Stage15B operations, invent offre, merge identities/owners or rerun seeders. Update both permanent records after the next authorized task.
+Stage15's approved local technical foundation is complete; no initialization retry or fingerprint-guard expansion is needed. Review docs/STAGE16_AUTH_ASSESSMENT.md, resolve authoritative identity/provider mapping, legacy password transition, ownership-proving recovery/invitation/activation and regression scope, then obtain bounded Stage16 implementation approval. Application-account provisioning, persistent database switching, guest browser acceptance and Git publication need separate scopes. Preserve both databases, original runners/tests/evidence and all current uncommitted work. No rerun, new grants, cleanup or production operation is authorized by this closeout. offre remains explicitly deferred/dependent deletion unapproved.

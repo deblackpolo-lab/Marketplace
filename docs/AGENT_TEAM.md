@@ -70,6 +70,16 @@ specialists draft shared-record sections; the coordinator merges verified result
 
 ## Approval and safety boundaries
 
+Prefer built-in framework capabilities where practical. Before assigning further
+expansion of a repeatedly failing custom development safeguard, compare supported
+framework alternatives and choose the smallest reliable approach within owner
+authorization. Security and QA independently review its actual configuration
+lifecycle and failure boundaries. Preserve unused tooling, tests and historical
+evidence. Simplification grants no broader access, destructive recovery or sensitive
+operations; production, real customer information and financial transactions retain
+stronger safeguards. Stage15's verified native Laravel route records this decision
+in ENGINEERING_STATE.md; old protected runners remain preserved and unused.
+
 Milestone approval covers routine reversible implementation and appropriate safe
 tests inside its stated scope. Ask for explicit human approval for destructive
 database changes, database execution not already specifically authorized, financial
