@@ -102,8 +102,9 @@ workspace-preservation.json retain sanitized execution evidence outside Git.
 - Final runtime receipt72 GET requests:45verified200,19locale302,eightexpected404,
   zero unexpected statuses/unverified successes. Server requested stop confirmed,
   owned browser context closed, loopback8043 listener absent. Original79runtime
-  files were privately backed up. All449 original hashes remain present; only
-  four authorized documents and two Unit tests changed in this task. Persistent
+  files were privately backed up. At guest shutdown all449 original paths remained
+  present; only four authorized documents and two Unit tests differed. The later
+  checkpoint fixture correction is recorded separately below. Persistent
   .env/key and all original bootstrap/storage/runtime hashes remain unchanged.
 
 Final temporary source hashes: router31357d8c4a70c825986ac5752ce0fcbc1188fabc3319aba7bba9907d0817e347;
@@ -141,6 +142,59 @@ The handoff's agreed Stage15 development foundation and bounded guest integratio
 are complete. Exact next implementation milestone is owner-approved Stage16 secure
 identity/recovery/session/throttle work under the decisions and isolation contract
 in STAGE16_AUTH_ASSESSMENT.md. No Stage16 implementation has begun.
+
+### Reviewed checkpoint file inventory and post-commit correction
+
+Independent Security and QA staged review PASS for exactly21 files; index blobs
+matched reviewed working files, cached whitespace checks PASS, sensitive-shape
+scan0, no extra unstaged/untracked content. No executable Git hooks or configured
+hooksPath found. The accepted checkpoint is:
+
+- AGENTS.md; docs/AGENT_TEAM.md; docs/ENGINEERING_STATE.md;
+  docs/PRODUCTION_ROADMAP.md; phpunit.stage15.xml.
+- database/seeds/DevelopmentDatabaseGuard.php;
+  database/seeds/DevelopmentStorefrontSeeder.php.
+- docs/STAGE15_DEV_V2_RUNBOOK.md; docs/STAGE16_AUTH_ASSESSMENT.md.
+- tests/Support/Stage15DevelopmentPlan.php;
+  tests/Support/Stage15IndependentInspection.php;
+  tests/Support/Stage15ProtectedMigrationCommand.php;
+  tests/Support/Stage15ProtectedMigrationGuard.php.
+- tests/Unit/DevelopmentStorefrontSeederTest.php;
+  tests/Unit/Stage15DevelopmentPlanTest.php;
+  tests/Unit/Stage15IndependentInspectionTest.php;
+  tests/Unit/Stage15ProtectedMigrationCommandTest.php;
+  tests/Unit/Stage15ProtectedMigrationGuardTest.php.
+- tools/stage15-dev-plan.php; tools/stage15c-inspect.php; tools/stage15c-migrate.php.
+
+Local commit a1bd3e05d3bfb690d7977e4b44a68c7988cff461 created this checkpoint.
+Its immediate pure rerun found another nested historical-HEAD dependency in the
+independent-inspection synthetic fixtures:895 cases ran,5,783 assertions,
+22errors/10failures (including discovery losing22 provider cases). Publication
+was held. This is a source-only fixture problem; no native runner/database/browser
+replayed. Earlier917/7,988 PASS remains pre-commit evidence only.
+
+The bounded correction adds an explicit per-instance workspace reader solely for
+immutable STAGE15_SOURCE_ONLY===true fixture execution. Native/default inspection
+continues to read actual Git/runtime/cache and exact migration hashes/symlinks at
+every original boundary. No environment/static override, checkpoint repin, skipped
+case or Git-state spoof is permitted. Security independently accepted this exact
+two-file design before QA implementation. Correction is limited to
+tests/Support/Stage15IndependentInspection.php and its Unit test. Actual migration
+symlink/hash checks remain active even with synthetic workspace input; exact
+workspace root/path/hash maps are also required. Native factories pass no override.
+
+Corrected targeted inspection suite PASS128tests/2,726assertions; full pure suite
+PASS924tests/8,093assertions at actual a1bd3e05 HEAD, exit0, PHP8.4.27/
+PHPUnit12.5.40. All917 existing cases are restored plus seven new regressions:
+actual new-HEAD default Schema/Channel/Supervisor reject before transport/reader;
+historical fixtures require real pinned source files; malformed/changed fixture
+workspace and post-reply/freshness/pre/post-capture drift reject; undefined/false/
+nonboolean immutable source-only constant rejects all three injection boundaries
+before callback execution. No skipped cases or native/Feature/application/SQL run.
+Both PHP syntax checks and diff whitespace checks PASS. Security independently
+reviewed the source/test diff; final corrected checkpoint/publication follows below.
+Source hashes: inspection support68498032f1911ba222b9e4fe74f341c4b438c73f87493be86132b07ed997e269;
+inspection Unit7bca0c7a5568d6a4474249f48c5ed1cac750b3963ea99f7be8e3f46820569ae7.
 
 ## Stage 15 Laravel-native initialization: PASS (2026-10-24 UTC)
 

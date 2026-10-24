@@ -29,13 +29,22 @@ Stage 14A: completed private GitHub source publication. Initial fresh root commi
   fingerprints/records/counters/ledger/objects/globalmode/logs;72GETmetadata
   (45verified200/19redirects/8expected404),no unexpected status. Server stopped,
   context closed/listener absent;79originalruntime backups,449hashes/no missing,
-  only fourdocs/twoUnit tests changed by handoff; .env/runtime unchanged.
+  only fourdocs/twoUnit tests differed at guest shutdown, before the later fixture
+  correction below; .env/runtime unchanged.
   Private evidence stage15handoff-20261024T220821Z-c32acbf0. Expected external
   CSPdenials are distinct from JS faults; unpublished/lightbox/auth/payment remain
   untested. Publication evidence follows its reviewed execution in State.
 - Pure QA PASS917tests/7,988assertions. Checkpoint-aware test assertions preserve
   historical source pins and intentional CLI refusal after HEAD changes. Old
   initialization tools/failed-run evidence remain preserved; no rerun authorized.
+- Local21-file checkpoint a1bd3e05d3bfb690d7977e4b44a68c7988cff461 made after
+  independent staged review; push held when postcommit pure tests exposed a nested
+  historical-HEAD dependency in synthetic independent-inspection fixtures.
+  Bounded pure-only per-instance workspace injection corrected the fixture coupling;
+  native/default actual-workspace checks and source pins remain unchanged. Targeted
+  PASS128/2,726; full pure PASS924/8,093 at new HEAD, restoring917existing cases plus
+  seven denial/drift regressions, no skips/native/SQL. Both lints/whitespace PASS;
+  independent Security source review PASS. Final publication is recorded in State.
 - Stage16 source architecture/acceptance assessment is ready for owner decision:
   native client/admin guards on client/singular user, fictional modern-hash
   identities, separate recovery brokers, signed authenticated verification,

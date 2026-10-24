@@ -31,18 +31,26 @@ interface Stage15InspectionReader
 /** Shared deterministic normalization; neither constructors nor imports perform IO. */
 final class Stage15InspectionSchema
 {
-    public static function hashes(): array
+    public static function hashes(?callable $workspaceReader = null): array
     {
-        $workspace = Stage15ProtectedMigrationGuard::currentWorkspace();
-        if ($workspace['head'] !== Stage15ProtectedMigrationGuard::CHECKPOINT || $workspace['branch'] !== 'main'
-            || $workspace['php_version'] !== '8.4.27' || $workspace['laravel_version'] !== '13.38.0' || $workspace['cached_config'] !== false) { self::deny(); }
+        // An explicit historical fixture is only available to immutable pure tests.
+        // Native/default callers always inspect the actual workspace on every call.
+        if ($workspaceReader !== null && (!defined('STAGE15_SOURCE_ONLY') || STAGE15_SOURCE_ONLY !== true)) { self::deny(); }
+        try { $workspace = $workspaceReader === null ? Stage15ProtectedMigrationGuard::currentWorkspace() : $workspaceReader(); }
+        catch (Throwable) { self::deny(); }
+        if (!is_array($workspace) || ($workspace['root'] ?? null) !== Stage15ProtectedMigrationGuard::ROOT
+            || ($workspace['head'] ?? null) !== Stage15ProtectedMigrationGuard::CHECKPOINT || ($workspace['branch'] ?? null) !== 'main'
+            || ($workspace['php_version'] ?? null) !== '8.4.27' || ($workspace['laravel_version'] ?? null) !== '13.38.0' || ($workspace['cached_config'] ?? null) !== false) { self::deny(); }
         $result = [];
+        $paths = [];
         foreach (Stage15ProtectedMigrationGuard::MIGRATIONS as $name => $definition) {
             $path = Stage15ProtectedMigrationGuard::ROOT.'/database/migrations/'.$name;
             if (is_link($path) || str_replace('\\', '/', (string) realpath($path)) !== $path
                 || @hash_file('sha256', $path) !== $definition['sha256']) { self::deny(); }
             $result[$name] = $definition['sha256'];
+            $paths[$name] = $path;
         }
+        if (($workspace['hashes'] ?? null) !== $result || ($workspace['paths'] ?? null) !== $paths) { self::deny(); }
         return $result;
     }
 
@@ -143,10 +151,15 @@ final class Stage15IndependentInspectionChannel
     private ?Closure $execution = null;
     private Closure $clock;
     private Closure $nonce;
+    private ?Closure $workspaceReader;
     private ?string $runId = null;
     private ?int $verifiedAt = null;
-    public function __construct(private readonly Stage15ProtectedMigrationGuard $guard, private readonly Stage15InspectionTransport $transport, ?callable $clock = null, ?callable $nonce = null)
-    { $this->clock = Closure::fromCallable($clock ?? time(...)); $this->nonce = Closure::fromCallable($nonce ?? static fn (): string => bin2hex(random_bytes(16))); }
+    public function __construct(private readonly Stage15ProtectedMigrationGuard $guard, private readonly Stage15InspectionTransport $transport, ?callable $clock = null, ?callable $nonce = null, ?callable $workspaceReader = null)
+    {
+        if ($workspaceReader !== null && (!defined('STAGE15_SOURCE_ONLY') || STAGE15_SOURCE_ONLY !== true)) { self::deny(); }
+        $this->workspaceReader = $workspaceReader === null ? null : Closure::fromCallable($workspaceReader);
+        $this->clock = Closure::fromCallable($clock ?? time(...)); $this->nonce = Closure::fromCallable($nonce ?? static fn (): string => bin2hex(random_bytes(16)));
+    }
     public function bindExecution(callable $observe): void
     { if ($this->sequence !== 1 || $this->execution !== null) { self::deny(); } $this->execution = Closure::fromCallable($observe); }
     public function __invoke(string $phase, array $step): array
@@ -160,12 +173,12 @@ final class Stage15IndependentInspectionChannel
             if (!is_int($now) || !is_string($nonce) || !preg_match('/^[a-f0-9]{32}$/D', $nonce)) { self::deny(); }
             $this->runId ??= $nonce;
             $request = ['protocol' => 'stage15c-live-1', 'run_id' => $this->runId, 'nonce' => $nonce, 'sequence' => $this->sequence, 'phase' => $phase, 'issued_at' => $now,
-                'checkpoint' => Stage15ProtectedMigrationGuard::CHECKPOINT, 'hashes' => Stage15InspectionSchema::hashes(), 'step' => $step, 'execution' => $execution];
+                'checkpoint' => Stage15ProtectedMigrationGuard::CHECKPOINT, 'hashes' => Stage15InspectionSchema::hashes($this->workspaceReader), 'step' => $step, 'execution' => $execution];
             $reply = $this->transport->exchange($request); $finished = ($this->clock)();
             if (array_keys($reply) !== ['request', 'observed_at', 'inspection'] || $reply['request'] !== $request || !is_int($reply['observed_at'])
                 || !is_int($finished) || $finished < $now || $finished - $now > self::MAX_SECONDS || $reply['observed_at'] < $now || $reply['observed_at'] > $finished
                 || !is_array($reply['inspection'])) { self::deny(); }
-            if (Stage15InspectionSchema::hashes() !== $request['hashes'] || ($execution !== null && ($this->execution)($tables, $ledger) !== $execution)) { self::deny(); }
+            if (Stage15InspectionSchema::hashes($this->workspaceReader) !== $request['hashes'] || ($execution !== null && ($this->execution)($tables, $ledger) !== $execution)) { self::deny(); }
             $this->guard->assertInspection($reply['inspection'], $tables, $ledger);
             $this->verifiedAt = $now; ++$this->sequence;
             return $reply['inspection'];
@@ -173,7 +186,7 @@ final class Stage15IndependentInspectionChannel
     }
     public function close(): void { $this->transport->close(); }
     public function assertFresh(): void
-    { Stage15InspectionSchema::hashes(); $now = ($this->clock)(); if (!is_int($now) || $this->verifiedAt === null || $now < $this->verifiedAt || $now - $this->verifiedAt > self::MAX_SECONDS) { self::deny(); } }
+    { Stage15InspectionSchema::hashes($this->workspaceReader); $now = ($this->clock)(); if (!is_int($now) || $this->verifiedAt === null || $now < $this->verifiedAt || $now - $this->verifiedAt > self::MAX_SECONDS) { self::deny(); } }
     private function validateExecution(mixed $state): void
     {
         if (!is_array($state) || array_keys($state) !== ['connection_id', 'identity', 'ledger', 'ledger_metadata', 'metadata', 'visible_inventory']
@@ -194,9 +207,12 @@ final class Stage15IndependentInspectionSupervisor
     private ?int $executionId = null;
     private ?array $ownerIdentity = null;
     private Closure $digest;
-    public function __construct(private readonly Stage15ProtectedMigrationGuard $guard, private readonly Stage15InspectionReader $reader, private readonly string $expectedAccount, ?callable $clock = null, ?callable $digester = null)
+    private ?Closure $workspaceReader;
+    public function __construct(private readonly Stage15ProtectedMigrationGuard $guard, private readonly Stage15InspectionReader $reader, private readonly string $expectedAccount, ?callable $clock = null, ?callable $digester = null, ?callable $workspaceReader = null)
     {
         if ($digester !== null && (!defined('STAGE15_SOURCE_ONLY') || STAGE15_SOURCE_ONLY !== true)) { self::deny(); }
+        if ($workspaceReader !== null && (!defined('STAGE15_SOURCE_ONLY') || STAGE15_SOURCE_ONLY !== true)) { self::deny(); }
+        $this->workspaceReader = $workspaceReader === null ? null : Closure::fromCallable($workspaceReader);
         $this->clock = Closure::fromCallable($clock ?? time(...));
         $this->digest = Closure::fromCallable($digester ?? static fn (string $table, string $ddl, array $rows): array => Stage15DatabaseGuard::snapshotDigest($ddl, $rows));
     }
@@ -206,7 +222,7 @@ final class Stage15IndependentInspectionSupervisor
             if (array_keys($request) !== ['protocol', 'run_id', 'nonce', 'sequence', 'phase', 'issued_at', 'checkpoint', 'hashes', 'step', 'execution']
                 || $request['protocol'] !== 'stage15c-live-1' || $request['sequence'] !== $this->sequence
                 || $request['phase'] !== (Stage15IndependentInspectionChannel::PHASES[$this->sequence] ?? null)
-                || $request['checkpoint'] !== Stage15ProtectedMigrationGuard::CHECKPOINT || $request['hashes'] !== Stage15InspectionSchema::hashes()
+                || $request['checkpoint'] !== Stage15ProtectedMigrationGuard::CHECKPOINT || $request['hashes'] !== Stage15InspectionSchema::hashes($this->workspaceReader)
                 || $request['step'] !== $this->guard->step() || !is_string($request['nonce']) || !preg_match('/^[a-f0-9]{32}$/D', $request['nonce'])
                 || isset($this->nonces[$request['nonce']]) || !is_int($request['issued_at'])) { self::deny(); }
             if (!is_string($request['run_id']) || !preg_match('/^[a-f0-9]{32}$/D', $request['run_id']) || ($this->runId !== null && $this->runId !== $request['run_id'])) { self::deny(); }
@@ -215,14 +231,14 @@ final class Stage15IndependentInspectionSupervisor
             if (!is_int($now) || $now < $request['issued_at'] || $now - $request['issued_at'] > Stage15IndependentInspectionChannel::MAX_SECONDS) { self::deny(); }
             [$tables, $ledger] = Stage15InspectionSchema::prefix($request['phase'], $request['step']);
             $this->assertOwner();
-            if (Stage15InspectionSchema::hashes() !== $request['hashes']) { self::deny(); }
+            if (Stage15InspectionSchema::hashes($this->workspaceReader) !== $request['hashes']) { self::deny(); }
             if ($request['phase'] === 'preflight') { if ($request['execution'] !== null) { self::deny(); } }
             else { $this->assertPeer($request['execution'], $tables, $ledger); }
             // No read snapshot/transaction is held across a response (would block child DDL).
             $first = $this->capture($tables, $ledger); $second = $this->capture($tables, $ledger);
             if ($first !== $second) { self::deny(); }
             $this->assertOwner();
-            if (Stage15InspectionSchema::hashes() !== $request['hashes']) { self::deny(); }
+            if (Stage15InspectionSchema::hashes($this->workspaceReader) !== $request['hashes']) { self::deny(); }
             $observed = ($this->clock)();
             if (!is_int($observed) || $observed < $now || $observed - $request['issued_at'] > Stage15IndependentInspectionChannel::MAX_SECONDS) { self::deny(); }
             $this->nonces[$request['nonce']] = true; ++$this->sequence;
@@ -235,7 +251,7 @@ final class Stage15IndependentInspectionSupervisor
         if ($this->sequence !== 0 || $this->guard->step()['index'] !== 0) { self::deny(); }
         $now = ($this->clock)(); $nonce = bin2hex(random_bytes(16));
         $reply = $this->respond(['protocol' => 'stage15c-live-1', 'run_id' => $nonce, 'nonce' => $nonce, 'sequence' => 0, 'phase' => 'preflight', 'issued_at' => $now,
-            'checkpoint' => Stage15ProtectedMigrationGuard::CHECKPOINT, 'hashes' => Stage15InspectionSchema::hashes(), 'step' => $this->guard->step(), 'execution' => null]);
+            'checkpoint' => Stage15ProtectedMigrationGuard::CHECKPOINT, 'hashes' => Stage15InspectionSchema::hashes($this->workspaceReader), 'step' => $this->guard->step(), 'execution' => null]);
         return ['status' => 'INSPECTION_PASS', 'checkpoint' => Stage15ProtectedMigrationGuard::CHECKPOINT, 'observed_at' => $reply['observed_at'],
             'inspection' => $reply['inspection'], 'migration_attempted' => false];
     }

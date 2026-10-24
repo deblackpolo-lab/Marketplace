@@ -29,6 +29,9 @@ final class Stage15InspectionFixtures
 {
     public const DBA = 'synthetic_dba@127.0.0.1';
 
+    public static function hashes(): array
+    { return Schema::hashes(Stage15CFixtures::workspace(...)); }
+
     public static function matrix(string $table): array
     {
         foreach (Stage15MigrationDefinitionTest::definitions() as [$name, $columns, $indexes]) {
@@ -102,6 +105,122 @@ final class Stage15IndependentInspectionTest extends TestCase
 {
     private static function blocked(callable $call): void { Stage15ProtectedMigrationGuardTest::blocked($call); }
 
+    public function testDefaultActualWorkspaceRemainsCheckpointBoundBeforeTransportOrReaderAccess(): void
+    {
+        $head = Guard::currentWorkspace()['head'];
+        self::assertMatchesRegularExpression('/^[a-f0-9]{40}$/D', $head);
+        if ($head === Guard::CHECKPOINT) {
+            self::assertSame(Stage15InspectionFixtures::hashes(), Schema::hashes());
+            return;
+        }
+        self::blocked(static fn () => Schema::hashes());
+        $clock = new Stage15InspectionClock; $transport = new Stage15InspectionFakeTransport($clock);
+        $channel = new Channel(Stage15CFixtures::guard(), $transport, $clock(...));
+        self::blocked(fn () => $channel('preflight', Stage15CFixtures::guard()->step()));
+        self::assertSame([], $transport->requests);
+        $reader = new Stage15InspectionSyntheticReader; $identityReads = 0;
+        $reader->identityMutation = static function (int $call, array $identity) use (&$identityReads): array { ++$identityReads; return $identity; };
+        $supervisor = new Supervisor(Stage15CFixtures::guard(), $reader, Stage15InspectionFixtures::DBA, $clock(...));
+        self::blocked(fn () => $supervisor->respond(self::request()));
+        self::assertSame(0, $identityReads); self::assertSame([], $reader->reads);
+    }
+
+    public function testExplicitHistoricalWorkspaceCannotChangePinnedSourceOrHideMalformedMetadata(): void
+    {
+        $expected = [];
+        foreach (Stage15CFixtures::FILES as $file => [, $hash]) {
+            $expected[$file] = $hash;
+            self::assertSame($hash, hash_file('sha256', Guard::ROOT.'/database/migrations/'.$file));
+        }
+        self::assertSame($expected, Stage15InspectionFixtures::hashes());
+        foreach (['root' => 'C:/synthetic-other', 'head' => str_repeat('f', 40), 'branch' => 'other',
+            'php_version' => '8.3.0', 'laravel_version' => '13.39.0', 'cached_config' => true, 'hashes' => [], 'paths' => []] as $field => $value) {
+            $workspace = Stage15CFixtures::workspace(); $workspace[$field] = $value;
+            self::blocked(static fn () => Schema::hashes(static fn (): array => $workspace));
+        }
+        self::blocked(static fn () => Schema::hashes(static fn () => null));
+        self::blocked(static fn () => Schema::hashes(static function (): never { throw new RuntimeException('SYNTHETIC_PRIVATE_FAILURE workspace'); }));
+    }
+
+    public function testInjectedWorkspaceIsRecheckedAfterReplyAndWhenFreshnessIsClaimed(): void
+    {
+        foreach (['reply', 'freshness'] as $case) {
+            $workspace = Stage15CFixtures::workspace(); $clock = new Stage15InspectionClock;
+            $readWorkspace = static function () use (&$workspace): array { return $workspace; };
+            $transport = new Stage15InspectionFakeTransport($clock);
+            $channel = new Channel(Stage15CFixtures::guard(), $transport, $clock(...), null, $readWorkspace);
+            if ($case === 'reply') {
+                $transport->mutation = static function (array $reply) use (&$workspace): array { $workspace['head'] = str_repeat('f', 40); return $reply; };
+                self::blocked(fn () => $channel('preflight', Stage15CFixtures::guard()->step()));
+            } else {
+                $channel('preflight', Stage15CFixtures::guard()->step());
+                $workspace['hashes'][array_key_first($workspace['hashes'])] = str_repeat('0', 64);
+                self::blocked(fn () => $channel->assertFresh());
+            }
+            self::assertCount(1, $transport->requests);
+        }
+    }
+
+    public function testSupervisorRechecksInjectedWorkspaceBeforeAndAfterSyntheticCaptures(): void
+    {
+        foreach (['identity', 'capture'] as $case) {
+            $workspace = Stage15CFixtures::workspace(); $reader = new Stage15InspectionSyntheticReader; $clock = new Stage15InspectionClock;
+            $readWorkspace = static function () use (&$workspace): array { return $workspace; };
+            $supervisor = $this->supervisor($reader, $clock, workspaceReader: $readWorkspace);
+            if ($case === 'identity') {
+                $reader->identityMutation = static function (int $call, array $identity) use (&$workspace): array { $workspace['cached_config'] = true; return $identity; };
+            } else {
+                $captures = 0;
+                $reader->mutation = static function (string $name, ?string $table, array $rows) use (&$workspace, &$captures): array {
+                    if ($name === 'inventory' && ++$captures === 2) { $workspace['head'] = str_repeat('f', 40); }
+                    return $rows;
+                };
+            }
+            self::blocked(fn () => $supervisor->respond(self::request()));
+            self::assertSame($case === 'identity' ? 0 : 2, count(array_filter($reader->reads, static fn (array $read): bool => $read[0] === 'inventory')));
+        }
+    }
+
+    public static function nonPureWorkspaceModes(): iterable
+    { yield 'undefined' => [null]; yield 'false' => [false]; yield 'nonboolean truthy' => [1]; }
+
+    #[DataProvider('nonPureWorkspaceModes')]
+    public function testWorkspaceInjectionRequiresExplicitImmutablePureConstant(mixed $mode): void
+    {
+        $definition = $mode === null ? '' : "define('STAGE15_SOURCE_ONLY', ".var_export($mode, true).");\n";
+        $code = $definition.<<<'PHP'
+require 'tests/Support/Stage15IndependentInspection.php';
+$guard=(new ReflectionClass(\Tests\Support\Stage15ProtectedMigrationGuard::class))->newInstanceWithoutConstructor();
+$workspaceCalls=0;
+$workspace=static function()use(&$workspaceCalls):array{++$workspaceCalls;return [];};
+$transport=new class implements \Tests\Support\Stage15InspectionTransport {
+public function exchange(array $request):array{throw new RuntimeException('SYNTHETIC_PRIVATE_FAILURE');}
+public function close():void{}
+};
+$reader=new class implements \Tests\Support\Stage15InspectionReader {
+public function identity():array{throw new RuntimeException('SYNTHETIC_PRIVATE_FAILURE');}
+public function grants():array{throw new RuntimeException('SYNTHETIC_PRIVATE_FAILURE');}
+public function read(string $name,?string $table=null,?int $connectionId=null):array{throw new RuntimeException('SYNTHETIC_PRIVATE_FAILURE');}
+public function close():void{}
+};
+$calls=[static fn()=>\Tests\Support\Stage15InspectionSchema::hashes($workspace),
+static fn()=>new \Tests\Support\Stage15IndependentInspectionChannel($guard,$transport,null,null,$workspace),
+static fn()=>new \Tests\Support\Stage15IndependentInspectionSupervisor($guard,$reader,'synthetic',null,null,$workspace)];
+$denials=0;
+foreach($calls as $call){try{$call();exit(3);}catch(RuntimeException $error){
+if($error->getPrevious()!==null||str_contains($error->getMessage(),'SYNTHETIC_PRIVATE_FAILURE')){exit(4);}++$denials;}}
+echo json_encode([$denials,$workspaceCalls]);
+PHP;
+        $environment = [];
+        foreach (['SystemRoot', 'WINDIR', 'SystemDrive', 'TEMP', 'TMP'] as $key) { $value = getenv($key); if ($value !== false) { $environment[$key] = $value; } }
+        $process = proc_open([PHP_BINARY, '-d', 'zend.exception_ignore_args=1', '-d', 'display_errors=0', '-d', 'log_errors=0', '-r', $code],
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, Guard::ROOT, $environment);
+        self::assertIsResource($process); fclose($pipes[0]);
+        $out = stream_get_contents($pipes[1]); $error = stream_get_contents($pipes[2]); fclose($pipes[1]); fclose($pipes[2]);
+        self::assertSame(0, proc_close($process)); self::assertSame('', $error);
+        self::assertSame([3, 0], json_decode($out, true, 32, JSON_THROW_ON_ERROR));
+    }
+
     public function testShowCreateAndPhysicalMetadataAcceptExactIndependentNineTableFixturesAndLedger(): void
     {
         foreach (array_column(Stage15CFixtures::FILES, 0) as $table) {
@@ -112,7 +231,7 @@ final class Stage15IndependentInspectionTest extends TestCase
             self::assertSame(Guard::expectedLedgerMetadata($completed), Schema::metadata('migrations', Stage15InspectionFixtures::ddl('migrations', $completed), $completed));
         }
         Schema::physical('migrations', Stage15InspectionFixtures::columns('migrations'), Stage15InspectionFixtures::indexes('migrations'));
-        self::assertCount(9, Schema::hashes());
+        self::assertCount(9, Stage15InspectionFixtures::hashes());
     }
 
     public static function badPhysicalMetadata(): iterable
@@ -160,7 +279,7 @@ final class Stage15IndependentInspectionTest extends TestCase
     private function channel(Stage15InspectionFakeTransport $transport, Stage15InspectionClock $clock): Channel
     {
         $counter = 0;
-        return new Channel(Stage15CFixtures::guard(), $transport, $clock(...), static function () use (&$counter): string { return str_pad(dechex(++$counter), 32, '0', STR_PAD_LEFT); });
+        return new Channel(Stage15CFixtures::guard(), $transport, $clock(...), static function () use (&$counter): string { return str_pad(dechex(++$counter), 32, '0', STR_PAD_LEFT); }, Stage15CFixtures::workspace(...));
     }
 
     public function testFourPhaseChannelBindsFreshExactRequestsAndIndependentlyReobservesSameScopedState(): void
@@ -179,7 +298,7 @@ final class Stage15IndependentInspectionTest extends TestCase
         self::assertSame(Channel::PHASES, array_column($transport->requests, 'phase'));
         self::assertCount(4, array_unique(array_column($transport->requests, 'nonce')));
         self::assertCount(1, array_unique(array_column($transport->requests, 'run_id')));
-        foreach ($transport->requests as $request) { self::assertSame(Schema::hashes(), $request['hashes']); }
+        foreach ($transport->requests as $request) { self::assertSame(Stage15InspectionFixtures::hashes(), $request['hashes']); }
         self::blocked(fn () => $channel('complete', $step));
         $channel->close(); self::assertSame(1, $transport->closeCount);
     }
@@ -232,7 +351,7 @@ final class Stage15IndependentInspectionTest extends TestCase
         self::blocked(fn () => $channel('ready', Stage15CFixtures::guard()->step()));
     }
 
-    private function supervisor(Stage15InspectionSyntheticReader $reader, Stage15InspectionClock $clock, ?array &$digested = null): Supervisor
+    private function supervisor(Stage15InspectionSyntheticReader $reader, Stage15InspectionClock $clock, ?array &$digested = null, ?callable $workspaceReader = null): Supervisor
     {
         return new Supervisor(Stage15CFixtures::guard(), $reader, Stage15InspectionFixtures::DBA, $clock(...),
             static function (string $table, string $ddl, array $rows) use (&$digested): array {
@@ -241,7 +360,7 @@ final class Stage15IndependentInspectionTest extends TestCase
                 $digested[] = $table;
                 // Pure-only seam: synthetic rows cannot preimage protected record hashes.
                 return Guard::ORIGINAL_BASELINE[$table];
-            });
+            }, $workspaceReader ?? Stage15CFixtures::workspace(...));
     }
 
     public function testActualSupervisorChannelAndNormalizerCompleteFourPhasesWithSyntheticQueriesAndMockedDigests(): void
@@ -369,7 +488,7 @@ final class Stage15IndependentInspectionTest extends TestCase
     {
         return ['protocol' => 'stage15c-live-1', 'run_id' => str_repeat('a', 32), 'nonce' => str_repeat('b', 32),
             'sequence' => $sequence, 'phase' => $phase, 'issued_at' => 1000, 'checkpoint' => Guard::CHECKPOINT,
-            'hashes' => Schema::hashes(), 'step' => Stage15CFixtures::guard()->step(),
+            'hashes' => Stage15InspectionFixtures::hashes(), 'step' => Stage15CFixtures::guard()->step(),
             'execution' => $phase === 'preflight' ? null : Stage15InspectionFixtures::execution()];
     }
 
