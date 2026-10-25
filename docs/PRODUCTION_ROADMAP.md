@@ -6,7 +6,53 @@ Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This
 
 Stage 14A: completed private GitHub source publication. Initial fresh root commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed and remote/document contents verified; details and validation limits are recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
 
-## Current Stage 16A closeout and Stage 16B gate (2026-10-25 UTC)
+## Current Stage 16B native acceptance and next gate (2026-10-25 UTC)
+
+- Canonical Marketplace/main/6908ab6de3d45d3865b141b1e8f80300463b2d24. Reviewed
+  exact51-file Stage16A source-only checkpoint committed/pushed normally to private
+  main; local/remote equality verified. New Stage16B changes remain unstaged and
+  uncommitted, exact16-file inventory in ENGINEERING_STATE.md. No later publication.
+- Actual Backend, Database, Frontend, Security, QA and Documentation custom roles
+  used, at most three concurrent/no descendants; independent Security/QA review.
+- Owner-authorized samass_stage16_auth_test and samass_stage16_test@127.0.0.1
+  created after absence/server/preservation checks. Literal exact-DB grant only
+  SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX; no DROP/global/GRANT OPTION/role.
+  Scoped TCP identity, denied old-DB reads and strict actual connections verified.
+  Private DPAPI credential; no environment/persistent configuration change.
+- Standard Laravel migration ran once, exactly15 business+3auth files:18PASS in
+  batch1;17tables/118columns/17PK/30secondary. An index-map ordering verifier false
+  positive was independently diagnosed read-only and fixed in temporary inspection
+  source; original failure preserved, no DDL retry or repair. Existing databases
+  received no migrations. Retain isolated DB/account/fictional evidence, no teardown.
+- **Stage16B bounded native acceptance PASS**:72SQL-backed tests/717assertions,
+ 175pure tests/2,043assertions (root+independentQA/Security),924Stage15Pure/8,093.
+  Actual auth defaults merge, collation-throttle equivalence/padding, exact-email
+  verification and parallel reset defects repaired with framework/native SQL
+  facilities. Concurrent two-process reset now one successful consume; direct
+  controller race distinct from genuine Kernel/browser CSRF. Separate-device logout
+  scope/password-snapshot revocation and bounded global-error privacy tested.
+- Browser28cumulativePASS:20English/French forms desktop/mobile,two normal locale
+  switches,six native flows.27earlierPASS+correctedfinalcase, not uninterrupted28.
+  Four test-assumption failures retained; no browser-driven application change.
+  Laravel13 trusted same-origin metadata accepts malformed tokenless422; real
+  opaque-origin form/no-token419 and sixth login429. Fake verification/reset links
+  stay private/trusted-local; no real mail or foreign server contacted. Owned server
+  stopped, browser contexts closed,8045 absent;182 sanitized receipts/no500/errors.
+- Fresh AFTER_PASS: samassmarketdb and samassmarket_dev_v2 schema/records/counts/
+  counters/ledgers/objects/globalmode/logging unchanged. Target retains only seven
+  fictional clients/two roles/oneadmin,zero reset tokens and18ledger rows. No
+  production/payment/realcustomer operations, dependencies or protected-runner edits.
+- Foundation/notifications remain persistently OFF; source/native acceptance does
+  not enable the .env-selected original schema. Historical password transition,
+  first-admin/trusted recovery, notification/logging operations and seller approval
+  remain decisions; authorization/payment/ownership defects retain later-stage gates.
+- **Exact next task: separately approve Stage16C development enablement planning**:
+  review/publication of Stage16B, chosen development DB+scoped runtime credentials,
+  reviewed auth-schema deployment/backups and identity/admin/recovery decisions.
+  No existing-DB migration, persistent switch, real authentication enablement,
+  Stage17/18 implementation or production access follows automatically from this PASS.
+
+## Historical Stage 16A closeout / Stage16B gate (superseded, 2026-10-25 UTC)
 
 - Canonical Marketplace/main/6e88ed6159f1ef4019961c40f4d0cb661908651d. Actual
   Backend, Database, Frontend, Security, QA and Documentation roles, at most three
@@ -851,10 +897,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 16: Secure authentication
 
 - Objective: Secure authentication.
-- Status: Stage16A source PASS,2026-10-25; Stage16B native acceptance pending separate authorization. Stage16 overall incomplete.
+- Status: Stage16A source PASS and Stage16B isolated native acceptance PASS,2026-10-25. Persistent authentication enablement/Stage16C remains separately gated; Stage16 overall incomplete.
 - Acceptance criteria: Native two-guard customer/admin authentication, verified activation, maintained Hash, ownership-proving client reset, CSRF/throttles/session rotation/invalidation; native/browser acceptance on isolated fictional accounts. Seller approval and first-administrator/recovery policies remain separately scoped.
-- Dependencies/blockers: Execute approved additive schema and native tests only after isolated-target/scoped-account approval. Resolve historical identity transition and operational privacy; no existing account or real delivery enabled by source preparation.
-- Verification/commit reference: main/6e88ed6159f1ef4019961c40f4d0cb661908651d baseline; uncommitted51-file source/docs change. Root/QA/Security157/1,969, Stage15 regression924/8,093, database-disabled HTTP33 and form/browser20 PASS. Exact evidence/limits/files and Stage16B plan in engineering state and auth assessment; no native authentication or publication claim.
+- Dependencies/blockers: Existing development targets have not received the additive auth schema. Separately review Stage16C target/runtime credentials/schema deployment and historical identity/admin/recovery/operational privacy decisions before enablement. Seller approval remains later; no real delivery or persistent switch authorized.
+- Verification/commit reference: main/6908ab6de3d45d3865b141b1e8f80300463b2d24 published51-file Stage16A checkpoint;16new Stage16B changes remain uncommitted/unstaged. Native72/717,root/QA/Security pure175/2,043,Stage15 regression924/8,093 and28cumulative bilingual browser cases PASS. Exact evidence, failures, preservation and limits are in engineering state and auth assessment.
 
 ## Stage 17: Roles, authorization, and ownership
 
@@ -970,4 +1016,13 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Stage16A source implementation and non-destructive acceptance are complete; Stage16 overall remains incomplete. Obtain separate Stage16B authorization for authoritative local preflight/private snapshots, reviewed scoped account provisioning and CREATE of samass_stage16_auth_test only after authoritative absence verification, one exact15+3 native migrate invocation and bounded synthetic authentication/integration/browser writes with fake delivery and strict sessions. Exact native acceptance, preservation, stop/recovery and optional cleanup conditions are in STAGE16_AUTH_ASSESSMENT.md and ENGINEERING_STATE.md. Keep foundation/notifications disabled and preserve both existing databases, original runners/tests/evidence and all51 uncommitted source/docs files. No native writes, persistent switch, real delivery/payment, cleanup, Git publication or later stage is authorized by this closeout. offre/dependent deletion remain deferred.
+Stage16B isolated native acceptance is PASS; Stage16 overall remains incomplete.
+The exact next candidate is separately approved Stage16C development enablement
+planning: review/publication of the16 uncommitted Stage16B files, selection of the
+development database and scoped runtime credentials, reviewed auth-schema
+deployment/backups and identity/admin/trusted-recovery decisions. Preserve both
+existing databases, the retained authentication test database/account, old runners
+and all failure evidence. Foundation/notifications stay persistently OFF. This
+closeout grants no existing-database migrations, persistent switch, real delivery,
+payment, cleanup, publication or Stage17/18 implementation. offre/dependent
+deletion remain deferred.

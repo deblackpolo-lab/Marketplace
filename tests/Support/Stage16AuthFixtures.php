@@ -157,6 +157,21 @@ final class Stage16AuthFixtures
         return $guard;
     }
 
+    /** Explicit synthetic query endpoint; this does not emulate MariaDB collation. */
+    public function mockCollationWeights(array $weights = []): \Mockery\MockInterface
+    {
+        $database = Mockery::mock();
+        $database->shouldReceive('selectOne')->with(
+            'SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci AS CHAR(255))) AS identity_weight',
+            Mockery::on(static fn ($bindings): bool => is_array($bindings) && count($bindings) === 1 && is_string($bindings[0])),
+        )->andReturnUsing(static fn ($sql, array $bindings): object => (object) [
+            'identity_weight' => $weights[$bindings[0]] ?? strtoupper(bin2hex($bindings[0])),
+        ]);
+        \Illuminate\Support\Facades\DB::swap($database);
+
+        return $database;
+    }
+
     public function close(): void
     {
         \Illuminate\Auth\Notifications\ResetPassword::$createUrlCallback = null;
@@ -228,6 +243,7 @@ final class Stage16MemoryUserProvider implements UserProvider
 final class Stage16TokenTable
 {
     public array $rows = [];
+    public array $operations = [];
     public ConnectionInterface $connection;
 
     public function __construct(public readonly string $table = 'client_password_reset_tokens')
@@ -242,6 +258,7 @@ final class Stage16TokenTable
                 return $builder;
             });
             $builder->shouldReceive('first')->andReturnUsing(function () use (&$email) {
+                $this->operations[] = 'token-read';
                 return $this->rows[$email] ?? null;
             });
             $builder->shouldReceive('insert')->andReturnUsing(function (array $row) {
@@ -250,6 +267,7 @@ final class Stage16TokenTable
                 return true;
             });
             $builder->shouldReceive('delete')->andReturnUsing(function () use (&$email) {
+                $this->operations[] = 'token-delete';
                 $exists = isset($this->rows[$email]);
                 unset($this->rows[$email]);
 
@@ -258,5 +276,45 @@ final class Stage16TokenTable
 
             return $builder;
         });
+    }
+
+    /** Only controller-reset tests opt into this entirely mocked SQL boundary. */
+    public function enableClientLocking(): void
+    {
+        $this->connection->shouldReceive('getName')->andReturn('stage16-synthetic');
+        $this->connection->shouldReceive('transaction')->andReturnUsing(function (\Closure $callback) {
+            $this->operations[] = 'transaction-begin';
+            try {
+                $result = $callback();
+                $this->operations[] = 'transaction-commit';
+
+                return $result;
+            } catch (\Throwable $error) {
+                $this->operations[] = 'transaction-rollback';
+                throw $error;
+            }
+        });
+        $this->connection->shouldReceive('query')->andReturnUsing(function () {
+            $query = Mockery::mock(Builder::class);
+            $query->shouldReceive('getConnection')->andReturn($this->connection);
+            $query->shouldReceive('from')->with('client')->andReturnSelf();
+            $query->shouldReceive('where')->with('email', Mockery::type('string'))->andReturnSelf();
+            $query->shouldReceive('lockForUpdate')->andReturnUsing(function () use ($query) {
+                $this->operations[] = 'client-lock';
+
+                return $query;
+            });
+            $query->shouldReceive('limit')->with(1)->andReturnSelf();
+            $query->shouldReceive('get')->andReturnUsing(function () {
+                $this->operations[] = 'client-lock-read';
+
+                return new \Illuminate\Support\Collection;
+            });
+
+            return $query;
+        });
+        $resolver = Mockery::mock(\Illuminate\Database\ConnectionResolverInterface::class);
+        $resolver->shouldReceive('connection')->with('stage16-synthetic')->andReturn($this->connection);
+        Model::setConnectionResolver($resolver);
     }
 }

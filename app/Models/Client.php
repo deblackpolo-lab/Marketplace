@@ -51,7 +51,8 @@ class Client extends Authenticatable implements MustVerifyEmail
 
         $updated = $this->newQuery()
             ->whereKey($this->getKey())
-            ->where('email', $this->getEmailForVerification())
+            // The database collation may equate a newly changed address with the old proof.
+            ->whereRaw('BINARY `email` = ?', [$this->getEmailForVerification()])
             ->where('auth_status', 'pending')
             ->whereNull('email_verified_at')
             ->update([

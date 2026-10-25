@@ -87,9 +87,12 @@ final class Stage16AuthenticationTest extends TestCase
         return [$client, $admin, $auth];
     }
 
-    private function broker(array $clients): array
+    private function broker(array $clients, bool $locking = false): array
     {
         $table = new Stage16TokenTable;
+        if ($locking) {
+            $table->enableClientLocking();
+        }
         $repository = new DatabaseTokenRepository($table->connection, $this->fx->hasher, $table->table, 'synthetic-token-hash-key', 3600, 60);
         $broker = new PasswordBroker($repository, new Stage16MemoryUserProvider($clients, $this->fx->hasher), $this->fx->app['events'], timeboxDuration: 0);
         $manager = Mockery::mock();
@@ -289,9 +292,14 @@ final class Stage16AuthenticationTest extends TestCase
     public function testResetControllerChangesOnlyProvedClientPasswordAndInvalidatesSession(): void
     {
         $client = $this->client([], true);
-        $client->shouldReceive('save')->once()->andReturnTrue();
-        [$broker, $table] = $this->broker([$client]);
+        [$broker, $table] = $this->broker([$client], true);
+        $client->shouldReceive('save')->once()->andReturnUsing(function () use ($table): bool {
+            $table->operations[] = 'password-save';
+
+            return true;
+        });
         $token = $broker->createToken($client);
+        $table->operations = [];
         $id = $this->fx->session->getId();
         $csrf = $this->fx->session->token();
         $password = 'Replacement synthetic password!';
@@ -303,13 +311,14 @@ final class Stage16AuthenticationTest extends TestCase
         self::assertNotSame($id, $this->fx->session->getId());
         self::assertNotSame($csrf, $this->fx->session->token());
         self::assertNull($client->getRememberToken());
+        self::assertSame(['transaction-begin', 'client-lock', 'client-lock-read', 'token-read', 'password-save', 'token-delete', 'transaction-commit'], $table->operations);
     }
 
     public function testInvalidResetProofCannotSaveOrActivateAndDoesNotLeakToken(): void
     {
         $client = $this->client(['auth_status' => 'pending', 'email_verified_at' => null], true);
         $client->shouldNotReceive('save');
-        $this->broker([$client]);
+        $this->broker([$client], true);
         $password = 'Replacement synthetic password!';
         $response = (new NewPasswordController)->store($this->fx->request(['email' => $client->email, 'token' => str_repeat('a', 64), 'password' => $password, 'password_confirmation' => $password]));
         self::assertSame('https://stage16.test/forgot-password', $response->getTargetUrl());
@@ -471,7 +480,7 @@ final class Stage16AuthenticationTest extends TestCase
         $query = Mockery::mock(\Illuminate\Database\Eloquent\Builder::class);
         $client->shouldReceive('newQuery')->once()->andReturn($query);
         $query->shouldReceive('whereKey')->once()->with(11)->andReturnSelf();
-        $query->shouldReceive('where')->once()->with('email', 'customer@example.test')->andReturnSelf();
+        $query->shouldReceive('whereRaw')->once()->with('BINARY `email` = ?', ['customer@example.test'])->andReturnSelf();
         $query->shouldReceive('where')->once()->with('auth_status', 'pending')->andReturnSelf();
         $query->shouldReceive('whereNull')->once()->with('email_verified_at')->andReturnSelf();
         $query->shouldReceive('update')->once()->withArgs(static function (array $values): bool {
@@ -554,7 +563,7 @@ final class Stage16AuthenticationTest extends TestCase
         $client = $this->client(['auth_status' => 'pending', 'email_verified_at' => null], true);
         $query = Mockery::mock(\Illuminate\Database\Eloquent\Builder::class);
         $client->shouldReceive('newQuery')->once()->andReturn($query);
-        $query->shouldReceive('whereKey', 'where', 'whereNull')->andReturnSelf();
+        $query->shouldReceive('whereKey', 'whereRaw', 'where', 'whereNull')->andReturnSelf();
         $query->shouldReceive('update')->once()->andReturn(0);
         $client->shouldReceive('refresh')->once()->andReturnUsing(function () use ($client) {
             $client->forceFill(['auth_status' => 'suspended']);
@@ -578,7 +587,7 @@ final class Stage16AuthenticationTest extends TestCase
     {
         $client = $this->client([], true);
         $client->shouldNotReceive('save');
-        [$broker, $table] = $this->broker([$client]);
+        [$broker, $table] = $this->broker([$client], true);
         $token = $broker->createToken($client);
         $client->forceFill(['auth_status' => 'suspended']);
         $password = 'Replacement synthetic password!';
@@ -675,5 +684,50 @@ final class Stage16AuthenticationTest extends TestCase
         self::assertFalse($this->fx->app->resolved('db'));
         self::assertFalse($this->fx->app->resolved('mailer'));
         self::assertFalse($this->fx->app->resolved('mail.manager'));
+    }
+
+    public function testResetStorageFailureRollsBackWithoutConsumingProofOrReportingSuccess(): void
+    {
+        $client = $this->client([], true);
+        [$broker, $table] = $this->broker([$client], true);
+        $token = $broker->createToken($client);
+        $tokenHash = $table->rows[$client->email]['token'];
+        $table->operations = [];
+        $client->shouldReceive('save')->once()->andThrow(new \RuntimeException('Synthetic storage failure.'));
+        $events = 0;
+        $this->fx->app['events']->listen(\Illuminate\Auth\Events\PasswordReset::class, function () use (&$events): void { $events++; });
+        $password = 'Replacement synthetic password!';
+        $beforeId = $this->fx->session->getId();
+        try {
+            (new NewPasswordController)->store($this->fx->request(['email' => $client->email, 'token' => $token, 'password' => $password, 'password_confirmation' => $password]));
+            self::fail('Failed password storage must not report reset success.');
+        } catch (\RuntimeException $exception) {
+            self::assertSame('Synthetic storage failure.', $exception->getMessage());
+        }
+        self::assertSame(['transaction-begin', 'client-lock', 'client-lock-read', 'token-read', 'transaction-rollback'], $table->operations);
+        self::assertTrue(hash_equals($tokenHash, $table->rows[$client->email]['token']));
+        self::assertTrue(hash_equals($beforeId, $this->fx->session->getId()));
+        self::assertSame(0, $events);
+    }
+
+    public function testVerificationUsesBoundByteExactAddressAndCannotApproveChangedAlias(): void
+    {
+        $client = $this->client(['auth_status' => 'pending', 'email_verified_at' => null], true);
+        $query = Mockery::mock(\Illuminate\Database\Eloquent\Builder::class);
+        $client->shouldReceive('newQuery')->once()->andReturn($query);
+        $query->shouldReceive('whereKey')->once()->with(11)->andReturnSelf();
+        $query->shouldReceive('whereRaw')->once()->with('BINARY `email` = ?', ['customer@example.test'])->andReturnSelf();
+        $query->shouldReceive('where')->once()->with('auth_status', 'pending')->andReturnSelf();
+        $query->shouldReceive('whereNull')->once()->with('email_verified_at')->andReturnSelf();
+        $query->shouldReceive('update')->once()->andReturn(0);
+        $client->shouldReceive('refresh')->once()->andReturnUsing(function () use ($client) {
+            $client->forceFill(['email' => 'cústomer@example.test']);
+
+            return $client;
+        });
+        self::assertFalse($client->markEmailAsVerified());
+        self::assertSame('cústomer@example.test', $client->email);
+        self::assertSame('pending', $client->auth_status);
+        self::assertFalse($client->hasVerifiedEmail());
     }
 }

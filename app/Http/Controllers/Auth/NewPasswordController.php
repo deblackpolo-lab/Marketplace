@@ -43,14 +43,23 @@ class NewPasswordController extends Controller
             ],
         ]);
 
-        $status = Password::broker('clients')->reset([
-            'email' => $values['email'],
-            'token' => $values['token'],
-            'password' => $values['password'],
-            'auth_status' => ['pending', 'active'],
-        ], static function (Client $client, #[\SensitiveParameter] string $password): void {
-            $client->forceFill(['password' => Hash::make($password)])->save();
-            event(new PasswordReset($client));
+        $broker = Password::broker('clients');
+        $connection = $broker->getRepository()->getConnection();
+        $status = $connection->transaction(static function () use ($broker, $connection, $values): string {
+            // Serialize native broker validation, password storage and token deletion for this identity.
+            (new Client)->setConnection($connection->getName())->newQuery()
+                ->where('email', $values['email'])->lockForUpdate()->first();
+
+            // Preserve the broker's generic/timeboxed path even when the identity is absent or ineligible.
+            return $broker->reset([
+                'email' => $values['email'],
+                'token' => $values['token'],
+                'password' => $values['password'],
+                'auth_status' => ['pending', 'active'],
+            ], static function (Client $client, #[\SensitiveParameter] string $password): void {
+                $client->forceFill(['password' => Hash::make($password)])->save();
+                event(new PasswordReset($client));
+            });
         });
 
         if ($status !== Password::PASSWORD_RESET) {

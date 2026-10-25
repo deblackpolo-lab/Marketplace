@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Routing\UrlGenerator;
+use Illuminate\Support\Facades\DB;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -21,6 +22,18 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         // 'App\Model' => 'App\Policies\ModelPolicy',
     ];
+
+    public function register()
+    {
+        parent::register();
+
+        // Laravel merges framework auth defaults; keep only the approved identities.
+        foreach (['guards' => ['client', 'admin'], 'providers' => ['clients', 'administrators'], 'passwords' => ['clients']] as $group => $names) {
+            $this->app['config']->set('auth.'.$group, array_intersect_key(
+                (array) $this->app['config']->get('auth.'.$group, []), array_flip($names),
+            ));
+        }
+    }
 
     /**
      * Register any authentication / authorization services.
@@ -50,7 +63,17 @@ class AuthServiceProvider extends ServiceProvider
         ] as $name => [$field, $identityLimit, $ipLimit]) {
             RateLimiter::for($name, static function (Request $request) use ($name, $field, $identityLimit, $ipLimit): array {
                 $value = $field === null ? (string) ($request->user('client')?->getAuthIdentifier() ?? '') : $request->input($field, '');
-                $identifier = is_string($value) ? mb_strtolower(trim($value)) : '';
+                $valid = is_string($value) && mb_check_encoding($value, 'UTF-8') && trim($value) !== '' && mb_strlen(trim($value)) <= 255;
+                $identifier = $valid ? mb_strtolower(trim($value)) : '';
+                if ($field !== null && $valid) {
+                    // Match the identity columns' MariaDB collation without looking up an account.
+                    $identifier = (string) DB::selectOne(
+                        'SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci AS CHAR(255))) AS identity_weight',
+                        [$identifier],
+                    )->identity_weight;
+                } elseif ($field !== null) {
+                    $identifier = '';
+                }
                 $identityKey = hash_hmac('sha256', $identifier, (string) config('app.key'));
 
                 return [

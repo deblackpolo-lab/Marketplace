@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage16-native-bootstrap.php" cacheResult="false"
+         colors="false" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Stage16Native">
+            <file>tests/Feature/Stage16NativeAuthenticationTest.php</file>
+            <file>tests/Feature/Stage16NativeRecoveryTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

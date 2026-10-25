@@ -1,6 +1,220 @@
 # Stage 16: authentication source implementation and native acceptance gate
 
-## Current Stage 16A scope (2026-10-24–25 UTC)
+## Current Stage 16B isolated native acceptance (2026-10-25 UTC)
+
+Canonical workspace: `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`;
+Stage 16A source checkpoint **`6908ab6de3d45d3865b141b1e8f80300463b2d24`**.
+The owner request `507802c8-9c22-4043-9fce-ed9ce529d00d` authorizes one isolated
+native authentication test environment and ordinary in-scope corrective work.
+It supersedes the earlier unapproved two-account proposal below. Stage 16A's
+fifty-one reviewed files were checkpointed and pushed normally; the coordinator
+verified matching local/remote `main` and a clean tree before Stage 16B additions.
+Only `tests/stage16-bootstrap.php` had its trailing blank EOF trimmed before staging.
+The checkpoint records native acceptance as pending; Stage 16A's source/pure and
+DB-disabled browser results remain distinct historical evidence.
+
+**Current evidence snapshot: preflight, scoped provisioning, target creation,
+eighteen-path migration, empty-schema acceptance, corrected native Feature suite,
+cumulative browser acceptance and final preservation receipts PASS.**
+New Stage 16B source, tests and documentation must remain uncommitted. No
+Stage 17, real-account enablement, production operation or new publication follows
+from this milestone. The original and development databases remain preservation
+targets, never authentication test-write targets.
+
+### Approved target, account and actual setup evidence
+
+| Boundary | Approved and verified initial state |
+| --- | --- |
+| Local server | King / MariaDB 10.4.32 / TCP `127.0.0.1:3306`, as verified by the coordinator before setup. |
+| Sole isolated target | `samass_stage16_auth_test`; authoritative preflight found it absent, then the scoped connection created exactly this empty database. |
+| Sole test identity | `samass_stage16_test@127.0.0.1`; preflight found the username absent across all hosts. No setup/runtime account pair was provisioned. |
+| Effective test privileges | SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER and INDEX on only the literal isolated database. Every underscore in its database-level grant scope is escaped. No DROP, global access privilege, GRANT OPTION, role or old-database access is authorized. |
+| Provisioning result | Exactly two statements completed: one CREATE USER and one GRANT containing those seven privileges. Fresh scoped TCP identity, actual grants, strict session and denied protected reads verified. Strong credentials remain private; no credential contents belong in project files or reports. |
+| Creation result | `CREATE_PASS`: zero tables and zero objects, strict scoped creation verified, protected databases unchanged. No migration ledger or native auth result is implied. |
+
+This is an owner-approved isolated test account with DDL and DML capabilities;
+it is not a proposed production/runtime privilege profile. Do not widen it or use
+administrator credentials for migrations or tests. The older separate-account
+proposal and column-restricted runtime permissions remain historical planning,
+not the account configuration used by this approval. DROP was optional only if
+essential under the request; it was not granted. No automatic account/database
+deletion or destructive test teardown is authorized.
+
+The sanitized `PREFLIGHT_PASS` receipt pins all eighteen intended migration
+hashes. It verifies unchanged original seven-table schema/records/counts/counters/
+six-entry ledger/full object inventory, and unchanged development sixteen-table
+schema/records/counts/counters/fifteen-entry ledger. The protected metadata hash
+remains `8b528953fdf793d79aab6562d84322a84ca2a9635848b32d1676601904c6d7ee`;
+development physical metadata remains
+`3452d2252a432282ef6ce518d675aa8c26fe66fd213a178fd95f0d7125cdfba5`.
+Both provisioning and creation receipts report protected preservation. This is
+fresh coordinator-native setup evidence independently read by Documentation;
+Documentation did not replay SQL, decrypt credentials or inspect secret payloads.
+
+Private sanitized receipts: `preflight.json`, `provision.json` and `create.json`
+under `C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage16b-20261025T015706Z-5426e0c6`.
+They must stay outside Git. Source receipt review is not an independent database
+execution or final after-testing preservation check.
+
+### Native schema result and authentication acceptance
+
+One ordinary Laravel migrate invocation completed successfully: exactly the fifteen
+business paths followed by the three additive auth paths recorded below, eighteen
+migrations, batch 1, exit 0, two scoped connections verified. `migrate.json` retains
+that actual result. **No migration was retried or repaired.**
+
+The first separate post-DDL verification stopped at `index_definition`. Its PHP
+strict array comparison treated outer index-name key order as significant while
+MariaDB's information-schema ordering used case-insensitive collation. Scoped
+read-only diagnosis found all seventeen canonical index maps exact, with six
+outer-map ordering differences and no schema defect. Database's pure reproduction
+and Security's independent six negative/positive cases supported the minimal
+correction: sort the actual outer map only; preserve composite column order,
+sequence and uniqueness. The original verifier and `failure.json` remain retained.
+This was a post-migration verifier defect, not failed DDL or a migration replay.
+
+Reviewed read-only re-verification now reports `EMPTY_PASS`: seventeen tables,
+118 columns, seventeen primary indexes, thirty secondary indexes, eighteen
+ordered batch-1 ledger rows and all sixteen business tables empty. Actual strict
+session, scoped grants and both preservation databases pass. Native test bootstrap
+recognizes only this exact reconciled verifier failure together with its read-only
+diagnostic and empty-schema PASS; an actual migration-failure latch still blocks.
+No reset/fresh/refresh/wipe, ledger repair, privilege widening or administrator
+fallback occurred. This empty-schema receipt preceded the native authentication
+fixtures/tests and does not itself establish their acceptance.
+
+The dedicated native suite uses `phpunit.stage16-native.xml`,
+`tests/stage16-native-bootstrap.php`, `tests/Support/Stage16NativeEnvironment.php`,
+`tests/Support/Stage16NativeTestCase.php`, `tests/Support/Stage16ResetWorker.php`,
+`tests/Feature/Stage16NativeAuthenticationTest.php` and
+`tests/Feature/Stage16NativeRecoveryTest.php`. Native credentials must enter through private process-only
+inputs; no application `.env` changes, cached/URL override, alternate target,
+real notification transport or payment-provider access is permitted.
+
+The first native suite ran sixty-three tests / 504 assertions: sixty-two tests
+passed and one failed because Laravel's actual configuration loader merged in
+the framework's `users` password broker. The project auth file alone had not
+removed those defaults. This is a confirmed effective-configuration defect,
+not failed migrations or proof of an exploited account. The correction in
+`AuthServiceProvider::register` preserves the parent registration and filters
+effective guards/providers/brokers to only client/admin, clients/administrators
+and the sole clients broker. The defaults and enablement settings are preserved.
+
+Independent QA reported source PASS **159 tests / 1,997 assertions**, including
+two regressions through the actual `LoadConfiguration` merge lifecycle, with
+foundation enablement both false and true. This is post-correction source evidence,
+not final native acceptance.
+
+The expanded native run initially produced seventy tests / 661 assertions with
+four confirmed failures: two collation-equivalent identity throttle budgets,
+verification accepting a stale accent-equivalent email, and two successful
+parallel resets using one proof. Those failures and their evidence remain retained.
+Three application files were corrected within the approved authentication scope:
+
+- `app/Providers/AuthServiceProvider.php`: besides effective-configuration filtering,
+  rate-limit identity keys use bound MariaDB `WEIGHT_STRING` under the actual
+  identity collation before HMAC. A subsequent scoped read-only seven-pair probe
+  exposed a padding edge; fixed `AS CHAR(255)` weights now cover the tested NBSP
+  and maximum-length ligature aliases. Raw UTF-8 validity is checked before
+  normalization, and trimmed input is bounded to 255 characters; no account lookup
+  or interpolated identifier SQL is required.
+- `app/Models/Client.php`: the conditional pending verification update compares
+  the email bytes explicitly, preserving status and null-verification predicates;
+  an accent-equivalent changed address cannot reuse the old in-flight proof.
+- `app/Http/Controllers/Auth/NewPasswordController.php`: the standard broker's
+  repository connection supplies one ordinary transaction and client row lock
+  around broker validation, password storage and token deletion. The native broker
+  remains responsible for ownership/expiry/consumption; no replacement auth system.
+
+The first corrected native run PASS was seventy tests / 669 assertions at
+`2026-10-25T02:37:10Z`. After the additional padding-edge cases and correction,
+the final native suite PASS is **72 tests / 717 assertions**, exit 0, empty stderr,
+completed `2026-10-25T02:42:53Z`. Independent QA and Security each report the
+updated pure/source suite PASS **175 tests / 2,043 assertions**; the separate
+Stage 15 pure regression remains PASS **924 tests / 8,093 assertions**.
+Native coverage includes the safely controlled
+two-process reset case, collation alias/throttle cases, byte-exact stale-address
+rejection, separate file-session devices, current-browser-only logout, password
+change revoking the other device, and a debug-false global exception privacy case.
+These are the observed isolated scenarios, not an assurance about every possible
+race, production logging stack or timing attack. Browser fixture preparation
+created five fictional clients, one fictional administrator and two synthetic
+role records in the isolated target only. The first browser attempt stopped after
+twenty-two completed cases: native French registration, pending login and the
+verification screen worked, but the test incorrectly expected English HTML.
+French preservation is the intended localized-route behavior; only the test
+assertion was corrected, with no application change. Failure and owned-server
+stop evidence remain retained.
+
+The final sanitized `browser-results.json` reports **28 cumulative cases PASS**
+at `2026-10-25T02:50:30.195Z`: twenty-seven previously passed cases plus the
+corrected final case, not one uninterrupted clean run. Twenty form cases cover
+English/French at desktop 1366 and mobile 390; two normal locale-navigation cases
+and six native-flow blocks cover registration/verification, customer/admin guard
+and logout behavior, seller/suspended denials, fake password recovery/reuse and
+browser CSRF/throttling. The two registration attempts created distinct fictional
+clients rather than replaying fixture creation or migrations.
+
+Four browser test-assumption failures remain retained. Besides the French-language
+assertion above, Laravel 13 trusted same-origin fetch metadata legitimately reached
+malformed-input validation (422) without a token; an attempted protected-header
+override did not change that origin. A genuine opaque-origin `about:blank` form
+POST returned 419, but an additional unsupported metadata-header readback assertion
+failed. Removing that unsupported assertion produced the accepted final case:
+same-origin validation 422, genuine opaque-origin missing-token 419 and the sixth
+bad login attempt 429. These corrections changed browser assertions only, with no
+application changes. Private metadata was unavailable to the header getter; do not
+claim every request exposed its fetch metadata.
+
+Private local fixture inputs replaced HTTP proof-retrieval endpoints; proofs and
+passwords stayed in Node memory/private files, outside argv/traces/reports. Native
+server stdout/stderr/access output was discarded before navigation. Delivery was
+framework-fake/local-only against trusted local origins, with no real mail or
+foreign-server contact. The final sanitized request inventory contains 182 records,
+zero HTTP 500s and zero exception classes. These metadata counts do not establish
+zero JavaScript errors across every cumulative attempt or certify production
+logging. Browser contexts closed, owned PHP stopped and port 8045 was absent.
+
+Fresh read-only `AFTER_PASS` verifies both `samassmarketdb` and
+`samassmarket_dev_v2` unchanged against their accepted/preflight schema, ordered
+record fingerprints, counts, counters, migration ledgers and object inventories;
+global SQL mode and logging settings are unchanged. Actual scoped grants and
+strict session remain verified. The retained test target has seventeen tables,
+118 columns, seventeen primary and thirty secondary indexes, eighteen ordered
+batch-1 migrations, seven fictional clients, two synthetic roles, one fictional
+administrator, zero reset-token rows and zero other business records. Test-only
+transaction rollback does not imply resetting the target's auto-increment counters.
+
+The coordinator's sanitized `final-preservation.json` reports
+`PRESERVATION_PASS` at `2026-10-25T02:53:30.1372603Z`: all 412 baseline files
+present, only nine expected existing modifications and seven new files, 79 original
+runtime files and 79 private runtime-backup hashes unchanged, environment/team/
+dependencies/configuration/all eighteen migrations preserved, zero staged files,
+and matching published main/6908ab6. The private credential and fictional fixture
+password scan reports no match in the sixteen reviewable source files. Documentation
+independently read these sanitized preservation/browser receipts; it did not replay
+SQL, native tests or browser requests. The coordinator will refresh the final source
+manifest after documentation freezes and collect independent Security/QA closeout.
+
+Bounded Stage 16B native/browser acceptance is **PASS** on this isolated target;
+this is not persistent authentication enablement or production certification.
+Retain the test database, account and diagnostic evidence; no implicit cleanup or
+migration-replay authority follows. Foundation and notification settings remain
+persistently off, enabled only inside the isolated test process. Statistical timing
+resistance, every suspension/reset race and every proxy/server logging configuration
+are not proven. Historical password migration, trusted first-administrator
+provisioning/recovery, real notification delivery, seller approval and full business
+authorization remain unresolved.
+
+**Exact next task: separately approved Stage 16C development enablement planning.**
+Review/publication of Stage 16B requires separate authorization. Select the intended
+development database and scoped runtime account, review auth-schema deployment and
+backups, and settle identity/administrator/recovery decisions before proposing any
+existing-database migration, persistent switch or authentication enablement. Neither
+existing database has the three auth migrations applied. No Stage 17/18 or production
+operation is authorized by this acceptance.
+
+## Historical Stage 16A source closeout (2026-10-24–25 UTC)
 
 Canonical workspace: `C:\Users\Nana Kwadwo\Documents\Marketplace`; branch `main`;
 reviewed starting checkpoint `6e88ed6159f1ef4019961c40f4d0cb661908651d`.

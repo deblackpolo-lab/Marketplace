@@ -181,6 +181,9 @@ final class Stage16AuthRouteBoundaryTest extends TestCase
     #[DataProvider('rateLimitedFlows')]
     public function testRealNamedThrottleRejectsExcessAttemptsAndExpires(string $name, ?string $field, int $allowed): void
     {
+        if ($field !== null) {
+            $this->fx->mockCollationWeights();
+        }
         (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
         $limiter = $this->fx->app[\Illuminate\Cache\RateLimiter::class];
         $request = $this->fx->request($field === null ? [] : [$field => 'Customer@Example.Test']);
@@ -211,6 +214,7 @@ final class Stage16AuthRouteBoundaryTest extends TestCase
 
     public function testThrottleIdentityNormalizationAndIpLimitCannotBeBypassedByChangingEmail(): void
     {
+        $this->fx->mockCollationWeights();
         (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
         $limiter = $this->fx->app[\Illuminate\Cache\RateLimiter::class];
         $factory = $limiter->limiter('auth.client-login');
@@ -591,5 +595,138 @@ final class Stage16AuthRouteBoundaryTest extends TestCase
             throw new \RuntimeException('SQL bindings password=synthetic-private-proof');
         });
         $this->assertPrivatePipelineResponse($response, 503, $logCalls, $viewCalls);
+    }
+
+    public static function foundationEnablementForMergedConfiguration(): iterable
+    {
+        yield 'source defaults disabled' => [false];
+        yield 'isolated native acceptance enabled' => [true];
+    }
+
+    #[DataProvider('foundationEnablementForMergedConfiguration')]
+    public function testActualFrameworkAuthMergeCannotRestoreUnapprovedGuardsProvidersOrBroker(bool $enabled): void
+    {
+        $root = dirname(__DIR__, 2);
+        $frameworkAuth = require $root.'/vendor/laravel/framework/config/auth.php';
+        $repository = new \Illuminate\Config\Repository;
+        $loader = new class extends \Illuminate\Foundation\Bootstrap\LoadConfiguration {
+            public function authFile(\Illuminate\Contracts\Config\Repository $repository, string $path, array $base): array
+            {
+                return $this->loadConfigurationFile($repository, 'auth', $path, $base);
+            }
+        };
+        // Exercise the real mergeableOptions lifecycle, not a handwritten merge.
+        self::assertSame([], $loader->authFile($repository, $root.'/config/auth.php', ['auth' => $frameworkAuth]));
+        self::assertArrayHasKey('web', $repository->get('auth.guards'));
+        self::assertArrayHasKey('users', $repository->get('auth.providers'));
+        self::assertArrayHasKey('users', $repository->get('auth.passwords'));
+        $repository->set('auth.foundation_enabled', $enabled);
+        $repository->set('auth.notifications_enabled', $enabled);
+        $defaults = $repository->get('auth.defaults');
+        $passwordTimeout = $repository->get('auth.password_timeout');
+        $approvedClientBroker = $repository->get('auth.passwords.clients');
+        $this->fx->app->instance('config', $repository);
+        (new \App\Providers\AuthServiceProvider($this->fx->app))->register();
+        self::assertSame(['client', 'admin'], array_keys($repository->get('auth.guards')));
+        self::assertSame(['clients', 'administrators'], array_keys($repository->get('auth.providers')));
+        self::assertSame(['clients'], array_keys($repository->get('auth.passwords')));
+        self::assertSame($approvedClientBroker, $repository->get('auth.passwords.clients'));
+        self::assertSame($defaults, $repository->get('auth.defaults'));
+        self::assertSame($passwordTimeout, $repository->get('auth.password_timeout'));
+        self::assertSame($enabled, $repository->get('auth.foundation_enabled'));
+        self::assertSame($enabled, $repository->get('auth.notifications_enabled'));
+        self::assertFalse($this->fx->app->resolved('db'));
+        self::assertFalse($this->fx->app->resolved('mailer'));
+    }
+
+    public static function equivalentWeightLimiterFlows(): iterable
+    {
+        yield 'customer login' => ['auth.client-login', 'email', 5];
+        yield 'administrator login' => ['auth.admin-login', 'login', 5];
+        yield 'registration' => ['auth.register', 'email', 3];
+        yield 'recovery' => ['auth.recovery', 'email', 3];
+        yield 'reset' => ['auth.reset', 'email', 5];
+    }
+
+    #[DataProvider('equivalentWeightLimiterFlows')]
+    public function testSyntheticEquivalentDatabaseWeightsShareOneIdentifierAttemptBudget(string $name, string $field, int $allowed): void
+    {
+        $aliases = ['resume@example.test', 'résumé@example.test'];
+        $database = $this->fx->mockCollationWeights(array_fill_keys($aliases, 'ABCD1234'));
+        (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
+        $limiter = $this->fx->app[\Illuminate\Cache\RateLimiter::class];
+        $factory = $limiter->limiter($name);
+        $first = $factory($this->fx->request([$field => $aliases[0]]));
+        $second = $factory($this->fx->request([$field => $aliases[1]]));
+        self::assertTrue(hash_equals($first[1]->key, $second[1]->key), 'EQUIVALENT_DATABASE_WEIGHT_SHARES_IDENTIFIER_KEY');
+        self::assertStringNotContainsString('ABCD1234', $first[1]->key);
+        $middleware = new \Illuminate\Routing\Middleware\ThrottleRequests($limiter);
+        for ($attempt = 0; $attempt < $allowed; $attempt++) {
+            $middleware->handle($this->fx->request([$field => $aliases[$attempt % 2]]), static fn () => new Response('ok'), $name);
+        }
+        try {
+            $middleware->handle($this->fx->request([$field => $aliases[1]]), static fn () => self::fail('Equivalent spelling bypassed attempt budget.'), $name);
+            self::fail('Equivalent database weights did not share the identity limit.');
+        } catch (\Illuminate\Http\Exceptions\ThrottleRequestsException $exception) {
+            self::assertSame(429, $exception->getStatusCode());
+        }
+        $database->shouldHaveReceived('selectOne')->with(
+            'SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci AS CHAR(255))) AS identity_weight', [$aliases[1]],
+        )->atLeast()->once();
+    }
+
+    public static function malformedLimiterIdentifiers(): iterable
+    {
+        yield 'array' => [[]];
+        yield 'integer' => [123];
+        yield 'null' => [null];
+        yield 'empty' => [''];
+        yield 'blank' => ['   '];
+        yield 'too many characters' => [str_repeat('a', 256)];
+        yield 'malformed utf8' => ["\xC3\x28"];
+    }
+
+    #[DataProvider('malformedLimiterIdentifiers')]
+    public function testMalformedLimiterInputCannotResolveDatabase(mixed $value): void
+    {
+        (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
+        $factory = $this->fx->app[\Illuminate\Cache\RateLimiter::class]->limiter('auth.client-login');
+        self::assertCount(2, $factory($this->fx->request(['email' => $value])));
+        self::assertFalse($this->fx->app->resolved('db'));
+    }
+
+    public function testLimiterIdentityIsBoundAsDataRatherThanInterpolatedIntoScalarSql(): void
+    {
+        $value = "synthetic' OR 1=1 --@example.test";
+        $database = $this->fx->mockCollationWeights();
+        (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
+        $factory = $this->fx->app[\Illuminate\Cache\RateLimiter::class]->limiter('auth.recovery');
+        self::assertCount(2, $factory($this->fx->request(['email' => $value])));
+        $database->shouldHaveReceived('selectOne')->once()->with(
+            'SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci AS CHAR(255))) AS identity_weight', [mb_strtolower($value)],
+        );
+    }
+
+    public function testWeightQueryFailureUsesPrivatePipelineErrorBeforeAuthenticationHandler(): void
+    {
+        $database = \Mockery::mock();
+        $database->shouldReceive('selectOne')->once()->with(
+            'SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci AS CHAR(255))) AS identity_weight', ['synthetic@example.test'],
+        )->andThrow(new \RuntimeException('SQL bindings synthetic-private-proof'));
+        \Illuminate\Support\Facades\DB::swap($database);
+        (new \App\Providers\AuthServiceProvider($this->fx->app))->boot();
+        $limiter = $this->fx->app[\Illuminate\Cache\RateLimiter::class];
+        $request = $this->routedRequest('App\\Http\\Controllers\\Auth\\ClientSessionController@store', 'POST');
+        $request->merge(['email' => 'synthetic@example.test']);
+        $logCalls = $viewCalls = 0;
+        $response = $this->routingPipeline($request, [new AuthenticationResponseHeaders,
+            static fn ($request, $next) => (new \Illuminate\Routing\Middleware\ThrottleRequests($limiter))->handle($request, $next, 'auth.client-login'),
+        ], static fn () => self::fail('Failed identity weight query reached authentication.'), $logCalls, $viewCalls);
+        self::assertSame(503, $response->getStatusCode());
+        self::assertFalse(str_contains($response->getContent(), 'synthetic-private-proof'));
+        self::assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+        self::assertSame('no-referrer', $response->headers->get('Referrer-Policy'));
+        self::assertSame(0, $logCalls);
+        self::assertSame(0, $viewCalls);
     }
 }
