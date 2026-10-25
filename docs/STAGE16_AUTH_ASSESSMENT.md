@@ -1,6 +1,70 @@
 # Stage 16: authentication source implementation and native acceptance gate
 
-## Current Stage16B publication / Stage16C plan (2026-10-25 UTC)
+## Current Stage16C source preparation / execution gate (2026-10-25 UTC)
+
+Canonical workspace `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main` at
+**`b059ded11fbb74506d757d8bc91b6d400d2e13c6`**. The owner-authorized seven-file
+permanent handoff checkpoint was published normally; the coordinator verified
+matching local/remote main. It records the earlier Stage 16B source/native
+acceptance checkpoint below. Current Stage 16C source and documentation deltas
+remain uncommitted; no second publication is authorized.
+
+The coordinator's new dedicated source suite reports **143 tests / 1,274
+assertions PASS**. It covers the optional thin process profile, check-only CLI,
+constructor-free PDO doubles, private synthetic archive round-trips, ten normal
+Kernel English/French form GETs, all 44 locale keys and native fake notifications
+in both languages. Fresh post-handoff-commit Stage16Pure **175 / 2,043** and
+Stage15Pure **924 / 8,093** also passed. This is source/in-process rendering
+evidence, not actual MariaDB, submitted-authentication or browser acceptance.
+Final independent Security/QA review evidence is maintained in engineering state.
+
+New source map: `app/Support/Stage16DevelopmentProfile.php`,
+`Stage16DevelopmentBackup.php`, `Stage16BackupVerifier.php`;
+`tools/stage16c-dev.php`; `phpunit.stage16c.xml` and
+`tests/stage16c-bootstrap.php`; three dedicated `tests/Unit/Stage16Development*`
+test files and `tests/Feature/Stage16DevelopmentRenderingTest.php`.
+The ordinary application does not register the profile. Its database access
+defaults denied and the source-test bootstrap hardlocks execution off. The CLI
+accepts only `--check`, which reads the three source hashes without bootstrap;
+all migration/provisioning/execution actions refuse. Private runtime sessions,
+file cache, fake mail/notifications, strict actual-connection verification and
+exact grants are prepared for a separately approved process, not enabled now.
+
+Backend, Database and Security recommend nine runtime provisioning statements
+instead of eleven, retaining the same table/column permissions. One-off backup
+uses the existing scoped setup account inside a private CLI/read-only snapshot;
+the seventeen-statement extra backup principal is unnecessary for this fictional
+development operation. Read-only session verification does not remove that
+principal's existing write/DDL grants. Never use it in the web runtime. Recurring
+or sensitive backup use requires separate account/policy review.
+
+The new pre-auth JSON archive includes all sixteen tables' schema, columns,
+indexes, counters and typed rows, including all fifteen ledger entries and seven
+fictional records. Verification compares complete content with an independently
+queried source snapshot using different record/metadata traversal; self-hashes
+alone cannot PASS. Source doubles prove rejection behavior, not native provenance,
+complete historical-baseline matching, hidden-object absence, Windows ACL safety
+or recoverability. Fresh authoritative baseline/quiescence, scoped native identity,
+private ACL/reparse checks and actual independently verified backup remain gates
+before schema execution. No restore code or restore rehearsal is claimed.
+
+Existing UI is LOCKED. No Blade, translation, style, navigation, product-card,
+dashboard, branding or static-asset redesign is part of this source preparation.
+Rendering checks preserve the existing forms; source rendering is not a fresh
+desktop/mobile browser result. Frontend/QA review any unavoidable later functional
+form change within the existing visual design.
+
+No native PDO/SQL, database backup, migration, account/grant, fixture operation,
+administrator provisioning, server/browser acceptance, persistent `.env` switch,
+main-application enablement, real delivery/payment or Stage 17 ran here. Proposed
+MD5 transition, trusted administrator provisioning/recovery, status and seller
+restrictions remain explicit owner decisions in the current development plan.
+**Next milestone requires target-specific execution approval:** native preflight
+and verified private backup, exactly three migrations, exact scoped runtime
+provisioning and approved fictional/private-delivery integration. Persistent
+switching remains excluded unless expressly approved.
+
+## Historical Stage16B publication / Stage16C plan (2026-10-25 UTC)
 
 The accepted exact16-file Stage16B snapshot below was independently reviewed,
 committed as `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7` and normally pushed to

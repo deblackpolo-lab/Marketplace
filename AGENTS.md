@@ -16,6 +16,7 @@ These instructions apply to this repository and all development stages. Explicit
 12. Keep local test servers bound to 127.0.0.1 and stop them after testing unless the user requests otherwise. Inspect/backup existing runtime files: Laravel session garbage collection can delete expired files during browsing. Runtime artifacts must remain untracked.
 13. End with a concise self-contained report: exact changed files, tests/results and their limits, commit/push status, blockers, and the smallest next action.
 14. Prefer built-in framework capabilities where practical. If a custom development safeguard repeatedly blocks legitimate work because of its own defects, reconsider the approach with proportionate safeguards instead of continually expanding it. Preserve existing source, tests and evidence. Keep target, privilege, credential and task-approval boundaries; maintain stronger safeguards for production, real customer information and financial transactions.
+15. The existing Samass Market UI is LOCKED. Do not redesign layouts, colors, typography, navigation, product cards, dashboards or branding without explicit owner authorization. Unavoidable functional form changes must preserve the existing visual design and receive Frontend and QA review.
 
 ## Permanent multi-agent milestone workflow
 

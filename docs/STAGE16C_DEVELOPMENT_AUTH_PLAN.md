@@ -1,11 +1,13 @@
 # Stage16C: development authentication integration plan
 
 Prepared 2026-10-25 UTC in canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`.
-Published Stage16B checkpoint: `main/12e15374d1ba97a49a91f64673b2fd7f1bf0aba7`.
-**Planning/readiness only. No SQL, provisioning, backup, migration, administrator
-creation, authentication enablement or persistent environment switch was executed
-in this closure goal.** This file and the six companion handoff/instruction
-changes remain uncommitted for review. Roadmap text does not authorize execution.
+Published handoff checkpoint: `main/b059ded11fbb74506d757d8bc91b6d400d2e13c6`,
+following Stage16B `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7`.
+**Source readiness PASS; execution unapproved.** Ten new preparation/test files
+and six instruction/doc updates remain unstaged/uncommitted. Only the previous
+seven-file handoff was published. No native DB connection, SQL, real backup,
+migration, administrator creation, main-app enablement or persistent environment
+switch occurred. Roadmap text does not authorize execution.
 
 ## Evidence and intended result
 
@@ -17,6 +19,11 @@ pure tests and924/8,093 Stage15 pure tests. Prior native72/717 and28 cumulative
 browser cases prove isolated Stage16B behavior, not this development integration.
 Database numbers below are recorded25October acceptance, not fresh SQL inspection
 in this planning goal. New execution must first establish the current baseline.
+The new dedicated source suite143/1,274 passed at root and independently at
+Security/QA; QA also repeated175/2,043 and924/8,093 successfully. All results use
+PHP8.4.27/PHPUnit12.5.40. Ten normal Kernel English/French form GET renders and
+native fake notification captures are in-process evidence, not fresh browser,
+database-backed login, actual privileges/reconnection or restored-data evidence.
 
 | Item | Required preflight development baseline | Required post-migration result, before fixtures |
 | --- | --- | --- |
@@ -80,14 +87,16 @@ MariaDB permits that through ALTER. Extra INDEX or DROP is unnecessary for these
 exact migrations; INDEX is needed for standalone CREATE INDEX.
 [MariaDB GRANT reference](https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant).
 
-Two proposed new accounts require explicit owner approval and authoritative
-all-host absence checks. Stop on any existing account; no IF NOT EXISTS,
+Only one new runtime account is proposed for this one-off fictional development
+operation; the previous eleven-runtime/seventeen-backup statement proposal is
+superseded below. New provisioning requires explicit owner approval and
+authoritative all-host absence checks. Stop on any existing account; no IF NOT EXISTS,
 replacement, revoke, deletion, silent adoption or administrator fallback.
 Passwords must be distinct, securely generated and privately stored/verified;
 never arguments, reports, handoff text, logs or tracked files. Display only safe
 grant summaries because SHOW GRANTS can contain authentication hashes.
 
-### Runtime account: one CREATE USER plus ten table/column GRANT statements
+### Runtime account: one CREATE USER plus eight table/column GRANT statements
 
 Provision only after all three migrations pass and the token table exists.
 This is a proposed development profile, not production authority. Table-qualified
@@ -101,11 +110,9 @@ GRANT SELECT ON `samassmarket_dev_v2`.`categorie` TO 'samass_dev_v2_app'@'127.0.
 GRANT SELECT ON `samassmarket_dev_v2`.`produit` TO 'samass_dev_v2_app'@'127.0.0.1';
 GRANT SELECT ON `samassmarket_dev_v2`.`similaire` TO 'samass_dev_v2_app'@'127.0.0.1';
 GRANT SELECT ON `samassmarket_dev_v2`.`seller` TO 'samass_dev_v2_app'@'127.0.0.1';
-GRANT SELECT, INSERT ON `samassmarket_dev_v2`.`client` TO 'samass_dev_v2_app'@'127.0.0.1';
-GRANT UPDATE (`password`, `email_verified_at`, `auth_status`)
+GRANT SELECT, INSERT, UPDATE (`password`, `email_verified_at`, `auth_status`)
   ON `samassmarket_dev_v2`.`client` TO 'samass_dev_v2_app'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`user` TO 'samass_dev_v2_app'@'127.0.0.1';
-GRANT UPDATE (`password`) ON `samassmarket_dev_v2`.`user` TO 'samass_dev_v2_app'@'127.0.0.1';
+GRANT SELECT, UPDATE (`password`) ON `samassmarket_dev_v2`.`user` TO 'samass_dev_v2_app'@'127.0.0.1';
 GRANT SELECT, INSERT, DELETE ON `samassmarket_dev_v2`.`client_password_reset_tokens`
   TO 'samass_dev_v2_app'@'127.0.0.1';
 ```
@@ -123,45 +130,27 @@ Verify native provider row-lock/rehash/token statements under the exact approved
 account before enablement; insufficient privilege stops the workflow rather than
 authorizing an improvised grant.
 
-### Backup account: one CREATE USER plus sixteen exact SELECT grants
+### One-off backup: existing setup account, separate private read-only session
 
-Proposed `samass_dev_v2_backup@127.0.0.1`, different private credential. The exact
-pre-migration sixteen tables are information,categorie,client,produit,seller,
-similaire,role,vue,type_permission,user,commande,ligne_commande,transaction,
-permission,ligne_permission,migrations. The operation proposal is one CREATE USER
-and one SELECT-only GRANT for each listed qualified table,17 statements total;
-no schema wildcard, global, FILE, LOCK TABLES, RELOAD, SHOW VIEW, DML or DDL rights.
-The exact proposed17 statements are:
+Database, Security and QA independently accepted this proportional simplification:
+no new seventeen-statement backup principal for the existing fictional pre-auth
+snapshot. Use the existing exact-scoped setup credential in a separate private
+CLI PDO connection. Both prepared snapshot readers verify its actual identity,
+exact grants, session isolation/read-only state and fixed target. They issue only
+fixed SELECT/SHOW/session/transaction operations, not migrations or data writes.
 
-```sql
-CREATE USER 'samass_dev_v2_backup'@'127.0.0.1'
-  IDENTIFIED BY <different_private_generated_password_literal>;
-GRANT SELECT ON `samassmarket_dev_v2`.`information`
-  TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`categorie` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`client` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`produit` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`seller` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`similaire` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`role` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`vue` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`type_permission` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`user` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`commande` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`ligne_commande` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`transaction` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`permission` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`ligne_permission` TO 'samass_dev_v2_backup'@'127.0.0.1';
-GRANT SELECT ON `samassmarket_dev_v2`.`migrations` TO 'samass_dev_v2_backup'@'127.0.0.1';
-```
+This is a read-only execution path, not a SELECT-only principal: setup retains
+SELECT/INSERT/CREATE/ALTER. Session read-only cannot substitute for credential
+separation in the web runtime. Keep provisioning authority and setup secrets out
+of any HTTP process; no administrator fallback or account widening. The old
+protected seven-table backup account and Stage15 driver remain untouched.
 
-The execution approval must include these exact17 statements; this plan is not
-authority to improvise grants. An already-existing correctly scoped backup
-account may be used only after separate authoritative verification and approval;
-do not create a duplicate account unnecessarily. The existing protected7-table
-backup account and fixed Stage15 driver do not cover this16-table development DB.
-Do not widen/repoint them. Postmigration token-table backup access is not included;
-review an additional explicit table grant only if a later backup requires it.
+For recurring backups or any real customer/financial data, propose a distinct
+SELECT-only principal and explicit table coverage separately. The earlier new
+account plus sixteen exact-table SELECT grants is preserved in checkpoint b059ded
+as historical planning, not the current requested execution bundle. A later
+post-auth backup requires newly reviewed table coverage and identity expectations;
+this fixed pre-auth reader deliberately refuses a seventeen-table database.
 
 ## Future preflight, backup and execution order
 
@@ -181,23 +170,33 @@ review an additional explicit table grant only if a later backup requires it.
 4. Account authoritatively for views,triggers,routines,events,FKs/CHECKs and all
    table engines/collations. Accepted state has no extra objects. Stop on new
    objects: SELECT-only backup visibility cannot prove hidden objects absent.
-5. Provision/verify only the approved backup account using provisioning authority,
-   with negative access checks to original/auth-test/unrelated databases. Confirm
+5. Verify the existing scoped setup account for private backup/migration purpose,
+   with negative access checks to original/auth-test/unrelated databases. No new
+   backup account is requested. Confirm
    logging configuration cannot record private passwords or proof-bearing inputs.
+   Before either snapshot, initialize and verify all six strict SESSION modes
+   listed in step9 on BOTH distinct capture/source-reader PDO connections; verify
+   unchanged global mode on each. The readers require strict mode before capture.
+   Keep their READ ONLY sessions separate: never reuse them as the later migration
+   connection. Its own strict/identity gate must pass independently before DDL.
 6. Make a consistent private backup of all16tables, ledger included, while writers
-   remain quiescent. Prefer bundled native MariaDB dump with --single-transaction,
-   --quick, --skip-lock-tables and exact table enumeration; skip triggers only
-   after authoritative zero-object confirmation. No global lock/log/settings or
-   administrator dump fallback. Credential options belong in a private protected
-   temporary defaults file or secure stdin-capable launcher, never plaintext argv.
-   Retain private schema,ordered rows,counters,counts,ledger and SHA256 manifest.
-7. Independently compare backup artifact CREATE definitions and decoded records
-   with the canonical source snapshot for every table, including empty tables and
-   seven existing fictional rows. Exit0/file hash alone is insufficient. Review
-   the checker and its private failure handling before use; no new checker was
-   implemented/tested in this goal. If verification cannot be established, stop
-   before DDL. Do not claim a restore rehearsal without a separately authorized
-   restore target and actual evidence. Preserve recovery instructions and backup.
+   remain quiescent. The prepared fixed JSON archive records CREATE definitions,
+   columns,indexes,counters and lossless typed records, including empty tables and
+   all fifteen ledger/seven fixture rows. Use the prepared consistent-read-only
+   snapshot producer, not a new dump parser or arbitrary SQL executor. Verify
+   actual private Windows ACLs/reparse behavior outside the repository before
+   supplying its mandatory directory callback; source mocks cannot establish OS
+   confidentiality. No global lock/log/settings or administrator fallback.
+7. Use the separate source reader and verifier to compare every decoded record
+   and complete schema against an independent source snapshot, plus qualified
+   fresh baseline/object inspection. The reader uses different metadata/column/row
+   traversal, with before/after stability checks. Source shape/totals are not an
+   independently pinned historical baseline; a caller-supplied snapshot is not
+   proof of native provenance. Keep writers quiescent across both snapshots.
+   Exit0/self-hashes alone are insufficient. On failure retain partial/private
+   evidence and stop before DDL. No restore/import code or restore rehearsal has
+   been implemented or tested; any restoration needs separate exact-target
+   authorization. JSON archive verification does not prove restored-data equality.
 8. Configure a private one-shot standard Laravel process with the existing setup
    account. Resolve exact mysql target before first PDO: no DATABASE_URL/DB_URL,
    socket, replicas, alternate connections, prefix, stale config/route caches or
@@ -230,14 +229,18 @@ review an additional explicit table grant only if a later backup requires it.
 
 ## Development configuration and private notification choice
 
-No application controller, view, route or auth architecture rewrite is inherently
-needed. The smallest future source addition is a reviewed thin local process
-profile/launcher using existing Laravel configuration and mail/notification fakes,
-plus focused target-specific integration tests. Do not repoint the Stage16B native
-test environment: it hardpins samass_stage16_auth_test and retained evidence.
+No application controller, view, route or auth architecture rewrite is needed.
+The optional thin native process profile, fixed backup producer, independent
+verifier, check-only CLI and dedicated source tests have now been implemented and
+independently accepted. Do not repoint the Stage16B native test environment:
+it hardpins samass_stage16_auth_test and retained evidence. There is no operational
+launcher or execution CLI action; approved future operations must use a reviewed
+private operator launcher and ordinary Laravel APIs after the gates above.
 
-- APP_ENV local, APP_DEBUG false, APP_URL one exact127.0.0.1 origin/approved port;
-  retain APP_KEY, private runtime backups and loopback-only binding. No public URL.
+- APP_ENV local, APP_DEBUG false, APP_URL exactly http://127.0.0.1:8046;
+  use one stable private process key and preserve original APP_KEY/.env/runtime.
+  Bind only loopback. The profile requires an outside-project private runtime
+  directory and redirects all five Laravel bootstrap cache paths.
 - Dedicated runtime credentials; exact mysql/samassmarket_dev_v2; resolve effective
   config before connection. Source config/database.php uses DATABASE_URL, so
   checking only DB_URL is insufficient. Check all cached/ambient alternatives.
@@ -247,10 +250,12 @@ test environment: it hardpins samass_stage16_auth_test and retained evidence.
 - File sessions, distinct development cookie/cache identity and private session/
   cache/view paths; back up original runtime before browsing and avoid garbage
   collection of original sessions. Keep HttpOnly/SameSite and native CSRF intact.
-- Foundation true only inside the approved development process after schema and
-  account checks. Notifications remain false until an approved fake/private local
-  capture process is installed and reviewed. Native Notification::fake/array mail
-  avoids real delivery, but array mail alone is not a persistent usable inbox.
+- Main application foundation/notifications remain OFF. The optional runtime
+  purpose sets both true only in that private process after execution approval,
+  schema/account checks and fake delivery setup; setup purpose keeps both false.
+  Native Notification::fake/array mail avoids real delivery, but array mail alone
+  is not a persistent usable inbox. Setup purpose is console-intended, not an
+  independent HTTP sandbox; never serve with its DDL-capable credential.
 - Recommended developer flow: native notifications fake within the bounded local
   process; retrieve only fictional verification/reset action URLs through private
   operator tooling/memory. No public HTTP proof endpoint, ordinary log mail, shared
@@ -262,6 +267,49 @@ test environment: it hardpins samass_stage16_auth_test and retained evidence.
   verified before browsing. Block real mail, payment and other external services.
 - Persistent .env database/flag changes are a later explicit switch operation,
   never implicit in passing process-only tests. No global MariaDB/Codex changes.
+
+### Prepared source entry points and safe commands
+
+- `App\Support\Stage16DevelopmentProfile`: requires private runtime_directory,
+  password and application_key; purpose runtime or setup. Database access defaults
+  false. Source bootstrap fixes STAGE16C_SOURCE_ONLY=true, which cannot be opted
+  out. `config()` and normal `application()` bootstrap use native configuration;
+  `assertConnectionConfig()` rejects alternatives. ConnectionFactory fences before
+  PDO and ConnectionEstablished verifies every actual native connection/reconnect.
+  `verifyConnection(PDO)` requires exact server/account/grants, six strict modes,
+  database and unchanged expected global mode; doubles do not prove native results.
+  `migrationPaths()` / setup-only `migrationArguments()` return the exact three
+  ordinary migration paths/options, never execute them. `captureNotifications()`
+  returns fictional trusted-origin action URLs privately in operator memory;
+  `restoreEnvironment()` restores profile process overrides only.
+- `Stage16DevelopmentBackup::capture(PDO)` creates a fixed pre-auth snapshot from
+  injected PDO only; `writePrivate()` requires private OS-verifier callback and
+  new empty private directory. Exclusive files/flush/no-overwrite publication,
+  manifest last and failure evidence retention are tested synthetically.
+- `Stage16BackupVerifier::sourceSnapshot(PDO)` reads separately;
+  `verify()` / `verifyFiles()` compare full content with that independent input.
+  Results explicitly do not establish hidden objects, native provenance or restore.
+- `tools/stage16c-dev.php --check`: source paths/hashes only, no bootstrap,
+  credential, connector or execution. All other arguments refuse before autoload.
+- `phpunit.stage16c.xml` explicitly enumerates the four new test files and uses
+  `tests/stage16c-bootstrap.php`; no stock/native database test discovery.
+
+Verified safe commands in canonical workspace:
+
+```powershell
+& 'C:\php84\php.exe' tools/stage16c-dev.php --check
+& 'C:\php84\php.exe' vendor/phpunit/phpunit/phpunit -c phpunit.stage16c.xml --testsuite Stage16CSource --do-not-cache-result --fail-on-phpunit-notice --colors=never
+```
+
+143 tests /1,274 assertions PASS. The source suite exercises ten existing forms
+through actual normal HTTP Kernel GETs (five forms, two locales), 44 equal locale
+keys and native fake notification capture. French captures are verified in the
+actual localized web route lifecycle, not arbitrary ConsoleKernel locale switching.
+No browser navigation/server, database-backed authentication or actual backup runs.
+Frontend independently accepted the unchanged246-file UI digest; UI remains LOCKED.
+Every future private launcher must separately attest approval, authoritative
+baseline/objects/quiescence, actual ACLs, credential identity and backup acceptance
+before enabling database access; `database_access=true` is not approval evidence.
 
 ## Proposed acceptance and owner decisions
 
@@ -306,11 +354,12 @@ Any data restoration needs a separately reviewed exact target/operation proposal
 
 **Exact next milestone requiring owner authorization: Stage16C bounded development
 integration execution** on existing samassmarket_dev_v2: fresh read-only preflight,
-reviewed exact backup account17statements/runtime account11statements if absent,
-verified private16-table backup, one three-path migration invocation, specified
+existing scoped setup account private read-only backup sessions, exact runtime
+account9statements if absent, verified private16-table backup, one three-path migration invocation, specified
 fictional customer/administrator writes and loopback-only fake-delivery integration
-tests. Review the required thin process profile and backup checker before those
-writes; this plan is not evidence that either has been implemented. Accept or
+tests. The thin profile and fixed backup/comparison sources passed independent
+source acceptance; native execution, OS privacy and backup recovery are unproven.
+Accept or
 revise the decision table. Exclude persistent switching unless it is separately
 named in the approval. No original/test DB writes, new databases, production,
 real mail/payments, cleanup, further publication, Stage17 or UI redesign.

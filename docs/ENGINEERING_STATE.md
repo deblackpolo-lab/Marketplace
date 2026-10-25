@@ -2,7 +2,126 @@
 
 Last Updated: 2026-10-25 (UTC)
 
-## Current Stage16B checkpoint closure / Stage16C readiness (2026-10-25 UTC)
+## Current Stage16C source readiness / execution approval gate (2026-10-25 UTC)
+
+Canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main` at
+`b059ded11fbb74506d757d8bc91b6d400d2e13c6`. **Permanent handoff publication PASS:**
+the seven owner-approved handoff/instruction files were independently reviewed,
+staged exactly, secret/data/whitespace checked, committed (819 insertions,
+16 deletions), and normally pushed to the existing private origin. Fresh remote
+`refs/heads/main` equals HEAD. This is the sole publication authorized by this
+goal; the following new source/documentation work remains unstaged/uncommitted.
+
+Actual configured Backend, Database, Security, QA, Frontend and Documentation
+specialists participated with at most three concurrent subagents, no descendants.
+Exclusive ownership was assigned before changes; root integrated shared files.
+All seven configured roles remain documented; this milestone used six specialist
+roles and the main-chat coordinator, not a second coordinator agent.
+
+**Source-only readiness PASS; Stage16C database execution NOT RUN.** Ten new files:
+
+- `app/Support/Stage16DevelopmentProfile.php`
+- `app/Support/Stage16DevelopmentBackup.php`
+- `app/Support/Stage16BackupVerifier.php`
+- `tools/stage16c-dev.php`
+- `phpunit.stage16c.xml`
+- `tests/stage16c-bootstrap.php`
+- `tests/Unit/Stage16DevelopmentProfileTest.php`
+- `tests/Unit/Stage16DevelopmentBackupTest.php`
+- `tests/Unit/Stage16DevelopmentCommandTest.php`
+- `tests/Feature/Stage16DevelopmentRenderingTest.php`
+
+The optional profile uses normal Laravel bootstrap/configuration, a guarded
+ConnectionFactory and ConnectionEstablished verification; it is not registered
+by the ordinary application. It fixes King/127.0.0.1:3306/dev_v2, purpose-specific
+setup/runtime identity and exact grants, rejects cached/ambient/alternate DB
+configuration, isolates sessions/cache/views/bootstrap files outside the project,
+uses private fake mail/notifications and denies stray HTTP. Database access is
+default-denied; the dedicated source-test constant makes denial immutable.
+`tools/stage16c-dev.php` permits only `--check` (three unchanged migration hashes,
+no app bootstrap); all execution flags refuse. There is no operational migration,
+serve, backup, restore or provisioning CLI action. Setup purpose is a CLI-only
+operator contract, not a separate HTTP sandbox; never serve with that credential.
+
+The fixed sixteen-table JSON backup producer and separate source reader accept
+injected PDO only. Both verify target/identity/grants/strict session and use their
+own consistent read-only snapshots, checking metadata stability. Full schema,
+columns, indexes, counters, typed ordered records, fifteen ledger entries and seven
+fictional rows are compared using independent query/traversal paths. Decimal and
+binary/null values are lossless; altered archives cannot PASS by recomputing their
+hashes. Private exclusive publication keeps partial evidence on failure; the
+manifest is last. A mandatory external private-directory ACL/reparse verifier
+must be supplied for real files. Snapshot shape checks alone do not independently
+pin every historical business value/column/counter. Native provenance, full
+authoritative baseline/object inventory, writer quiescence and actual Windows ACL
+checks remain future preflight gates. No restore/import implementation or restored
+database verification is claimed.
+
+**Simplified proposal, independently accepted by Database/Security/QA:** nine
+runtime provisioning statements (one CREATE USER/eight GRANT), combining existing
+client/user table and column grants without increasing privileges. Five guest
+SELECT tables include seller for homepage sales counters; client has SELECT,
+INSERT and UPDATE(password,email_verified_at,auth_status), user SELECT and
+UPDATE(password), client reset tokens SELECT/INSERT/DELETE. No runtime DDL,
+ledger/role/permission/order/payment mutation or administrator provisioning.
+Do not provision a seventeen-statement backup account for this one-off fictional
+pre-auth snapshot: use existing scoped setup credentials in a separate private
+read-only CLI session. That account still has SELECT/INSERT/CREATE/ALTER, and a
+read-only transaction is not a SELECT-only principal. A recurring/sensitive backup
+account requires separate review. Exact proposed SQL is in the updated plan.
+
+**Verified current source evidence:** PHP8.4.27/PHPUnit12.5.40, dedicated explicit
+Stage16CSource suite **143 tests /1,274 assertions PASS**, independently repeated
+by Security and QA. It covers default/alternate/ambient configuration refusals,
+constructor-free PDO doubles, strict/grant/identity/reconnect handlers, synthetic
+private archive failures/tampering, ten normal HTTP Kernel form GET renders in
+English/French and native fake reset/verification capture. This is not submitted
+authentication, native SQL, server, browser or actual reconnect acceptance.
+QA independently reran Stage16Pure **175/2,043** and Stage15Pure **924/8,093**,
+both exit0; root repeated all three suites after source freeze, all PASS
+(1,242 tests /11,410 assertions across the three suites). Both old pure suites
+also passed after the handoff commit before push. All nine new PHP files lint and
+the new XML validates against PHPUnit's XSD. Security and QA final source/document
+review PASS, with native execution limitations retained. QA's backup-order
+clarification is integrated: BOTH distinct snapshot PDOs require strict6 before
+capture and must not be reused as the later independently verified DDL connection.
+
+Existing controllers/models/routes/views/locales/assets/main configuration,
+dependencies, eighteen migrations, old runners/test evidence and both persistent
+auth flags remain unchanged. No real DB connection, SQL, backup, fixture, server,
+browser, .env edit or main-app auth enablement occurred in this goal. Historical
+database preservation is the retained Stage16B after receipt, not fresh SQL here.
+UI LOCKED is now explicit in AGENTS; functional rendering coverage preserves the
+existing forms and does not substitute for future desktop/mobile browser checks.
+Frontend final raw digest of all246 tracked resources/public files matches its
+initial digest `1fcea2f313cdb2a27b379985c8b211ca0ad106c568534a719005b3160b269c13`;
+routes/views/locales/assets show no working/staged differences. Fresh filesystem
+preservation rehashed79 original runtime files and79 private copies with zero
+mismatches, .env unchanged, no bootstrap cached configuration and neither8045 nor
+8046 listening. No owned server was started. Final source/document secret-shape,
+relative-link and whitespace checks passed; an empty index is retained.
+
+Current reviewable delta is **six modified instruction/doc files plus ten new
+source/test files, sixteen total**, empty index: AGENTS.md and docs/
+ENGINEERING_STATE.md, PRODUCTION_ROADMAP.md, STAGE16C_DEVELOPMENT_AUTH_PLAN.md,
+CHATGPT_PROJECT_HANDOFF.md, STAGE16_AUTH_ASSESSMENT.md. README/team/global settings
+were not changed after publication. These documents supersede historical
+eleven/seventeen-statement and unimplemented-profile wording below.
+
+**Exact next milestone requiring explicit owner approval:** bounded Stage16C
+development integration on existing `samassmarket_dev_v2`: qualified fresh
+read-only baseline/object/server/account inspection, private verified sixteen-table
+backup using existing setup account, exact three native additive migrations,
+nine runtime provisioning statements only if absence is authoritatively verified,
+specified fictional customer and one private Hash-backed administrator, and
+loopback-only process/fake-delivery native and bilingual browser acceptance.
+Accept or revise the plan's MD5/status/admin-recovery/seller/privacy policies;
+unresolved policy choices were not implemented. Persistent .env switching, main
+application enablement, restoration/cleanup, further publication, Stage17,
+real mail/payments and production remain excluded. Failures preserve evidence and
+partial schema/ledger; no automatic retry, repair, privilege widening or DBA fallback.
+
+## Historical Stage16B checkpoint closure / Stage16C planning (2026-10-25 UTC)
 
 Owner goal25795372-0b7f-42f8-8874-999fae1a8e78 authorized publication of the exact
 accepted16-file Stage16B snapshot and source-only development integration planning.

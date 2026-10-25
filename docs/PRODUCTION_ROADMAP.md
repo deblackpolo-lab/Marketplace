@@ -4,7 +4,44 @@ Last Updated: 2026-10-25 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current closure publication and Stage16C execution gate (2026-10-25 UTC)
+## Current Stage16C source readiness and execution gate (2026-10-25 UTC)
+
+- Seven-file permanent handoff checkpoint published normally as
+  `b059ded11fbb74506d757d8bc91b6d400d2e13c6`; local and remote main verified equal.
+  Earlier Stage16B source/native checkpoint remains12e1537. New source and six
+  instruction/doc updates are unstaged/uncommitted; no second publication approved.
+- Actual configured Backend, Database, Security, QA, Frontend and Documentation
+  specialists, at most three concurrent/no descendants. Security and QA final
+  source acceptance PASS. Stage16 overall remains incomplete; Stage17 not begun.
+- Source readiness PASS: optional default-denied native Laravel process profile,
+  check-only CLI, fixed sixteen-table JSON backup producer and independent source
+  comparator. Private fake delivery, isolated runtime/cache/session paths and
+  exact target/account/strict-session guards prepared. Ordinary app stays unchanged.
+  No migration framework, operational CLI action or restore implementation added.
+- Fresh PHP8.4.27 source suite143/1,274 PASS, independently repeated Security/QA.
+  QA also175/2,043 and924/8,093 PASS. Ten bilingual Kernel GET renders and synthetic
+  PDO/archive tests are source/in-process evidence, not fresh SQL/auth/browser
+  execution. Retained native72/717 and28 cumulative browser cases remain Stage16B.
+- Simplify proposed runtime provisioning11 to9 statements with identical effective
+  grants; avoid new seventeen-statement backup principal for the one-off fictional
+  snapshot. Existing setup account can run private read-only snapshot sessions;
+  it remains DDL-capable and must never be the web runtime identity. Recurring or
+  sensitive backups need separately reviewed credentials. No account/SQL executed.
+- UI LOCKED now explicit in AGENTS; Frontend independently rehashed246 resources/
+  public files unchanged and accepted source tests. No routes, assets, forms,
+  controllers, dependencies, migrations, .env or persistent flags changed.
+- **Exact next milestone requiring owner approval:** bounded Stage16C development
+  integration on existing samassmarket_dev_v2 under the updated
+  [exact plan](STAGE16C_DEVELOPMENT_AUTH_PLAN.md): authoritative current baseline/
+  hidden-object/quiescence/ACL checks, real independently verified private backup,
+  exact three native migrations, exact nine runtime provisioning statements if
+  absent, explicitly fictional identities and loopback/private-fake native/browser
+  acceptance. Resolve the policy decision table. Source readiness does not prove
+  native backup provenance, actual grants/strict sessions or restoration.
+  No persistent switch, main-app enablement, old/test DB writes, cleanup,
+  Stage17/18, real mail/payments, production or further publication authorized.
+
+## Historical closure publication and Stage16C planning gate (2026-10-25 UTC)
 
 - Stage16B exact16-file checkpoint published normally as
   `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7`; remote main equals local. Independent
@@ -929,10 +966,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 16: Secure authentication
 
 - Objective: Secure authentication.
-- Status: Stage16A source PASS and Stage16B isolated native acceptance/checkpoint publication PASS,2026-10-25. Stage16C plan ready for review; execution/persistent enablement separately gated. Stage16 overall incomplete.
+- Status: Stage16A source PASS and Stage16B isolated native acceptance/checkpoint publication PASS,2026-10-25. Stage16C source-only readiness PASS; database execution/persistent enablement separately gated. Stage16 overall incomplete.
 - Acceptance criteria: Native two-guard customer/admin authentication, verified activation, maintained Hash, ownership-proving client reset, CSRF/throttles/session rotation/invalidation; native/browser acceptance on isolated fictional accounts. Seller approval and first-administrator/recovery policies remain separately scoped.
 - Dependencies/blockers: Existing development targets have not received the additive auth schema. Separately review Stage16C target/runtime credentials/schema deployment and historical identity/admin/recovery/operational privacy decisions before enablement. Seller approval remains later; no real delivery or persistent switch authorized.
-- Verification/commit reference: main/12e15374d1ba97a49a91f64673b2fd7f1bf0aba7 published16-file Stage16B checkpoint, remote verified; seven closure/readiness docs/instruction files uncommitted/unstaged. Native72/717 and28cumulative browser cases retained; fresh postcommit pure175/2,043 andStage15 regression924/8,093 PASS. Exact evidence/failures/preservation/limits in State/Assessment; full portable roadmap in CHATGPT_PROJECT_HANDOFF.md.
+- Verification/commit reference: main/b059ded11fbb74506d757d8bc91b6d400d2e13c6 published seven-file handoff, remote verified; six new instruction/doc modifications and ten source/test files unstaged/uncommitted. Independent QA/Security143/1,274 source PASS and QA175/2,043+924/8,093 PASS. Native72/717 and28cumulative browser cases are retained Stage16B evidence. Exact scope/limits in State/Assessment; portable full roadmap in CHATGPT_PROJECT_HANDOFF.md.
 
 ## Stage 17: Roles, authorization, and ownership
 
@@ -1049,10 +1086,12 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Exact next approved-scope candidate
 
 Stage16B isolated native acceptance is PASS; Stage16 overall remains incomplete.
-The plan is prepared in STAGE16C_DEVELOPMENT_AUTH_PLAN.md and the16-file Stage16B
-checkpoint is published as12e1537. The exact next candidate is separately approved
-Stage16C bounded development integration execution: approve exacttarget credentials,
-private verified backup, three additive migrations, fictional identities and
+The implemented source readiness and exact future workflow are recorded in
+STAGE16C_DEVELOPMENT_AUTH_PLAN.md; handoff checkpoint b059ded is published after
+the Stage16B checkpoint12e1537. New source remains uncommitted. The exact next
+candidate requiring separate approval is Stage16C bounded development integration:
+approve exact nine-statement runtime credentials if absent, existing scoped setup
+read-only backup sessions, private verified backup, three additive migrations, fictional identities and
 process-only fake-notification acceptance, and settle identity/admin/recovery
 decisions. Preserve both
 existing databases, the retained authentication test database/account, old runners
