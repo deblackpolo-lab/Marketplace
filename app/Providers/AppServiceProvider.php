@@ -55,8 +55,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Load storefront data only when rendering, not during console/bootstrap.
         View::composer('*', function ($view) use (&$sharedInformation) {
-            // Authentication forms have their own static layout and need no business-table reads.
-            if (str_starts_with($view->name(), 'auth.stage16.')) {
+            // Authentication/onboarding forms share a static layout without storefront queries.
+            if (str_starts_with($view->name(), 'auth.stage16.')
+                || str_starts_with($view->name(), 'seller.stage18.')) {
                 return;
             }
 

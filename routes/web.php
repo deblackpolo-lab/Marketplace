@@ -21,6 +21,7 @@ Route::group([
     ],function() {
 
         require __DIR__.'/auth.php';
+        require __DIR__.'/seller.php';
 
         // Preserve legacy URLs for links; only audited public reads/searches remain open.
         Route::middleware('legacy.blocked')->group(function (): void {

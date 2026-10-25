@@ -14,7 +14,26 @@ State/Roadmap/Handoff records; Documentation owns only this new matrix during it
 assigned edit window. No credentials, private records, backup content or proofs
 belong here. Historical Stage15/16 evidence remains in the permanent records.
 
-## Current isolated native acceptance PASS
+## Stage18A source addendum (2026-10-25 UTC)
+
+The Stage17 native milestone below is published as98656c2 and remains historical
+evidence. Stage18A adds exactly eight source-reviewed seller actions to the121
+Stage17 application declarations:129 app +3 denied package =132 actual routes.
+Their exact action/method/effective middleware contracts and authority/state table
+are in [Stage18 seller foundation](STAGE18_SELLER_FOUNDATION.md). The old124-route
+counts and denied-seller-route observations below describe the Stage17 cutoff;
+they do not certify the new eight actions over real SQL/HTTP/browser sessions.
+
+Seller application/status requires the existing verified-active Client; private
+profile also requires explicit activation and coherent approved owned application.
+Admin review requires an enabled Administrator explicitly in the trusted reviewer
+list and the native review Gate. No Stage17 business-management Gate is enabled.
+New config defaults are onboarding=false/activation=false/reviewers=[]. Default-off,
+effective exclusion, foreign-owner, spoofed audit, CSRF/guard and state-transition
+contracts pass source/mock tests. New native acceptance requires separate Stage18B
+approval; no current database connection/write or persistent seller enablement ran.
+
+## Historical isolated Stage17 native acceptance PASS
 
 Owner native request `f164b515-7d29-46b1-acd7-1d6bf3b46885` authorized the existing
 auth-test target and fictional transaction fixtures. The121 declarations/124 actual

@@ -36,12 +36,23 @@ final class EnforceMarketplaceRouteBoundary
         'App\\Http\\Controllers\\Auth\\ClientRecordController@order' => ['GET', 'HEAD'],
     ];
 
+    public const SELLER_ACTIONS = [
+        'App\\Http\\Controllers\\Seller\\ApplicationController@show' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Seller\\ApplicationController@store' => ['POST'],
+        'App\\Http\\Controllers\\Seller\\StoreProfileController@show' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Seller\\StoreProfileController@update' => ['POST'],
+        'App\\Http\\Controllers\\Admin\\SellerReviewController@index' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Admin\\SellerReviewController@show' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Admin\\SellerReviewController@decision' => ['POST'],
+        'App\\Http\\Controllers\\Admin\\SellerReviewController@suspend' => ['POST'],
+    ];
+
     public function handle(Request $request, Closure $next): mixed
     {
         abort_if(app()->bound('middleware.disable') && app('middleware.disable') === true,
             403, __('authstage16.unavailable'));
         $action = $request->route()?->getActionName();
-        $methods = DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action] ?? self::AUTH_ACTIONS[$action] ?? [];
+        $methods = DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action] ?? self::AUTH_ACTIONS[$action] ?? self::SELLER_ACTIONS[$action] ?? [];
         abort_unless(in_array($request->method(), $methods, true), 403, __('authstage16.unavailable'));
 
         // Resolve aliases/groups AND exclusions, exactly as the native router will.
@@ -55,6 +66,20 @@ final class EnforceMarketplaceRouteBoundary
             $required[] = AuthenticationResponseHeaders::class;
             if (!str_ends_with($action, '@create')) {
                 $required[] = EnsureAuthenticationFoundationAvailable::class;
+            }
+            if (isset(self::SELLER_ACTIONS[$action])) {
+                array_push($required, EnsureAuthenticationFoundationAvailable::class, EnsureSellerOnboardingAvailable::class,
+                    \Illuminate\Session\Middleware\AuthenticateSession::class);
+                if (str_starts_with($action, 'App\\Http\\Controllers\\Admin\\SellerReviewController@')) {
+                    array_push($required, Authenticate::class.':admin', EnsureAdministratorActive::class,
+                        \Illuminate\Auth\Middleware\Authorize::class.':review-seller-applications',
+                        \Illuminate\Routing\Middleware\ThrottleRequests::class.':seller.review');
+                } else {
+                    array_push($required, Authenticate::class.':client', EnsureClientAccountActive::class,
+                        \Illuminate\Routing\Middleware\ThrottleRequests::class.':'.(
+                            str_starts_with($action, 'App\\Http\\Controllers\\Seller\\ApplicationController@')
+                                ? 'seller.application' : 'seller.profile'));
+                }
             }
             if (str_starts_with($action, 'App\\Http\\Controllers\\Auth\\ClientRecordController@')
                 || $action === 'App\\Http\\Controllers\\Auth\\ClientSessionController@account') {

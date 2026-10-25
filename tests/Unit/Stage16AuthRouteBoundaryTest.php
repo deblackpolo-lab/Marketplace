@@ -273,6 +273,14 @@ final class Stage16AuthRouteBoundaryTest extends TestCase
                     if (in_array('POST', $route->methods(), true) || str_starts_with((string) $name, 'verification.') || in_array($name, ['auth.account', 'auth.admin-status'], true)) {
                         self::assertContains('auth.foundation', $middleware, (string) $name);
                     }
+                } elseif (isset(\App\Http\Middleware\EnforceMarketplaceRouteBoundary::SELLER_ACTIONS[$route->getActionName()])) {
+                    foreach (['auth.headers', 'auth.foundation', 'seller.onboarding', 'auth.session'] as $required) {
+                        self::assertContains($required, $middleware, (string) $name);
+                    }
+                    $admin = str_starts_with((string) $name, 'admin.seller-applications.');
+                    self::assertContains($admin ? 'auth:admin' : 'auth:client', $middleware);
+                    self::assertContains($admin ? 'admin.active' : 'client.active', $middleware);
+                    if ($admin) { self::assertContains('can:review-seller-applications', $middleware); }
                 } else {
                     self::assertContains('legacy.blocked', $middleware, (string) $name);
                 }

@@ -2,7 +2,118 @@
 
 Last Updated: 2026-10-25 (UTC)
 
-## Current Stage17 native authorization acceptance: PASS (2026-10-25 UTC)
+## Current Stage18A seller foundation: source PASS; native Stage18B pending (2026-10-25 UTC)
+
+Owner request `a643cc3d-2c17-437d-ad30-8b2afb2083dc` authorizes this bounded
+source-only implementation and independent review. Canonical Marketplace/main
+started CLEAN at `98656c20e29b789eda51290a048c62b235b3a42c`, the published Stage17
+native closeout. The attachment's older expected d19680e is its predecessor, not
+the current baseline; no checkout/reset or earlier work was overwritten. Read
+the complete [Stage18 foundation/acceptance plan](STAGE18_SELLER_FOUNDATION.md)
+for exact schema, routes, changed-file manifest, decisions and operation gate.
+
+**Stage18A source PASS; full Stage18 remains PARTIAL pending separately approved
+native acceptance.** Actual configured Backend, Database, Security, QA, Frontend
+and Documentation roles participated in nonoverlapping waves, maximum three
+concurrent/no descendants. Security/QA independently reviewed the implementation;
+source review does not certify real SQL constraints, locks, races or browser use.
+
+### Implemented bounded source
+
+- Existing verified-active Client identity owns one application and one linked
+  store profile. No new seller login or repurposing of the legacy `seller` counter.
+  Authenticated client -> application -> profile is the sole ownership chain;
+  `produit.fou_id` and `produit.client_id` remain distinct and unresolved.
+- Laravel policies/Gates, fresh account checks, transactions/row locks and explicit
+  field projection implement pending submission/status, own approved profile,
+  trusted reviewer list/detail, pending approval/rejection and approved suspension.
+  Reviewer authority requires an enabled Administrator explicitly listed in trusted
+  configuration; no legacy role/ID inference or customer self-approval. Review
+  and suspension audit fields are generated server-side; suspension preserves the
+  original review. Lock-protected status validation is not a SQL compare-and-swap.
+- `config/seller.php` has literal onboarding=false, activation=false, reviewers=[].
+  Pending/rejected/suspended/corrupt states cannot use seller capabilities; approval
+  alone does not activate profile operations. Existing nine business-management
+  Gates remain denied. No product deletion, payouts, notifications or Stage19 work.
+- Eight explicit localized routes add mandatory session/CSRF/guard/status/throttle/
+  onboarding protections and reviewer Gate for admin actions. Effective middleware
+  exclusions, methods and unknown aliases stay fail-closed. Actual source inventory
+  is now129 application declarations +3 denied package routes =132, versus the
+  historical Stage17 total124. No new native route coverage is claimed.
+- Two UNEXECUTED additive migrations prepare `seller_application` (11 columns)
+  and `seller_store_profile` (6), signed INT keys, InnoDB/utf8mb4_unicode_ci,
+  five secondary indexes and four RESTRICT foreign keys. Existing eighteen
+  migration sources are unchanged. Future auth-test target:19 tables/135 columns/
+  19 PK/35 secondary indexes/20 ledger entries. These are acceptance targets only.
+- Four essential new Blade views reuse the existing auth layout;34 matching en/fr
+  keys add no redesign. The narrow global storefront-composer exclusion now also
+  covers these static seller views, preventing unrelated business-table reads.
+  QA found this integration defect and verified the correction. All246 original
+  UI files remain byte-identical; no existing screens/assets/navigation changed.
+
+### Actual current-workspace validation and preservation
+
+| Safe command/profile | Actual result |
+| --- | --- |
+| PHP8.4.27 `vendor/bin/phpunit -c phpunit.stage18.xml` | 137 tests /2,005 assertions PASS; independent QA run and coordinator rerun exit0. |
+| `phpunit.stage15.xml --testsuite Stage15Pure` | 924 /8,093 PASS. |
+| `phpunit.stage16.xml --testsuite Stage16Pure` | 175 /2,179 PASS, including exact new route protection contracts. |
+| `phpunit.stage16c.xml --testsuite Stage16CSource` | 144 /1,277 PASS. |
+| `phpunit.stage17.xml --testsuite Stage17Source` | 127 /1,401 PASS, including revised exact132-route inventory. |
+| Aggregate source/pure suites | 1,507 tests /14,955 assertions PASS; no native test discovery. |
+| Targeted PHP /Blade /locale /XML /whitespace | 27 PHP source files lint; four Blade definitions compile/parse;34 locale keys match; dedicated XML validates; diff whitespace checks pass. |
+
+Stage18 tests use native Laravel authorization/validation/Kernel and SQL grammar
+with an inert synthetic connection. Native PDO, statement/delete paths and real
+connection factories are forbidden. Tests cover default-off/excluded middleware,
+two simultaneous approved sellers and distinct profiles, both legitimate owners,
+foreign query/owner field forgery, duplicate/atomic mock submission, fresh reviewer
+and client checks, approval/rejection/suspension/audit replay, guard crossing/CSRF,
+and escaped English/French pending/approved/rejected/suspended action forms.
+Mock transaction/rollback/lock tests are NOT native transaction or race acceptance.
+
+There was NO PDO/SQL connection, migration/seeder, database inspection or write,
+real seller, account/grant, live provider, production access, native test or browser
+run in this milestone. Database preservation rests on the source-only execution
+boundary; Stage17 snapshots remain historical evidence, not a fresh Stage18
+fingerprint comparison. No database initialization or constraint success is claimed.
+
+Private Stage18A evidence: `C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18a-20261025T143709Z-edefd40f`.
+Baseline manifest covers452 source/local-configuration paths;
+all original paths outside the exact eleven intended modified source/test/docs
+paths remain unchanged. All246 locked UI files and all80 original runtime files
+plus their private preservation copies match; no runtime file was added. `.env`,
+old migration definitions, dependencies, AGENTS and project agent config are
+unchanged. Ordinary auth/notification flags remain OFF; no test server was started.
+No credentials, customer records, sessions or backup contents enter Git/docs.
+
+### Handoff, checkpoint and exact next task
+
+The exact37-file source/test/documentation checkpoint is reviewable against98656c2;
+independent source acceptance is a prerequisite for the owner's conditional Git
+checkpoint permission. Verify the containing Git/remote revision for publication
+status; no future self-referencing commit hash is invented here. The new foundation
+plan contains the complete exact-file manifest. No unrelated work is included.
+
+**One exact next task: separately authorize Stage18B isolated native acceptance**
+using ONLY existing `samass_stage16_auth_test` on King/MariaDB10.4.32,
+TCP127.0.0.1:3306. Approve qualified three-database read-only preflight and private
+independently verified recovery snapshot, a fresh minimal native process profile,
+exact migrations000019 then000020 once with actual strict-session enforcement,
+and only declared fictional transaction/concurrency/real HTTP/browser scenarios.
+Authorize their exact fixture rollback/counter handling and final independent
+Security/QA preservation checks. Do not replay consumed Stage16/17 profiles.
+No protected/dev_v2 write, new account/grant/database, persistent flag/reviewer,
+automatic down/drop/restore/cleanup/retry or Stage19 is included. Any unexpected
+baseline/partial DDL stops with diagnostics retained and specific recovery approval.
+
+Real reviewer assignment, resubmission/appeal/reactivation, public store/KYC/data
+retention, authoritative product/vendor ownership and financial capabilities remain
+separate decisions. Source completion does not enable any of them. The following
+Stage17 closeout and older planning records are historical, preserving their dated
+native evidence and limitations rather than the current next-task instructions.
+
+## Historical Stage17 native authorization acceptance: PASS (2026-10-25 UTC)
 
 Owner request `f164b515-7d29-46b1-acd7-1d6bf3b46885` authorized this isolated native
 acceptance and reviewed publication after full acceptance. Canonical Marketplace,

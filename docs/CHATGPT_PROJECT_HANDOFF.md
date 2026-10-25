@@ -11,7 +11,66 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current Stage17 native acceptance and next task
+## Current Stage18A source acceptance and exact Stage18B next task
+
+**Stage18A source PASS; full Stage18 PARTIAL pending native acceptance**,2026-10-25
+UTC. Canonical/main started clean at published Stage17 closeout
+`98656c20e29b789eda51290a048c62b235b3a42c`; the owner attachment's d19680e is its
+predecessor. Actual configured Backend/Database/Security/QA/Frontend/Documentation
+worked in bounded nonoverlapping waves, max3/no descendants. Independent Security,
+QA and Frontend source reviews passed. No current native/browser result is claimed.
+
+Seller identity uses verified-active Client -> one application -> one store
+profile. Explicit trusted enabled admin reviewers approve/reject/suspend under
+native policies/Gates and fresh locked accounts; customer self-approval, forged
+audit/status, foreign ownership and terminal-state replay deny. Suspension removes
+seller capability while preserving review audit. `config/seller.php` literal
+onboarding=false/activation=false/reviewers=[] stays default-denied; no separate
+seller guard, legacy counter conversion or product/financial capabilities.
+
+Two unexecuted migrations000019/000020 prepare singular seller_application and
+seller_store_profile (11+6 columns/five secondary indexes/four RESTRICT FKs).
+Intended auth-test totals19 tables/135 columns/19 PK/35 secondary/20 ledger rows
+are future assertions. Eight guarded localized routes bring source inventory
+to132 (129 app+3 denied package); all Stage17 native evidence below is historical.
+Four essential new Blade forms/34 en/fr keys reuse the existing layout. All246
+original UI files unchanged; no redesign or browser/pixel acceptance.
+
+Actual current source137/2,005 plus safe regressions1,370/12,950 =**1,507 tests/
+14,955 assertions PASS**.27 PHP lints, four Blade compile/parse, locale/XML/diff
+checks pass. Two-owner positive/foreign/forged-field and real synthetic Kernel
+CSRF/lifecycle tests pass; SQL/PDO factories are forbidden. Native constraint,
+locking/concurrency, rollback/counter and real browser behavior need Stage18B.
+
+NO actual database connection/inspection/write, migration/seeder, account/grant,
+real seller, provider/production, persistent enablement or Stage19 ran. Preservation
+is source-boundary evidence, not a new DB fingerprint. `.env`, old eighteen
+migrations/dependencies/agent configuration and80 original runtime files/private
+copies unchanged. No server started; private evidence path is recorded in State.
+
+Exact37-file reviewed checkpoint is against98656c2, subject to conditional owner
+publication permission after independent review; inspect actual containing Git/
+remote revision rather than assuming a future hash. Full exact changes, schema,
+route contracts, source evidence and recovery requirements:
+[Stage18 seller foundation](STAGE18_SELLER_FOUNDATION.md).
+
+**One exact next task:** separately authorize Stage18B isolated native acceptance
+on existing `samass_stage16_auth_test`, King/MariaDB10.4.32/TCP127.0.0.1:3306.
+Require qualified three-database preflight, independently verified private current
+baseline/recovery archive, fresh minimal restricted native profile, exact two
+migrations once under actual strict SESSION mode, declared fictional transaction/
+concurrent/HTTP/browser scenarios and explicit rollback/counter handling, final
+independent protected/dev_v2 preservation and owned-process shutdown. Protected
+writes, grants/new accounts/databases, persistent reviewer/flags, automatic repair/
+down/drop/restore/cleanup and Stage19 stay excluded. Partial DDL stops and retains
+evidence. No replay/repin of consumed Stage16/17 native profiles is authorized.
+
+Real reviewers, reapply/reactivate/appeals, public store/KYC/retention, authoritative
+product/vendor ownership and financial capabilities remain separate decisions.
+The historical records below retain their dated evidence; their old next-Stage18
+planning instructions are superseded by this accepted source milestone.
+
+## Historical Stage17 native acceptance and next task
 
 **Stage17 PASS for the approved isolated local source/native/browser milestone**,
 2026-10-25 UTC. Published starting checkpoint is
@@ -556,8 +615,8 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16A | PASS for the published secure-authentication source foundation, with disabled persistent defaults. |
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
-| 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Next candidate: separately approved Stage18 decisions/planning. |
-| 18 | Planned, not implemented/accepted: seller registration, verified onboarding and scoped dashboard. |
+| 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Published native closeout98656c2; current Stage18A source extension is separately documented above. |
+| 18 | PARTIAL: Stage18A source PASS137/2,005 with independent Security/QA/Frontend review; seller onboarding/activation OFF and reviewers empty. Native Stage18B exact two-migration/fictional acceptance requires separate approval. Product/financial capabilities remain denied. |
 | 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
 | 21 | Planned, not implemented/accepted: verified sandbox payments, trusted currency, TLS, signed callbacks and idempotency. |
@@ -577,18 +636,18 @@ financial, production and publication operations retain their separate gates.
 
 ## Continue from another ChatGPT account
 
-The Stage17 source foundation is published at
-`d19680e2200d34cede9a4cb090fe2964d6909bf6`; the accepted eleven-file native closeout
-follows under the owner's reviewed publication authorization. Inspect actual
-Git/remote main for its containing revision before claiming publication on another device.
+The Stage17 native closeout is published at
+`98656c20e29b789eda51290a048c62b235b3a42c`. Stage18A source acceptance now supersedes
+its old next-task wording; inspect the actual containing Git/remote checkpoint
+and current Stage18 plan before claiming publication or beginning another milestone.
 Never transfer the private credential vault or raw native evidence as a substitute.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and
    select or clone its current `main`. Keep `marketsamassgroup` as a preserved
    backup; do not work there or import its Git objects. Verify actual workspace,
    branch, HEAD, upstream and both staged/unstaged/untracked changes first.
-2. Read the five source-of-truth documents linked at the top and the current
-   Stage 16C plan. A chat summary or old supplied handoff cannot replace newer
+2. Read the source-of-truth documents linked at the top and the current
+   Stage18 seller foundation/Stage18B acceptance plan. A chat summary or old supplied handoff cannot replace newer
    repository evidence. No earlier external owner handoff was supplied in this
    closure; do not invent one or replace newer facts with older reports.
 3. Verify the new session's project trust, effective sandbox/approval controls,
@@ -612,10 +671,11 @@ Never transfer the private credential vault or raw native evidence as a substitu
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The smallest next owner action is separate approval of Stage18 seller eligibility,
-authoritative ownership and capability decisions plus onboarding planning. Stage17
-passed the isolated source/native/browser scope above. Stage18 implementation is
-unstarted; persistent dev_v2 order-read grants/enablement remain separately excluded.
+The smallest next owner action is exact Stage18B native acceptance approval in the
+Stage18 foundation plan: existing auth-test only, fresh qualified baseline/backup,
+exact two migrations once, fictional process-only transaction/concurrency/browser
+checks and final preservation. Stage18A source passed; Stage18 remains PARTIAL.
+Persistent dev_v2 order-read grants/enablement remain separately excluded.
 Stage16C migration/provisioning/fixture approvals are consumed; missing local
 evidence does not authorize recreating an initialized database or account.
 Persistent switching stays separately scoped. Keep authentication/notifications

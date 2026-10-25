@@ -22,6 +22,8 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         \App\Models\Client::class => \App\Policies\ClientPolicy::class,
         \App\Models\Order::class => \App\Policies\OrderPolicy::class,
+        \App\Models\SellerApplication::class => \App\Policies\SellerApplicationPolicy::class,
+        \App\Models\SellerStoreProfile::class => \App\Policies\SellerStoreProfilePolicy::class,
     ];
 
     public function register()
@@ -44,6 +46,20 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+
+        Gate::define('review-seller-applications', static fn ($actor): bool =>
+            \App\Policies\SellerApplicationPolicy::reviewer($actor)
+        );
+
+        // Bounded per-guard request budgets; no account/identity lookup for these keys.
+        foreach (['seller.application' => ['client', 10], 'seller.profile' => ['client', 60],
+            'seller.review' => ['admin', 30]] as $name => [$guard, $maximum]) {
+            RateLimiter::for($name, static fn (Request $request) => Limit::perMinute($maximum)->by(
+                $name.':'.hash_hmac('sha256',
+                    (string) ($request->user($guard)?->getAuthIdentifier() ?? '').'|'.(string) $request->ip(),
+                    (string) config('app.key'))
+            ));
+        }
 
         Gate::define('view-own-administrator-status', static fn ($actor): bool =>
             $actor instanceof \App\Models\Administrator && $actor->isEnabled()

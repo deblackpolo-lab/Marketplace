@@ -4,7 +4,46 @@ Last Updated: 2026-10-25 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage17 isolated native authorization acceptance PASS (2026-10-25 UTC)
+## Current Stage18A source foundation PASS; Stage18B native approval pending (2026-10-25 UTC)
+
+- Canonical Marketplace/main began clean at published98656c2; the attachment's
+  expected d19680e is the prior checkpoint. Actual configured Backend/Database/
+  Security/QA/Frontend/Docs participated, maximum3 concurrent/no descendants.
+- Verified-active Client identity owns one application/linked profile. Native
+  policies/Gates and locked fresh-account service implement submission/status,
+  explicit allowlisted admin approval/rejection/suspension and own approved profile.
+  Pending/rejected/suspended/corrupt states deny; server-generated audit and owner
+  projection prevent self-approval/forged ownership. Legacy counters/product-owner
+  ambiguity and all nine denied business Gates remain preserved.
+- Seller onboarding/activation are literal false and reviewer list empty. Eight
+  explicit localized guarded routes bring actual source routes to132 (129 app+3
+  denied package). Four new forms reuse the locked layout/34 en/fr keys; all246
+  original UI files unchanged. No redesign/native browser claim.
+- Two additive UNEXECUTED migrations prepare11+6 columns/five secondary indexes/
+  four RESTRICT FKs. Expected isolated upgrade:17+2=19 tables,135 columns,
+  19 primary/35 secondary indexes and20 ledger rows; not actual native results.
+- Current source/mock137/2,005 PASS; earlier safe suites924/8,093 +175/2,179
+  +144/1,277 +127/1,401 PASS. Aggregate1,507/14,955,27 PHP lints, four compiled
+  Blade definitions, locale/XML/whitespace PASS. Security/QA/Frontend source
+  review accepted. Real PDO/SQL, constraints/concurrency and browser are untested.
+- NO database connection/inspection/write, migration/seeder, account/grant, real
+  seller/provider, persistent switch or Stage19. `.env`, dependencies, eighteen
+  old migrations and agent config unchanged;80 original runtime files/copies and
+  all246 locked UI files match. Stage17 fingerprints are historical, not fresh.
+- **Stage18A source PASS; Stage18 remains PARTIAL.** Exact37-file reviewed source
+  checkpoint follows conditional owner permission only after independent review;
+  inspect containing Git/remote revision. No future publication hash is asserted.
+- **One exact next task:** separately approve Stage18B on existing auth-test ONLY:
+  qualified three-database preflight/private verified backup, fresh restricted
+  process profile, exactly two ordered migrations once under actual strict mode,
+  declared fictional transactions/concurrency/HTTP/browser and rollback/counter
+  checks, final independent preservation/stop-owned-server acceptance. No protected
+  or dev_v2 writes, account/grant/database creation, persistent activation, automatic
+  partial-DDL repair/down/drop/restore/cleanup or Stage19. Detailed exact operation
+  approval, remaining owner decisions and37-file manifest:
+  [Stage18 foundation/Stage18B plan](STAGE18_SELLER_FOUNDATION.md).
+
+## Historical Stage17 isolated native authorization acceptance PASS (2026-10-25 UTC)
 
 - Owner-authorized native milestone began clean on canonical main/d19680e. Actual
   Backend/Database/Security/QA/Frontend/Docs participated, maximum3/no descendants.
@@ -1091,10 +1130,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 18: Seller registration and dashboard
 
 - Objective: Seller registration and dashboard.
-- Status: Planned.
+- Status: PARTIAL. Stage18A source foundation PASS,2026-10-25; native Stage18B and operational activation unaccepted. Both seller flags remain OFF and reviewer list empty.
 - Acceptance criteria: Verified individual onboarding, seller-only dashboard, scoped listings/orders and onboarding recovery tests.
-- Dependencies/blockers: Stages 15–17 and approved vendor business model.
-- Verification/commit reference: Legacy vendor screens exist; not fully tested.
+- Dependencies/blockers: Source customer/seller identity and explicit approval policy accepted. Separate Stage18B auth-test-only two-migration/fictional native acceptance approval is the exact next task. Real reviewers, resubmission/reactivation, public store/KYC/retention, product ownership and financial capabilities remain separate decisions; no Stage19.
+- Verification/commit reference: Clean published baseline98656c2; exact37-file source checkpoint uses its containing Git revision after independent review. Stage18 source137/2,005 plus regressions1,370/12,950 PASS; Security/QA/Frontend source review accepted. All246 existing UI files unchanged. Two additive migrations are unexecuted; no native/browser/DB fingerprint or production claim. See STAGE18_SELLER_FOUNDATION.md for exact manifest, schema and approval/recovery plan.
 
 ## Stage 19: Product and inventory management
 
