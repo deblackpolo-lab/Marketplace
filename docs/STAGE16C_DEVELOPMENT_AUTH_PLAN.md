@@ -1,5 +1,76 @@
 # Stage16C: development authentication integration plan
 
+## Current consumed execution record: PASS (2026-10-25 UTC)
+
+Owner authorization14c8512f-452e-4164-be8b-a81bd50a60d8 approved the exact bounded
+operations below. Preparation checkpoint `dcd6d006b8d1b8c507dae1044c10496730e465f8`
+was independently reviewed, committed and pushed normally; local/remote main match.
+**Stage16C process-only fictional development integration is now PASS.** These
+operations are consumed, not a new authorization or a replay recipe. Final
+source/docs closeout follows that commit and must use separately reviewed exact
+files and actual Git verification under the owner's publication authorization.
+
+- Fresh authoritative King/TCP127.0.0.1:3306/MariaDB10.4.32 inspection PASS; exact
+  migration hashes/old ledger/baseline records/counters/objects/logging/quiescence,
+  account absence and actual setup grants/strict READ ONLY isolation verified.
+- Actual private sixteen-table JSON backup PASS:15ledger+sevenfictional rows,
+  full schema/typed records/counters/indexes match qualified historical preflight
+  and separately queried consistent strict snapshot. Native Windows ACL/reparse
+  checks passed. Archive SHA25693bcf0897956a3b04e07c776479b364fb8c26fc2174f13137932123124811bb5.
+  Restore was neither executed nor proven; no destructive recovery is authorized.
+- The unchanged three additive migrations ran ONCE05:35:45UTC under scoped setup
+  session868; original15batch1 entries unchanged,new IDs16–18batch2,next19.
+  Accepted schema17tables/118columns/17PK/30secondary and original business data.
+  Standard Laravel throwing reconnect handler prevents retry after connection loss.
+- Exactly nine documented statements below completed05:42:47UTC:one CREATE USER,
+  eight GRANT, same permissions. Actual runtime TCP/grants/strict6,eightpositive
+  reads and seven negative reads PASS; no extra account or permission widening.
+  No seventeen-statement backup principal was created.
+- One private enabled fictional modern-Hash administrator (ID1,roleNULL) and two
+  customer registrations were retained. Both customers verified;primary suspended,
+  secondary active. No role records or reset tokens remain. Native acceptance
+  **one sequential test/177 assertions PASS**; private fake notifications only.
+- Browser29/29PASS covers20 bilingual desktop/mobile forms,two locale switches,
+  four customer/admin guard/login/logout flows,suspension,opaque419 and sixth429.
+  Zero JS/external successes;93 sanitized requests/no5xx;ownedserver/context stop
+  and8046absence verified. Existing246UI/assets unchanged. This matrix does not
+  claim fresh guest/modal, pixel/computed-style, browser registration/recovery or
+  actual stylesheet response-status acceptance.
+- FINAL_PASS06:05:06 confirms original and retained test COMPLETE snapshots equal
+  fresh preflight; dev accepted metadata/ledger/other business snapshots and counters
+  preserved,exact2clients/oneadmin/role0/reset0/clientnext3/usernext2/ledgernext19,
+  exact runtime grants/global mode/logging. Security/QA actual-evidence review PASS.
+
+The first native child stopped at a PHPUnit final-method name collision before
+test construction/application/PDO/SQL. Original source/intent/255child/stop remain
+private. Exact helper rename plus a pure inheritance-load regression passed;
+hash-bound independent Security/QA review allowed one separately named first
+SQL-eligible attempt, which passed177 assertions. No actual DB failure or migration
+retry occurred. Source144/1,277PASS includes that regression;175/2,043 and924/8,093
+pure suites PASS. The initial PowerShell7 browser call refused before context or
+server; unchanged source then ran through required Windows PowerShell5.1.
+
+Native receipts and reviewed operator sources stay outside Git in private run
+stage16c-20261025T052232Z-5aa9365b. New permanent native XML/bootstrap/test are tied
+to this consumed context, not a general-purpose test runner. Never repin or replay
+them after a later commit to recreate evidence. Source-only suite remains safe.
+Persistent .env/original key/database selection/auth defaults are unchanged and
+OFF; all approved runtime processes are stopped. Stage17, seller privileges,
+real delivery/payments, production and cleanup/restoration remain excluded.
+
+**Exact next milestone requiring separate scope:** Stage17 roles, authorization
+and record-ownership policies/implementation and isolated acceptance. Historical
+identity transition, trusted real admin recovery and production delivery/privacy
+remain future business/operational decisions. The owner already approved the
+fictional development policies used in this completed run; do not re-request them.
+Any persistent local development switch remains a separate optional approval.
+
+## Historical approved specification (consumed; do not rerun)
+
+All following planning language, future commands, SQL templates and decision gates
+describe the specification that was executed above. They preserve review history;
+they are not pending work or permission to provision, migrate or seed again.
+
 Prepared 2026-10-25 UTC in canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`.
 Published handoff checkpoint: `main/b059ded11fbb74506d757d8bc91b6d400d2e13c6`,
 following Stage16B `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7`.

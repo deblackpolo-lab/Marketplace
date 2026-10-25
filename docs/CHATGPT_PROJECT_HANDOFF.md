@@ -13,12 +13,16 @@ evidence of their original scope. A roadmap entry is not operation approval.
 
 ## Current checkpoint and next task
 
-Published permanent handoff checkpoint:
-**`b059ded11fbb74506d757d8bc91b6d400d2e13c6`** on canonical `main`, 2026-10-25 UTC.
-The coordinator verified its normal push and matching remote `refs/heads/main`.
-It contains exactly the seven reviewed handoff/instruction files, 819 insertions
-and sixteen deletions. Source preparation described below follows that checkpoint
-and remains uncommitted; no further publication is authorized.
+Observed published Stage16C preparation checkpoint:
+**`dcd6d006b8d1b8c507dae1044c10496730e465f8`** on canonical `main`, 2026-10-25 UTC.
+The coordinator verified normal push and matching remote `refs/heads/main` after
+independent Security/QA review of exactly sixteen preparation files (2,505
+insertions, 114 deletions). The preceding seven-file permanent handoff checkpoint
+is `b059ded11fbb74506d757d8bc91b6d400d2e13c6` (819 insertions, sixteen deletions).
+Current integration tests and closeout records follow dcd6d006 and remain
+uncommitted at this documentation cutoff. The owner permits a final scoped normal
+private-main push only after full independent acceptance and Git/security checks;
+no future commit hash or completed publication is asserted here.
 
 Previous published Stage 16B authentication checkpoint:
 **`12e15374d1ba97a49a91f64673b2fd7f1bf0aba7`**, committed on 2026-10-25 at
@@ -28,33 +32,105 @@ testing/configuration files. The normal `git push origin main` succeeded; fresh
 remote `refs/heads/main` matched that full SHA at approximately 03:24 UTC. The
 previous source checkpoint is `6908ab6de3d45d3865b141b1e8f80300463b2d24` (Stage 16A).
 
-Current Stage 16C source preparation is separate and remains **uncommitted**.
-Its review scope is five existing instruction/document files (`AGENTS.md`,
-`docs/ENGINEERING_STATE.md`, `docs/PRODUCTION_ROADMAP.md`, this handoff and
-`docs/STAGE16C_DEVELOPMENT_AUTH_PLAN.md`), plus the assessment update and ten new
-source/test files listed below. Reconcile the exact final file inventory in
-engineering state and actual Git status; do not include README automatically.
+Current Stage16C closeout scope is ten files: five existing documents (State,
+Roadmap, development plan, this handoff and authentication assessment), modified
+`phpunit.stage16c.xml`, and four new files: `phpunit.stage16c-native.xml`,
+`tests/stage16c-native-bootstrap.php`, `tests/Feature/Stage16DevelopmentNativeTest.php`
+and `tests/Unit/Stage16DevelopmentNativeSourceTest.php`. Reconcile the final exact
+inventory with engineering state and actual Git status; no README, AGENTS,
+business-controller, view, route, dependency or migration change belongs to it.
 Inspect `git status --short`, `git diff`,
 `git diff --cached`, `git log -5 --oneline` and `git rev-parse HEAD` before work;
 preserve every unexpected change. The private repository is
 [deblackpolo-lab/Marketplace](https://github.com/deblackpolo-lab/Marketplace).
 Never import the original sensitive Git history or force-push it.
 
-**Stage 16A source acceptance and Stage 16B isolated native acceptance PASS.
-Stage 16 overall is incomplete. Persistent authentication and notifications are
-OFF. Stage 17 has not begun.** The current approved work is source-only readiness,
-with no real database connection, SQL, account creation, migration, fixture write,
-main-application authentication enablement or `.env` changes.
+**Stage16C bounded process-only development integration PASS**, following accepted
+Stage16A source and Stage16B isolated native acceptance. Persistent authentication
+and notifications remain OFF; `.env` still selects the original database. Local
+acceptance is not production certification or persistent application enablement.
+Stage17 has not begun. The exact next milestone requires separate approval for
+Stage17 roles, authorization and record-ownership planning/implementation. An
+optional persistent development database/flag switch is a separate owner decision.
+Do not repeat consumed migration, provisioning or fixture operations, enable
+seller workflows or contact a live provider.
 
-The exact next implementation candidate is owner-approved Stage 16C development
-authentication integration on `samassmarket_dev_v2`, using the separately reviewed
-[Stage 16C development plan](STAGE16C_DEVELOPMENT_AUTH_PLAN.md). Obtain explicit
-approval for its exact migrations, target-specific credentials, backup/recovery,
-fictional administrator, development-only notification handling and activation
-steps before executing them. Source readiness is not execution approval.
-Do not begin Stage 17, enable seller workflows or contact a live provider.
+## Stage16C actual execution and verification limits (2026-10-25 UTC)
 
-## Current Stage 16C source preparation and verification limits
+The owner request `14c8512f-452e-4164-be8b-a81bd50a60d8` approved the exact bounded
+development integration. Coordinator-native execution and recorded results:
+
+- Fresh `PREFLIGHT_PASS` verified King/TCP127.0.0.1:3306/MariaDB10.4.32, the exact
+  target/setup identity/grants, complete baseline/objects, eighteen source hashes,
+  configuration isolation and unchanged protected/test snapshots and global settings.
+- `BACKUP_VERIFIED`: all sixteen pre-auth tables, 22 records (fifteen ledger/seven
+  fictional storefront), schema/indexes/counters and complete typed content match
+  independently queried snapshots on two distinct strict read-only PDOs, plus
+  authoritative historical baseline/object checks. Native Windows private ACL/
+  reparse checks passed. No restoration or recoverability rehearsal was executed.
+- One standard Laravel migration invocation at05:35:45UTC, strict scoped setup
+  session868: three started/three ended. Exact000016–18 applied; old fifteen ledger
+  entries unchanged, new IDs16–18/batch2, next19. `SCHEMA_PASS` verified17 tables,
+  118 columns,17 primary/thirty secondary indexes, preserved business definitions,
+  seven original storefront records/counters and no unrelated schema additions.
+- Exactly nine provisioning statements passed: one CREATE USER/eight GRANT for
+  `samass_dev_v2_app@127.0.0.1`. Actual TCP/effective grants and eight positive/seven
+  denied checks passed. No global/GRANT OPTION, role, DDL or protected/test access;
+  no runtime administrator INSERT/enablement or financial/permission writes.
+- One private modern-Hash fictional administrator was created through setup,
+  enabled with legacy role NULL. Native acceptance retained exactly two registered
+  fictional clients, both email-verified: client1 suspended after replacement
+  password acceptance, client2 active. Final role/reset-token counts are zero;
+  client/user next counters are3/2. No historic identity or real customer imported.
+- SQL-backed native acceptance: **one sequential case /177 assertions PASS**,
+  exit0/empty stderr,05:59:07UTC. Covers registration/modern hashing, rejected input
+  and privilege injection, verification ownership/expiry/tampering, guard isolation,
+  invalid/expired/foreign/reused recovery, password replacement, suspension,
+  session rotation/logout, CSRF, throttling and denied admin/seller operations.
+- Browser **29 cases PASS**: twenty English/French auth forms at desktop/mobile,
+  two locale clicks, four customer/admin login/logout guard cases, suspended
+  denial, genuine opaque-origin missing-token419 and sixth bad-login429. No
+  JavaScript errors or external response bytes; fake delivery only. Contexts and
+  owned loopback server stopped,8046 absent. This did not freshly accept guest
+  storefront/modal flows, individual asset requests, pixels or computed CSS.
+- `FINAL_PASS`: original `samassmarketdb` and retained `samass_stage16_auth_test`
+  full schema/typed records/counts/counters/ledger/objects equal fresh preflight;
+  global SQL mode/logging unchanged. Development retains exactly the intended
+  schema, seven storefront rows, two clients and one administrator; other business
+  tables remain empty. Existing246 tracked resources/public files are unchanged.
+
+Failure evidence remains visible: the first native launch exited255 before any
+database connection because a private test helper named `status` collided with
+PHPUnit's final inherited method. Independent source-only reproduction confirmed
+this. The exact helper/18 calls were renamed and a pure real-inheritance loading
+regression added; one separately named corrected first SQL-eligible attempt then
+passed177 assertions. This was not a database failure or migration retry. An
+initial Windows PowerShell edition guard refusal preceded context/intents,
+credentials and server creation; invoking unchanged source explicitly with Windows
+PowerShell5.1 resolved it. No actual browser acceptance failure occurred.
+
+Source checks passed **144/1,277**, including the new inheritance regression;
+175/2,043 and924/8,093 are separately recorded pure regressions. Final source-only
+repeats of all three passed (1,243 tests/11,413 assertions total); three PHP lints
+and both PHPUnit XML schemas passed. Security/QA independently accepted actual
+execution receipts; exact staged-source/publication checks remain mandatory.
+All79 original runtime files and79 private copies match, .env remains unchanged,
+cached config is absent and ports8045/8046 have no listeners.
+Documentation reviewed the coordinator/specialist evidence and source; it did not
+replay SQL, native tests or browser operations. Actual configured Backend,
+Database, Security, QA, Frontend and Documentation participated with maximum three
+concurrent specialists and no descendants.
+
+Private evidence directory: `stage16c-20261025T052232Z-5aa9365b` under the owner's
+Samass backups root. Sanitized receipts: `preflight.json`,
+`backup-verification.json`, `migrate.json`, `after-schema.json`, `provision.json`,
+`administrator.json`, `native.json`, `browser-results.json`, `browser-stop.json`
+and `final.json`. Original source/intents/stop and pre-database failure evidence
+remain retained. Private credentials, archive rows, proofs and session contents
+must not enter Git or a cross-account handoff. Receipt review is independent
+review of actual coordinator execution, not independent SQL replay.
+
+## Historical Stage16C source preparation (superseded by execution above)
 
 The coordinator reports **143 tests / 1,274 assertions PASS** using PHP 8.4 and
 the dedicated `phpunit.stage16c.xml`. These checks exercise source-command guards,
@@ -73,7 +149,7 @@ native authentication or certify Stage 16C integration.
 | `app/Support/Stage16DevelopmentBackup.php` | Future approved pre-auth sixteen-table snapshot/archive helpers; accepts an injected PDO, constrains target/account and uses an explicitly verified read-only snapshot. No connector, provisioning or schema execution API. |
 | `app/Support/Stage16BackupVerifier.php` | Independent reader with different metadata/record queries and full typed-content comparison against the archive. A matching self-hash cannot prove source equality; hidden-object authority and restore execution are not inferred. |
 | `tools/stage16c-dev.php` | Only `--check` is supported: reports hashes of the exact three migration sources without application bootstrap or PDO. Every execution/provisioning/migration argument is refused. |
-| `phpunit.stage16c.xml`, `tests/stage16c-bootstrap.php` | Explicit four-file source suite; `STAGE16C_SOURCE_ONLY` prevents database opt-in before normal connection factory execution. No generic Feature discovery or destructive test trait. |
+| `phpunit.stage16c.xml`, `tests/stage16c-bootstrap.php` | Explicit source suite (four preparation files, now five with the inheritance regression); `STAGE16C_SOURCE_ONLY` prevents database opt-in before normal connection factory execution. No generic Feature discovery or destructive test trait. |
 | `tests/Unit/Stage16DevelopmentProfileTest.php`, `Stage16DevelopmentBackupTest.php`, `Stage16DevelopmentCommandTest.php` | Target/config/grant/strict-mode rejection, fake-PDO snapshot/archive integrity and command refusal coverage. These doubles do not prove MariaDB or Windows operational behavior. |
 | `tests/Feature/Stage16DevelopmentRenderingTest.php` | Existing form HTML and 44 matching locale keys through the normal Kernel with denied database access; fictional native fake proofs remain in memory. No submitted registration/login or real delivery acceptance. |
 
@@ -166,6 +242,7 @@ authority, even when Full Access is intentionally selected.
 | Stage 16 authentication pure suite | **175 tests / 2,043 assertions PASS**, repeated by the coordinator after handoff commit `b059ded` on 2026-10-25 | Non-destructive source/mock/framework-lifecycle evidence; distinct from retained SQL-backed acceptance. |
 | Stage 15 pure regression | **924 tests / 8,093 assertions PASS**, repeated by the coordinator after handoff commit `b059ded` on 2026-10-25 | Source/guard regression; does not initialize a database or certify every marketplace workflow. |
 | Stage 16C dedicated source preparation | **143 tests / 1,274 assertions PASS**, coordinator run on 2026-10-25 | Explicit command guards, fake PDO/archive and in-process Kernel rendering/fake notifications; no SQL or native development integration. Final independent review evidence belongs in engineering state. |
+| Stage16C controlled development integration,2026-10-25 | Native **1 case/177 assertions**, browser **29 cases**, source **144/1,277 PASS** | Actual dev_v2 schema/grants/fictional identities and process-only fake-delivery acceptance; final protected/test preservation PASS. No restoration, persistent switch, new guest/modal/pixel acceptance or production certification. |
 | Stage 16B browser acceptance, 2026-10-25 02:50:30 UTC | **28 cumulative cases PASS** | Twenty English/French forms at desktop 1366/mobile 390, two locale cases and six native-flow blocks. Twenty-seven earlier passes plus one corrected final case, not one uninterrupted clean run. |
 | Stage 16B preservation, 2026-10-25 | AFTER_PASS and PRESERVATION_PASS | Both existing databases unchanged; all 79 original runtime files and 79 backups match, persistent environment unchanged. This is retained evidence, not a fresh SQL claim. |
 
@@ -173,10 +250,12 @@ Complete execution detail, failures, corrections, test dates and limitations are
 preserved in engineering state and the assessment.
 The Stage 16B checkpoint closure's postcommit pure runs used PHP 8.4.27 and exited
 0 before its push; twelve PHP lints and the native PHPUnit XML schema check also
-passed during that earlier closure. The current source-only goal subsequently
-repeated the two pure suites after handoff publication and added the bounded
-Stage 16C suite above. No SQL, native database Feature test, migration, fixture
-operation or application browser acceptance was executed in either closure.
+passed during that earlier closure. The earlier Stage16C source-preparation goal
+subsequently repeated the two pure suites after handoff publication and added the
+bounded Stage16C source suite. Neither of those two earlier documentation/source
+closures executed SQL, native database Feature tests, migrations, fixtures or
+application browser acceptance. The current controlled integration executed the
+native operations and browser acceptance recorded above.
 Git transport proves the pushed revision;
 the unavailable GitHub connector/API did not provide fresh privacy metadata.
 
@@ -215,21 +294,23 @@ into a handoff to compensate.
 
 ## Recorded local database states
 
-The following summarizes the accepted Stage 16B after receipt on 2026-10-25
-(execution around 02:50 UTC). This document issues no SQL and does not freshly
-query these databases. Reverify target/server/account and preservation immediately
-before a separately authorized future operation.
+The following reconciles the accepted Stage16C `final.json` against its fresh
+preflight on2026-10-25. The coordinator performed native inspection; Documentation
+reviewed its evidence without issuing SQL. Reverify actual target/server/account
+and preservation immediately before any separately authorized future operation.
 
 Server identity: MariaDB 10.4.32, hostname `King`, TCP `127.0.0.1:3306`.
 
 | Database | Recorded schema and data | Boundary |
 | --- | --- | --- |
 | `samassmarketdb` | Seven tables including ledger; information 1, categories 3, products 3, client/seller/similar-media 0; six applied business migrations | Original protected local fixture database, unchanged. No Stage 16 auth schema. Never a disposable target. |
-| `samassmarket_dev_v2` | Fifteen business tables plus ledger; 112 columns, sixteen primary/28 secondary indexes, fifteen batch-one ledger entries; seven fictional storefront rows, twelve other business tables empty | Accepted Stage 15 development foundation. Three auth migrations not applied. No persistent application switch to it has been performed. |
+| `samassmarket_dev_v2` | Seventeen tables including ledger/token table;118 columns,17 primary/thirty secondary indexes; old15 ledger rows/batch1 plus IDs16–18/batch2/next19; original seven fictional storefront rows, two verified fictional clients (one suspended/one active), one enabled fictional administrator; role/reset tokens and other business tables empty | Stage16C process-only development integration PASS. Three auth migrations applied once. Client/user next counters3/2. No persistent application switch or production acceptance. |
 | `samass_stage16_auth_test` | Seventeen tables, 118 columns, seventeen primary/thirty secondary indexes, eighteen batch-one ledger entries; seven fictional clients, two synthetic roles, one fictional administrator; zero reset-token/other business rows | Stage 16B acceptance only. Retain database and scoped account; no automatic teardown, migrations replay or use as the marketplace development database. |
 
-Protected/development schema, ordered-record hashes, counts, counters, ledgers,
-object inventories, global SQL mode and logging matched before/after. Do not
+Protected original and retained test schema, ordered-record hashes, counts,
+counters, ledgers and object inventories match Stage16C fresh preflight. Development
+changes match the exact approved schema/identity delta; global SQL mode and logging
+remain unchanged. Do not
 substitute this summary for a new backup or fresh target-specific preflight.
 Stage 15's old disposable rehearsal/restore targets were cleaned up under their
 own accepted milestone; this grants no authority to recreate them.
@@ -238,20 +319,22 @@ The Stage 16 test account had only SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER
 and INDEX on its literal escaped database name, no DROP/global privileges/GRANT
 OPTION/role; reads of the two existing databases were denied. Those credentials
 are not a development-runtime account and must not be reused for Stage 16C.
-The Stage 15 setup account's privileges are insufficient for native auth writes.
-Prepare separate exact-target setup/runtime permissions and private credential
-handling; do not widen accounts automatically or fall back to an administrator.
-The proposed Stage 16C runtime must retain the guest sales-counter reads as well
+The Stage15 setup account retains SELECT/INSERT/CREATE/ALTER on the literal
+development schema; it is not the web credential. The new exact-scoped Stage16C
+runtime account is verified for its documented table/column auth grants. Never
+widen accounts automatically or fall back to an administrator. Its guest
+sales-counter reads remain available as well
 as information/category/product/media reads. Keep role, permission, order and
-payment writes outside that account's proposed scope. The exact column/table
-grants and separate setup authority belong in the Stage 16C plan. Development
+payment writes outside that account's approved scope. The exact column/table
+grants and separate setup authority are recorded in the Stage16C plan. Development
 throttling also needs a persistent private cache such as the file driver; the
 historical array-cache profile cannot retain attempt budgets between requests.
 
 ## Authentication, source map and unresolved decisions
 
 `config/auth.php` defaults both foundation and notification flags to false.
-The accepted isolated harness enabled them only inside test processes. Persistent
+The accepted Stage16B isolated harness and Stage16C development profile enabled
+them only inside their bounded test processes. Persistent
 configuration remains unchanged and the application still selects the original
 database per the recorded configuration checks. Do not enable a flag against that
 database or assume a successful test login enabled the actual marketplace.
@@ -266,9 +349,11 @@ database or assume a successful test login enabled the actual marketplace.
 | `resources/views/auth/stage16/`, `resources/lang/{en,fr}/authstage16.php` | Existing-style English/French auth forms and status screens; preserve the public storefront/layout. |
 | `phpunit.stage16.xml`, `tests/Unit/Stage16*` | Dedicated pure/source tests; safe approved non-destructive validation. |
 | `phpunit.stage16-native.xml`, `tests/Feature/Stage16Native*`, `tests/Support/Stage16Native*`, `Stage16ResetWorker.php` | Actual isolated native test harness; private process inputs, target/account checks and scoped fictional operations. Not a general Feature-test entry point. |
-| `app/Support/Stage16Development*`, `Stage16BackupVerifier.php`, `tools/stage16c-dev.php`, `phpunit.stage16c.xml`, explicit development tests | Uncommitted Stage 16C preparation only, described above. No operational launcher or migration executor is exposed by the source-check command. |
+| `app/Support/Stage16Development*`, `Stage16BackupVerifier.php`, `tools/stage16c-dev.php`, `phpunit.stage16c.xml`, explicit development tests | Published preparation at dcd6d006, used in approved Stage16C execution. Source-check CLI remains check-only; no general migration executor. Immutable source-only suite still denies SQL. |
+| `phpunit.stage16c-native.xml`, `tests/stage16c-native-bootstrap.php`, `tests/Feature/Stage16DevelopmentNativeTest.php`, `tests/Unit/Stage16DevelopmentNativeSourceTest.php` | New bounded one-shot native acceptance and pure inheritance-loading regression. Private stdin/runtime/proofs; no migrations, fixture deletion or broad Feature discovery. Current native bootstrap deliberately pins the consumed dcd6d006 context; do not repin/replay it. |
 
-Three additive migrations exist, tested only on the isolated auth database:
+Three additive migrations were accepted on the isolated auth database in Stage16B
+and applied exactly once on development dev_v2 in Stage16C:
 
 1. `2026_10_24_000016_add_client_authentication_fields.php`: nullable
    `email_verified_at`, `auth_status` default `pending`, unique client email.
@@ -277,8 +362,9 @@ Three additive migrations exist, tested only on the isolated auth database:
 3. `2026_10_24_000018_create_client_password_reset_tokens_table.php`:
    native client token repository with primary email, hashed token and timestamp.
 
-Neither existing database has these migrations. Apply no starter/scaffold
-migrations or edits to the fifteen accepted business migrations. Preflight must
+The original protected database does not have these migrations. Do not repeat
+their consumed dev_v2 execution or apply starter/scaffold migrations or edits to
+the fifteen accepted business migrations. Any future write preflight must
 account for identity nulls/blanks, normalization, duplicates and collation
 collisions; never merge/delete identities to satisfy an index automatically.
 MariaDB DDL can persist before ledger insertion. Preserve partial state and stop
@@ -286,15 +372,15 @@ on failure; no reset/fresh/refresh/wipe/down shortcut, blanket retry or privileg
 escalation. Native test/bootstrap tools may deliberately refuse a later HEAD;
 do not repin historical safeguards just to replay consumed approval.
 
-| Remaining decision | Safe development recommendation, still requiring owner approval |
+| Policy | Current accepted development boundary / remaining separate scope |
 | --- | --- |
 | Historical MD5 identities | No import, MD5 compatibility fallback or shared default password. Keep historical accounts disabled until a separate ownership-proving transition is approved. |
-| First administrator | Create only one explicitly approved fictional development administrator using Laravel Hash and private input, through a non-public trusted operation; never a default credential or public registration. |
+| First administrator | Exactly one controlled fictional enabled development administrator now exists, created with Laravel Hash/private input through setup. No default credential, public provisioning or real administrator transition. |
 | Administrator recovery | Keep public recovery disabled. Approve a trusted manual recovery process or a separately designed verified recovery channel/schema; login/tel is not an email address. |
-| Client identity/status | Retain pending/active/suspended and verified-active access rules; public registration creates customers only. Do not reinterpret `profil`, `profile`, `roles`, `etat` or `user.role` as approved authorization policies. |
+| Client identity/status | Owner-approved pending/active/suspended and verified-active rules passed bounded native acceptance; registration creates customers only. Legacy fields are not broader authorization policies. |
 | Seller authority | Keep seller workflow privileges disabled until Stage 18 approval and Stage 17 ownership/policy gates; a customer account or legacy seller label is insufficient. |
-| Development notification/privacy | Use a deliberately local/fake delivery mechanism with private proof handling, bounded lifetimes, safe logs and trusted loopback URLs; no live mail. Plan must make recovery usable without weakening privacy. |
-| Persistent development integration | Approve exact database, private runtime credentials, backup/verified recovery and process/configuration switch only after schema acceptance. Keep payment and legacy business denials intact. |
+| Development notification/privacy | Native fakes/private proofs/trusted loopback URLs passed bounded acceptance; no real delivery. Operational real-mail/logging/privacy policies need separate review. |
+| Persistent development integration | Process-only dev_v2 integration is accepted. Persistent `.env`/database/flag switching remains separately approved; payment and legacy business denials remain intact. |
 
 Modern login is not complete marketplace authorization. Payment totals/statuses,
 TLS verification, provider callbacks, idempotency, ownership, uploads/publication,
@@ -336,10 +422,10 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 15C and preparation iterations | Fresh development database route ultimately PASS using standard Laravel; old protected runners/partial attempts preserved. No migration of the original database. |
 | 15C-1 | Protected migration runner source preparation; pure/source checks accepted, native protected execution unfinished. Preserve the unused source and evidence. |
 | 15C-2 | Independent inspection source preparation PASS; this does not claim its privileged/native protected execution ran. The later fresh development route superseded that execution path. |
-| 16 | INCOMPLETE overall: 16A source PASS; 16B isolated native/browser PASS; 16C integration/activation pending explicit approval. |
+| 16 | Bounded local source/native/browser foundation accepted through16A/B/C. Persistent activation and production/real-identity policies remain excluded; no production-completion claim. |
 | 16A | PASS for the published secure-authentication source foundation, with disabled persistent defaults. |
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
-| 16C | Source-only preparation and dedicated tests PASS within their stated limits; existing development auth schema deployment, actual backup/provisioning, fictional administrator and activation remain unexecuted and require separate approval. |
+| 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
 | 17 | Planned, not implemented/accepted: roles, authorization, record ownership and mutation policies. Critical gate. |
 | 18 | Planned, not implemented/accepted: seller registration, verified onboarding and scoped dashboard. |
 | 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
@@ -361,12 +447,12 @@ financial, production and publication operations retain their separate gates.
 
 ## Continue from another ChatGPT account
 
-The seven-file permanent handoff checkpoint is published at `b059ded11fbb74506d757d8bc91b6d400d2e13c6`.
-Cloning that revision fetches the prior handoff/plan, but does not fetch the newer
-uncommitted Stage 16C helpers, tests and documentation deltas described here.
-Inspect the actual worktree or obtain separately approved publication before
-treating those preparations as available on another account/device. Never transfer
-the private credential vault or raw native evidence as a substitute.
+The Stage16C preparation checkpoint is published at
+`dcd6d006b8d1b8c507dae1044c10496730e465f8`; it includes the earlier helpers/tests.
+This native integration/closeout delta remains uncommitted at the current cutoff;
+inspect actual Git/remote main and the coordinator's later publication receipt
+before claiming it is available on another account/device. Never transfer the
+private credential vault or raw native evidence as a substitute.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and
    select or clone its current `main`. Keep `marketsamassgroup` as a preserved
@@ -397,12 +483,11 @@ the private credential vault or raw native evidence as a substitute.
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The smallest next owner action is to approve or revise the concrete Stage 16C
-execution bundle: existing development target, simplified scoped runtime grants,
-one-off setup-account read-only backup with independent verification, three native
-migration paths, fictional customer/administrator identities and private fake
-notification/status/recovery policies. Before any first DDL, the separately
-approved operator must establish the authoritative native baseline, hidden-object
-inventory, private ACL/credential handling and verified backup. Keep persistent
-authentication and notifications OFF; no database writes, persistent switch,
-production operation or Stage 17 follows from source readiness alone.
+The smallest next owner action is separate Stage17 approval naming its bounded
+roles, authorization and record-ownership policies/files/tests. Stage16C's bounded
+integration is accepted; its migration, provisioning and fixture operations are
+consumed and must not be replayed. A missing private receipt on another machine is
+a verification limit, not authority to recreate an initialized database or account.
+Persistent development switching is optional and separately scoped. Keep ordinary
+authentication/notifications OFF, current UI locked, protected/test databases and
+historical evidence preserved, and real mail/payments/production disabled.

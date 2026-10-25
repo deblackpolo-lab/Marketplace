@@ -8,6 +8,7 @@
             <file>tests/Unit/Stage16DevelopmentProfileTest.php</file>
             <file>tests/Unit/Stage16DevelopmentBackupTest.php</file>
             <file>tests/Unit/Stage16DevelopmentCommandTest.php</file>
+            <file>tests/Unit/Stage16DevelopmentNativeSourceTest.php</file>
             <file>tests/Feature/Stage16DevelopmentRenderingTest.php</file>
         </testsuite>
     </testsuites>

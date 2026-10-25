@@ -1,6 +1,169 @@
 # Stage 16: authentication source implementation and native acceptance gate
 
-## Current Stage16C source preparation / execution gate (2026-10-25 UTC)
+## Stage16C controlled development acceptance (2026-10-25 UTC)
+
+**PASS for the owner-approved bounded process-only development integration.**
+Canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`, branch `main`, observed
+published preparation HEAD **`dcd6d006b8d1b8c507dae1044c10496730e465f8`**.
+The coordinator normally pushed exactly sixteen reviewed preparation files
+(2,505 insertions/114 deletions) and verified matching remote main. Postcommit
+source143/1,274 PASS is separate from the actual native acceptance below. Current
+native test/configuration and documentation changes remain uncommitted at this
+record's cutoff; owner-authorized final publication is conditional on independent
+Security/QA and exact-file Git checks. Do not invent its future commit hash.
+
+Owner request `14c8512f-452e-4164-be8b-a81bd50a60d8` supersedes the historical
+source-only gate for its exact King/TCP127.0.0.1:3306/MariaDB10.4.32/dev_v2
+operations. Actual configured Backend, Database, Security, QA, Frontend and
+Documentation specialists participated, at most three concurrently/no descendants.
+The coordinator executed native operations. Specialists independently review
+source and recorded results; this is not independent SQL replay or credential
+exposure. Documentation edited only this assessment and the portable handoff.
+
+### Actual preflight, backup and schema acceptance
+
+Fresh qualified `PREFLIGHT_PASS` verified the complete authoritative development
+baseline and protected original/retained-test inventories, server/account/grants,
+eighteen intended source hashes, three pending auth files,15 original ledger rows,
+seven fictional storefront records, strict sessions, object inventories and
+configuration/logging isolation. No cached/URL/alternate connection redirection
+or protected/test write target was accepted.
+
+`BACKUP_VERIFIED` independently compared all sixteen pre-auth tables,112 columns,
+16 primary/28 secondary indexes, schemas/counters and22 typed records (15 ledger/
+seven fictional storefront) through two distinct strict read-only PDO snapshots,
+plus historical-content and qualified hidden-object checks. Native Windows private
+owner/ACL/reparse validation passed. JSON/manifest/content comparison is actual
+backup acceptance; **no restoration or recoverability rehearsal was executed**.
+The setup identity retains its existing DDL/DML authority and was confined to a
+separate private read-only CLI snapshot path; it was never the HTTP credential.
+
+Exactly one normal Laravel migration invocation ran at05:35:45UTC on actual strict
+scoped setup session868: three started/three ended, no retry. Applied unchanged:
+
+| Migration | Actual development result |
+| --- | --- |
+| `2026_10_24_000016_add_client_authentication_fields.php` | Nullable client verification timestamp, pending status default and unique email index; original fields/nonunique indexes preserved. |
+| `2026_10_24_000017_add_administrator_authentication_fields.php` | Administrator enablement defaultfalse and unique login; original singular-table fields/nonunique login preserved. |
+| `2026_10_24_000018_create_client_password_reset_tokens_table.php` | Native client token repository, email primary/hash/timestamp, InnoDB/utf8mb4_unicode_ci. No public administrator broker or additional identity table. |
+
+`SCHEMA_PASS` and final acceptance verify17 tables,118 columns,17 primary/thirty
+secondary indexes, four unchanged DECIMAL(18,2) definitions, preserved seven
+storefront records/business counters and18 ledger rows. Original IDs1–15/batch1
+remain unchanged; additions IDs16–18/batch2, ledger next19. No baseline migration,
+starter migration, seeder, speculative FK, role seed or unrelated table added.
+
+### Actual account and fictional identity boundaries
+
+Exactly the nine documented runtime statements executed: one CREATE USER/eight
+GRANT for `samass_dev_v2_app@127.0.0.1`. Actual TCP identity/effective grants,
+eight positive and seven denied checks passed. Runtime reads information,
+categorie,produit,similaire,seller; client SELECT/INSERT with UPDATE only password,
+email_verified_at,auth_status; user SELECT with password UPDATE only; client token
+SELECT/INSERT/DELETE. No global access privilege/GRANT OPTION/role/DDL, ledger,
+permission/financial mutation, administrator INSERT/enablement or protected/test
+access. No extra backup principal, grant widening or administrator execution
+fallback. The exact SQL is consumed history in the development plan, not a rerun
+instruction. Credentials remain private outside Git.
+
+One fictional administrator was created privately through the scoped setup
+connection, using Laravel Hash, enabled with NULL legacy role. Runtime cannot
+provision administrators. Native registration retained exactly two fictional
+clients, IDs1/2, both verified: primary suspended after a tested password replacement,
+secondary active with its original fictional password. Final client/user next
+counters3/2; role/reset-token counts0. All other business tables remain empty
+except the original seven storefront rows. No historical hashes, real identities,
+seller authority or business permissions were imported or invented.
+
+Owner-approved development policies are now exercised, not unresolved approval
+questions: maintained modern hashing/no MD5 fallback; one controlled fictional
+administrator; no public administrator registration/recovery; verified status
+enforcement and suspended denial; seller elevation disabled; local fake delivery
+with private proofs; process-only activation. Real-identity transition, trusted
+administrator operational recovery, real mail/logging and broader role/ownership/
+seller/financial policies remain separate future work.
+
+### Actual native and browser acceptance, failures and limits
+
+Native acceptance **one sequential case/177 assertions PASS**, PHP8.4.27/
+Laravel13.38.0/PHPUnit12.5.40, exit0/empty stderr at05:59:07UTC. It uses the actual
+runtime account and ordinary Kernel/framework components with native CSRF bypass
+disabled. Covers registration and fixed-customer privilege injection rejection,
+modern hashes, invalid/duplicate registration, pending/verified/suspended rules,
+client/admin separation, login/verification session rotation, both-guard logout,
+signed verification ownership/expiry/tampering/repeat, hashed recovery tokens,
+invalid/expired/foreign/reused reset proof, replacement versus old-password login,
+real419/429 and denied public administrator/seller/legacy/permission operations.
+Fake proofs remain private; no actual mail or provider contacted.
+
+The first native process exited255 with no output **before database access**:
+its private `status` helper illegally overrode PHPUnit's final inherited method.
+Independent Security/QA source-only reproduction established the class-loading
+failure. Original source, launch intent, child/stop evidence remain retained.
+The bounded correction renamed the helper and18 calls; a real-inheritance pure
+autoload regression passed1case/3assertions without application/private context/
+PDO. One separately named corrected first SQL-eligible native attempt then passed
+177 assertions. No actual database failure, migration retry, privilege repair or
+destructive recovery occurred. PHP lint alone had not detected the inheritance
+collision; the new regression covers that boundary.
+
+Actual browser **29 cases PASS**: twenty English/French forms at desktop/mobile,
+two normal locale clicks, four customer/admin login/logout guard cases, suspended
+client denial, opaque-origin tokenless419 and sixth bad-login429. Zero JavaScript
+errors and external response bytes in this bounded run, fake delivery only.
+Contexts closed, owned loopback server stopped and8046 absent. An earlier Windows
+PowerShell edition guard refused before context/intents/credentials/server; the
+unchanged source was explicitly invoked with Windows PowerShell5.1. This was not
+an actual browser acceptance failure.
+
+No fresh guest storefront/category/detail/modal interaction, individual asset
+response, pixel/computed-CSS or physical-device acceptance is implied. All246
+tracked resources/public files remain unchanged; no UI redesign or form source
+change. Native177 and browser29 do not re-prove every Stage16B concurrency,
+cross-device revocation, collation alias or global/proxy timing/logging scenario;
+their retained earlier results remain separately bounded historical evidence.
+
+Source suite now **144 tests/1,277 assertions PASS** including the new inheritance
+regression. Final source-only repeats144/1,277,175/2,043 and924/8,093 passed,
+distinct from actual native1/177. Three new PHP lints and both Stage16C XML XSD
+checks passed; independent Security/QA actual-evidence acceptance is recorded in
+engineering state. Final exact staged-source/publication checks remain mandatory.
+New files:
+`phpunit.stage16c-native.xml`, `tests/stage16c-native-bootstrap.php`,
+`tests/Feature/Stage16DevelopmentNativeTest.php`, and
+`tests/Unit/Stage16DevelopmentNativeSourceTest.php`; existing source XML explicitly
+includes the new pure regression. The separate native bootstrap requires private
+stdin/exact prior receipts and pins this consumed dcd6d006 execution context.
+Do not repin it or replay the old Stage16B harness after checkpoint publication.
+
+`FINAL_PASS` compares full protected original and retained auth-test schema,
+typed records/counts/counters/ledger/objects to fresh preflight; unchanged global
+SQL mode/logging. Development changes match only the exact intended schema and
+fictional identities above. Persistent `.env`/APP_KEY and ordinary database
+selection/default-disabled authentication/notification flags remain unchanged.
+No protected/test writes, database deletion, cleanup, real customer/mail/payment,
+production access or Stage17 implementation occurred.
+
+Private evidence root: `stage16c-20261025T052232Z-5aa9365b` under the owner's
+Samass backups directory. Sanitized receipts: `preflight.json`,
+`backup-verification.json`, `migrate.json`, `after-schema.json`, `provision.json`,
+`administrator.json`, `native.json`, `browser-results.json`, `browser-stop.json`,
+`final.json`, plus retained initial failure/source/intent/stop records. Native
+private content/credentials/proofs are not portable repository artifacts.
+
+**Exact next milestone:** separately approve Stage17 roles, authorization and
+record-ownership planning/implementation with exact decisions/files/tests.
+Stage16C bounded process-only integration is accepted; persistent development
+switching is optional and separately authorized. Ordinary enablement remains OFF.
+This does not certify Stage16 production readiness, permit replay of consumed
+operations, reopen legacy business routes or authorize Stage17/18, real delivery,
+payments, deployment or UI redesign.
+
+## Historical Stage16C source preparation / execution gate (2026-10-25 UTC)
+
+The following records its earlier source-only scope. Current native execution,
+policy adoption, preparation publication and consumed approvals above supersede
+its pending/uncommitted/approval wording; source test limits remain historical.
 
 Canonical workspace `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main` at
 **`b059ded11fbb74506d757d8bc91b6d400d2e13c6`**. The owner-authorized seven-file
@@ -589,6 +752,12 @@ enablement settings false and preserve `.env`, existing databases, Stage 15 sour
 and private evidence until that separately approved acceptance passes.
 
 ## Historical source-based readiness plan (before Stage 16A approval)
+
+All following source findings, proposed files, owner-decision rows and next tasks
+are retained as this original historical assessment. Their unimplemented or
+unapproved wording is superseded by the dated Stage16A/B/C records above; do not
+treat these old line references or proposals as current unclosed authentication
+implementation. Later business authorization and production gates remain explicit.
 
 Source review dated 2026-10-24 UTC, canonical
 `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`, HEAD

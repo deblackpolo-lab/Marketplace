@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage16c-native-bootstrap.php" cacheResult="false"
+         failOnWarning="true" failOnRisky="true" stopOnError="true" stopOnFailure="true">
+    <testsuites>
+        <testsuite name="Stage16CNative">
+            <file>tests/Feature/Stage16DevelopmentNativeTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

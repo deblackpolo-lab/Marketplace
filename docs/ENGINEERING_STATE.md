@@ -2,7 +2,177 @@
 
 Last Updated: 2026-10-25 (UTC)
 
-## Current Stage16C source readiness / execution approval gate (2026-10-25 UTC)
+## Current Stage16C controlled development integration: PASS (2026-10-25 UTC)
+
+Owner request14c8512f-452e-4164-be8b-a81bd50a60d8 authorized this exact local
+integration, its reviewed preparation checkpoint and an accepted final source/docs
+checkpoint. Canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`.
+The sixteen preserved preparation files were independently reviewed by configured
+Database/Security/QA, staged exactly, secret/data/whitespace checked, committed as
+`dcd6d006b8d1b8c507dae1044c10496730e465f8` (2,505 insertions/114 deletions),
+and pushed normally; remote main equals that full SHA. Postcommit source143/1,274
+PASS. No force push, credential/runtime/evidence inclusion or unrelated change.
+New acceptance tests and this closeout follow that checkpoint; their publication
+must be reported from actual final Git checks, not an invented self-commit hash.
+
+Actual configured Backend, Database, Security, QA, Frontend and Documentation
+specialists participated in waves of at most three concurrent subagents, no
+descendants. Root alone executed native database/browser operations and owns
+shared records/configuration. Specialists independently inspected source and
+sanitized native receipts; their review is not independent SQL replay.
+
+### Actual native execution and preservation
+
+Private evidence is retained outside Git under
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage16c-20261025T052232Z-5aa9365b`.
+Receipts: `preflight.json`, `backup-verification.json`, `migrate.json`,
+`after-schema.json`, `provision.json`, `administrator.json`, `native.json`,
+`browser-results.json`, `browser-stop.json` and `final.json`, plus source hashes,
+exclusive intents and child exit/stderr summaries. Secrets remain private DPAPI
+inputs; do not copy the vault, raw archive, sessions or proof-bearing inputs.
+`reviewed-source-archive/manifest.json` in that private evidence directory records
+20 retained operator/test/configuration source copies. Copy hashes match their
+reviewed originals and inherited ACLs/reparse checks passed; no credentials or
+runtime content are included. This preserves source after temporary-folder
+cleanup, without authorizing another execution.
+
+- PREFLIGHT_PASS05:29:05: actual King/MariaDB10.4.32/TCP127.0.0.1:3306, qualified
+  visibility, exact source hashes, old schema/records/counts/counters/ledgers,
+  hidden-object inventory, no competing writers, logging/audit/global-mode baseline,
+  runtime account absent across hosts and actual scoped setup identity/grants.
+  Strict6/READ ONLY and denied protected/auth-test/mysql reads verified. Existing
+  protected/development fingerprints match accepted history; retained auth-test
+  historical metadata/counts/ledger match, and its fresh full record/counter
+  fingerprints become this goal's before/after baseline.
+- BACKUP_VERIFIED05:29:21: all sixteen pre-auth tables,22 rows (15 ledger/seven
+  fictional storefront), full CREATE/column/index/counter/typed-record content.
+  Two separate native strict READ ONLY consistent snapshots use independent query
+  paths; decoded archive matches historical preflight fingerprints and independent
+  source content. Actual Windows owner/SYSTEM/Administrators ACL allowlist and
+  ancestor-reparse checks passed, independently reviewed by Security. Archive SHA256
+  `93bcf0897956a3b04e07c776479b364fb8c26fc2174f13137932123124811bb5`.
+  This is source-equality verification, **not a restore rehearsal**.
+- MIGRATION_PASS05:35:45: one ordinary ConsoleKernel migrate invocation, exact
+  unchanged000016 client auth fields/unique email,000017 administrator enablement/
+  unique login,000018 client reset-token table. Three started/three ended, actual
+  scoped setup session868 strict6 verified before DDL. Throwing reconnect handler
+  prevents automatic lost-connection retries. Old fifteen ledger entries remain
+  byte/type-equal; IDs16–18 batch2, nextID19. No starter/base migration replay,
+  schema dump, seeder, rollback, database creation or DDL repair.
+- SCHEMA_PASS05:39:26:17 tables/118 columns/17 primary/30 secondary indexes
+  (28 preserved nonunique plus two new uniques), approved types/null/defaults,
+  signed IDs and four DECIMAL(18,2) fields. All seven storefront records and old
+  counters preserved. Original and retained test databases fully equal preflight.
+- PROVISION_PASS05:42:47: exactly one CREATE USER and eight GRANT statements for
+  `samass_dev_v2_app@127.0.0.1`, matching the approved nine-statement block.
+  Five guest SELECT tables; client SELECT/INSERT/UPDATE(password,email_verified_at,
+  auth_status); user SELECT/UPDATE(password); client-token SELECT/INSERT/DELETE.
+  No global/GRANT OPTION/role/DDL/ledger/order/payment access or privilege widening.
+  Actual runtime TCP identity/grants/strict6 passed eight positive and seven denied
+  SELECT checks. Administrator connection was used for these exact nine statements
+  and qualified read-only inspection, never migration/test/fixture fallback.
+- ADMINISTRATOR_PASS05:47:45: exactly one private modern-Hash fictional admin,
+  ID1/login stage16c-fictional-admin, enabled, role NULL. Created through scoped
+  setup INSERT only, no public provisioning/recovery or role records.
+- NATIVE_PASS05:59:07: **one sequential MariaDB-backed test /177 assertions**,
+  exit0/one passed/no errors/stderr0. Two ordinary fictional registrations;
+  normalized customer-only fixed fields/modern hashes; pending/verified-active
+  status; signed verification ownership/expiry/tampering/idempotency; guard isolation;
+  session rotation/logout; hashed native reset tokens and invalid/foreign/expired/
+  reused denial; successful reset/old-password rejection; suspended denial; real
+  Kernel CSRF419 and sixth unknown-login429; administrator/seller/legacy denials.
+  Native fake notifications/array mail only, no outgoing mail/provider request.
+  No parallel-reset, all-race, all-device or browser-submitted recovery claim.
+- BROWSER_PASS:29 actual Chrome cases:20 auth-form renders (five forms in English/
+  French at1366x900 and390x844),two normal locale switches,four customer/admin
+  login/guard/logout flows,one suspended login denial,opaque-origin tokenless419,
+  sixth unknown-login429 with persistent private file cache. Zero JavaScript errors
+  or successful external requests; only four login/logout POST routes allowed.
+  No browser identity creation/recovery/status writes. Contexts and owned loopback
+ 8046 server stopped; listener absence and access-log stream discard recorded.
+  No fresh guest storefront/modal, pixel comparison, computed-style or stylesheet
+  response-status acceptance is claimed; Frontend independently confirmed the
+ 246-file UI baseline unchanged and reviewed normal form selectors/localization.
+- FINAL_PASS: qualified fresh READ ONLY inspection matches protected
+  samassmarketdb and retained samass_stage16_auth_test full schema/typed-record/
+  count/counter/ledger/object snapshots against preflight. Development metadata,
+  ledger and all unchanged table snapshots equal accepted schema. Exactly two
+  fictional clients remain: ID1 stage16c-primary@example.test, verified/suspended;
+  ID2 stage16c-secondary@example.test, verified/active. Both profil Client/roles1,
+  other legacy authority fields NULL; next clientID3. One enabled fictional admin
+  remains, next userID2; role0/reset tokens0. Original seven storefront rows and
+  ledger nextID19 preserved. Runtime grants, setup isolation, global SQL mode and
+  logging unchanged. No cleanup, destructive restoration or protected/test writes.
+
+### Honest failures and bounded source corrections
+
+The first native child exited255 with no output/receipt because a test helper
+named status() collided with PHPUnit12's final TestCase::status(). Security and
+QA independently reproduced E_COMPILE_ERROR64 using only autoload/class require:
+PHPUnit failed while constructing its suite, before any test instance/application/
+PDO/SQL. The private native bootstrap only constructed the inert profile.
+Original test source SHA2565da2fecb05513e9986a197ff18d493b263d32a14aad4516f0058519eefe0333e,
+intent/child/stop and diagnosis remain retained. Exact helper+18-call rename to
+assertHttpStatus and a pure inheritance-loading regression passed. Security/QA
+accepted the hash-bound correction; ONE separately named corrected attempt was
+the first SQL-eligible native run and passed177 assertions. No actual database
+failure was retried, no migration replay or failed-state cleanup occurred.
+An initial browser launcher invocation in PowerShell7 refused at its Desktop-only
+guard before context/credentials/intents/server/SQL. Explicit Windows PowerShell5.1
+invocation of unchanged source then completed the actual29-case run.
+
+Updated Stage16CSource **144 tests /1,277 assertions PASS** includes that new
+autoload regression (1/3 independently at QA). Final source-only repeats passed:
+Stage16CSource144/1,277, Stage16Pure175/2,043 and Stage15Pure924/8,093
+(1,243 tests/11,413 assertions total, distinct from native1/177). Three new PHP
+files pass lint and both Stage16C XML files pass PHPUnit XSD validation. All79
+original runtime files and79 private preservation copies match their initial
+hashes; .env is unchanged, cached config absent and8045/8046 have no listeners.
+Security and QA independently accepted actual execution receipts; Security also
+verified347 private paths for owner/ACL/reparse safety. Final exact staged-source
+and publication checks remain mandatory. PHP8.4.27/Laravel13.38.0/PHPUnit12.5.40.
+Final independent Frontend review rehashed all246 UI files with zero mismatches,
+reviewed actual29 browser receipts/source and verified no resources/public/routes
+changes or listeners. Security accepted the exact ten-file prepublication diff;
+QA's stale historical no-SQL wording in the handoff was corrected to distinguish
+earlier source closures from this actual integration. Neither review replayed SQL.
+No Composer dependencies or main application controllers/routes/models/views/
+translations/assets/migrations/settings changed. All permanent defaults and .env/
+original APP_KEY remain unchanged; authentication is enabled only in approved
+private native/browser processes, now stopped.
+
+### Scope, publication and exact next milestone
+
+Current intended closeout is ten files: five updated docs (State, Roadmap,
+Authentication Assessment, Stage16C Plan, ChatGPT Handoff), modified
+`phpunit.stage16c.xml`, and four new files:
+`phpunit.stage16c-native.xml`, `tests/stage16c-native-bootstrap.php`,
+`tests/Feature/Stage16DevelopmentNativeTest.php`,
+`tests/Unit/Stage16DevelopmentNativeSourceTest.php`. Private operators/receipts,
+vault, archive, sessions, caches and failure evidence stay outside Git. Native
+test bootstrap remains bound to the consumed execution context; do not repin or
+replay it after publication. Pure/source checks remain the safe regression route.
+
+**Stage16C PASS for bounded process-only fictional development integration.**
+This is not permanent authentication enablement or production acceptance; Stage16
+overall retains real-identity/operational gates. The owner-approved development
+policies were implemented/verified: no MD5 fallback/import, maintained Hash, one
+controlled fictional admin, no public administrator recovery, client verification/
+status enforcement, seller elevation denied and private fake delivery. These do
+not need reapproval for this completed run. Historical identity transition,
+trusted real administrator recovery, real delivery/privacy operations and full
+seller/business/financial policies remain separately scoped decisions.
+
+**Exact next milestone:** separately scope/approve Stage17 roles, authorization
+and record-ownership policies and isolated acceptance. No Stage17 code was begun.
+A persistent local .env/runtime switch is an optional separate owner-approved
+operation, not implied by this PASS. Do not recreate accounts/fixtures or replay
+the consumed migrations; use fresh approved read-only reconciliation first.
+Real mail/payments, production, seller enablement and destructive recovery remain
+unapproved. Commit/push only the independently accepted closeout files through
+normal private-main publication; record actual commit/remote equality afterward.
+
+## Historical Stage16C source readiness / execution approval gate (2026-10-25 UTC)
 
 Canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main` at
 `b059ded11fbb74506d757d8bc91b6d400d2e13c6`. **Permanent handoff publication PASS:**
