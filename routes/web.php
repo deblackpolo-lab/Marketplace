@@ -70,15 +70,12 @@ Route::group([
 
         Route::get('/compte/tableau-de-bord','AuthentificationController@moncompte2')->name('tableau-de-bord');
 
-        Route::get('/client_commande','AuthentificationController@clt_cmde')->name('client_commande');
 
         Route::get('/paiement_commande_client','AuthentificationController@clt_paie')->name('paiement_commande_client');
 
-        Route::get('/detail_commande_client/{id}','AuthentificationController@detclt')->name('detail_commande_client');
 
         Route::get('/facturation_commande/{id}','AuthentificationController@faccmde')->name('facturation_commande');
 
-        Route::get('/detail_compte','AuthentificationController@detcpte')->name('detail_compte');
 
         Route::post('/savePost','AuthentificationController@somptesave')->name('savePost');
 

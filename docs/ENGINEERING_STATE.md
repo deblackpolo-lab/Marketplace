@@ -2,7 +2,165 @@
 
 Last Updated: 2026-10-25 (UTC)
 
-## Current Stage16C controlled development integration: PASS (2026-10-25 UTC)
+## Current Stage17 authorization foundation: source/mock PASS; overall PARTIAL (2026-10-25 UTC)
+
+Owner request `eec809d1-da74-49d1-9c23-64f57b345fa2` approved the bounded Stage17
+authorization audit/implementation, source/mock fallback when native isolation
+cannot be established, independent reviews and an accepted scoped source checkpoint.
+Canonical Marketplace/main began clean at published Stage16C closeout
+`e7374c5a0749ed2e8583332f4bfce16ea009ddf6`; actual Git supersedes the earlier
+dcd6d006/prepublication cutoffs retained below. No prior work was discarded.
+Actual configured Backend, Database, Security, QA, Frontend and Documentation
+specialists participated, maximum three concurrently and no descendants.
+
+**Source/mock foundation PASS; full operational Stage17 remains PARTIAL.** Native
+database/runtime authorization acceptance is pending. No persistent authentication,
+seller approval or business administrator capability was enabled. The explicit
+source/mock fallback supports this reviewed source checkpoint, not a claim that
+native prerequisites or every production-roadmap acceptance criterion passed.
+Final publication is verified using the containing commit and actual remote main;
+do not invent this document's own future hash or repeat consumed Stage16 operations.
+
+### Complete authorization surface and implemented rules
+
+The [complete matrix](STAGE17_AUTHORIZATION_MATRIX.md) enumerates121 application
+declarations (96 legacy web,24 auth/owned-record,one API), plus three installed
+Ignition package routes:124 actual routes. Nine legacy public declarations and
+24 proof/session/owned-record declarations retain their explicit contracts;88
+application declarations and all three package diagnostic routes deny. GET/HEAD
+and locale variants are distinguished from source declaration counts.
+
+- Native ClientPolicy/OrderPolicy require actual verified-active clients, raw
+  canonical positive signed-INT IDs and exact ownership; all business mutations
+  deny. The new guarded Order read model maps `commande`, without a schema change.
+- `/detail_compte` obtains only the client guard identity; submitted IDs cannot
+  select another profile. `/client_commande` scopes `commande.client_id` before
+  hydration. `/detail_commande_client/{id}` validates the route ID, loads only the
+  owned parent, then scopes lines by BOTH order and customer before product reads.
+  Foreign/missing orders404 before any child/layout query. Existing account/status
+  controllers now use explicit `Gate::forUser` self-read authorization.
+- Order-detail Blade now consumes the scoped total/product projection; its old
+  unscoped line-total query is removed. Empty orders and missing products render
+  safely. Current product prices/labels preserve the legacy display, not immutable
+  invoice/currency/payment correctness. Profile writes, invoices and payment links
+  remain server-denied even where existing controls remain visible.
+- An action/method boundary applies in web/API groups and through native Laravel
+  `RouteMatched` before EVERY matched route pipeline, including package/cache/
+  ungrouped routes. Native effective middleware resolution includes exclusions:
+  missing session/CSRF/foundation/guard/status/signature/named throttles deny known
+  aliases too. Explicit middleware disabling denies. No vendor/custom-router edit.
+- The source tests caught three Ignition routes outside web/API groups; the native
+  matched-event correction closes this actual route coverage gap. Their diagnostic
+  handlers were not executed. No unsafe diagnostic operation was used as a test.
+- Public detail/modal/vendor product queries now require existing `Publié` status,
+  canonical route IDs and fixed English/French columns. Home bestseller counters
+  may resolve only published product IDs. Public vendor-name display requires an
+  existing Vendeur label; this is DISPLAY eligibility, never seller authority.
+  `seller` remains the unchanged sales-counter table; no owner-column equivalence.
+- Enabled administrators may see only their own status. Nine named business Gates
+  explicitly deny every actor; there is no blanket admin bypass, role seed or
+  inferred `user.role`/`client.roles` mapping. Legacy `Permission::can` always denies
+  without queries, including missing/inconsistent/matching rows. The still-disabled
+  application's broadcast channel callback also always denies coercive ID matches.
+- All administrator management, permissions, seller activation, product mutation,
+  uploads/private-file access routes, cart/order writes, financial callbacks/status/
+  finalization, sensitive legacy JSON, `/api/user`, cache and package diagnostics
+  remain denied. Unknown matched actions/methods deny. Static web-server file
+  exposure is outside this route fence; no historic upload content was inspected.
+
+### Actual tests, independent review and preservation limits
+
+PHP8.4.27/Laravel13.38.0/PHPUnit12.5.40. Coordinator Stage17Source
+**95 tests/1,323 assertions PASS**; QA's initial94/1,303 PASS preceded additional
+coordinator coverage for exact124 routes, CSRF/session/legacy-purge exclusions and
+known unsafe web/API aliases. QA independently repeated final95/1,323 PASS
+(exit0,23.198seconds); no remaining critical source coverage gap was found.
+The suite exercises native Gates/policies and query compilation with synthetic
+rows; no native SQL/PDO. Every actual route/method traverses Laravel's matched-event
+boundary; this is not an HTTP submission to all124 routes. Selected normal Kernel
+requests prove own/foreign/malformed/profile/query-ID handling, guard/status/
+foundation denials and21 sensitive aliases, including the actual Ignition paths.
+Six English/French home/catalog/detail renders check cards, image fallbacks and
+locale links. No browser, screenshot, computed-CSS, physical-device, modal or
+native database acceptance is claimed.
+
+Safe existing regressions PASS: Stage15Pure924/8,093, Stage16Pure175/2,043 and
+Stage16CSource144/1,277. Across all four safe suites:1,338 tests/12,736 assertions.
+All21 changed/new PHP files pass PHP8.4 lint; Stage17 XML passes PHPUnit XSD.
+Sensitive-shape, relative-document-link and tracked-whitespace checks pass.
+Full native/stock scaffold suites were not run: their old
+consumed checkpoint gates and database-changing fixture setup are not a safe
+Stage17 execution profile. Initial Stage17 failures included the genuine Ignition
+coverage gap and synthetic fixture issues (DB alias, Schema facade pre-PDO denial,
+view errors and subquery matching); corrected within scope, no native SQL failure.
+
+Frontend independently compared all246 baseline UI files:245 byte-identical,
+including all150 public files. Only private order-detail Blade changed; everything
+outside its single PHP data block remains identical after line-ending/EOF
+normalization. No layout/classes/navigation/styles/localization redesign. Source
+and mock HTML preservation are distinct from fresh browser/pixel evidence.
+
+Private evidence root:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage17-20261025T112657Z-adb625e8`.
+Initial tracked/.env hashes and79 original runtime files were privately preserved
+with restricted ACLs. `preservation-verification.json` records actual final PASS:
+79 originals/79 copies match, all unmodified baseline files and .env match,
+245/246 UI/all150 public files match, cached config absent and8045/8046 listeners
+absent;93 private paths passed ACL/owner/reparse checks. Source test processes
+completed; no HTTP server/browser was started. No native PDO/SQL, database provisioning, schema,
+record, account/grant, real notification/payment or production operation occurred.
+Database preservation here rests on no database execution plus immutable test
+connection denial; Stage16C fingerprints remain historical, not fresh Stage17 SQL
+before/after verification. `.env`, default flags, dependencies, migrations, old
+runners, scoped credentials and private development data stay unchanged.
+
+### Native gap, exact next Stage17 task and denied business decisions
+
+Database and Security independently found the required native prerequisite
+unestablished: there is no fresh verified recoverable auth-test baseline, and
+rollback does not restore MariaDB AUTO_INCREMENT counters. Existing order tables
+are empty; negative fixture IDs cannot prove canonical-positive successful reads.
+The old native harness must not be repinned/replayed. The dev_v2 snapshot is the
+wrong target, and historical fingerprints alone are not recovery data.
+Additionally `samass_dev_v2_app` deliberately lacks SELECT on `commande` and
+`ligne_commande`; these source reads are NOT operationally accepted under that
+credential, and this mission grants no privilege widening or persistent enablement.
+
+**Exact next task:** prepare and obtain owner approval for a bounded Stage17 native
+acceptance/integration plan: independently recoverable `samass_stage16_auth_test`
+baseline, canonical-positive fixture/counter disposition, actual scoped account/
+strict-session/configuration isolation and verified transaction cleanup. Separately
+review exact runtime order-read privileges/profile contracts if local integration
+is desired; do not execute grants, restore, migrations or dev_v2 writes by inference.
+Keep full Stage17 pending until native/runtime evidence is accepted. Stage18 seller
+onboarding remains the next numbered roadmap stage, unstarted and separately gated.
+
+Unresolved seller approval/product `fou_id` versus `client_id`, administrator
+capability assignment, `offre` deletion, invoice/order/payment/financial semantics,
+private upload lifecycle and real identity/delivery/production decisions remain
+explicitly denied. No permissions were invented to turn a test green.
+
+### Exact Stage17 checkpoint file inventory
+
+Application: `app/Http/Controllers/Auth/AdminSessionController.php`,
+`app/Http/Controllers/Auth/ClientSessionController.php`,
+`app/Http/Controllers/Auth/ClientRecordController.php`,
+`app/Http/Controllers/AuthentificationController.php`,
+`app/Http/Controllers/ProduitController.php`,
+`app/Http/Middleware/EnforceMarketplaceRouteBoundary.php`, `app/Http/Kernel.php`,
+`app/Models/Order.php`, `app/Models/Permission.php`,
+`app/Policies/ClientPolicy.php`, `app/Policies/OrderPolicy.php`,
+`app/Providers/AuthServiceProvider.php`, `app/Providers/RouteServiceProvider.php`.
+Routes/UI: `routes/auth.php`, `routes/web.php`, `routes/channels.php`,
+`resources/views/commande_details_client.blade.php`.
+Tests/config: `phpunit.stage17.xml`, `tests/stage17-bootstrap.php`,
+`tests/Support/Stage16AuthFixtures.php`, `tests/Support/Stage17AuthorizationFixtures.php`,
+`tests/Unit/Stage17AuthorizationTest.php`, `tests/Feature/Stage17AuthorizationBoundaryTest.php`.
+Documentation: this State, `docs/PRODUCTION_ROADMAP.md`,
+`docs/CHATGPT_PROJECT_HANDOFF.md`, `docs/STAGE17_AUTHORIZATION_MATRIX.md`.
+Total27 intended files; no .env/.codex/vendor/dependency/runtime/evidence inclusion.
+
+## Historical Stage16C controlled development integration: PASS (2026-10-25 UTC)
 
 Owner request14c8512f-452e-4164-be8b-a81bd50a60d8 authorized this exact local
 integration, its reviewed preparation checkpoint and an accepted final source/docs

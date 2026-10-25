@@ -104,26 +104,9 @@
 
 										$lang = app()->getLocale();
 
-										$prod = DB::table('produit')
-											->select(
-												'id',
-												DB::raw("designation_$lang as designation"),
-												DB::raw("description_$lang as description"),
-												'image_produit',
-												'categorie_id',
-												'prix',
-												'etat_pub',
-												'etat_dispo'
-											)
-											->where('id',$detas->produit_id)
-
-											->first();
-
-										    $desi = $prod->designation;
-
-											$pp = $prod->prix;
-
-                                   $tot = DB::table('ligne_commande')->where('commande_id', $idcmde)->get()->sum('somligne');
+										$prod = $productsById->get($detas->produit_id);
+										$desi = $prod?->designation ?? '';
+										$pp = $prod?->prix ?? '';
 
 							    @endphp
 

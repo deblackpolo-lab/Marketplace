@@ -30,7 +30,12 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // Package/cached routes may sit outside web/api groups. Check every matched
+        // action before its middleware or controller can run, including diagnostics.
+        $this->app['router']->matched(function (\Illuminate\Routing\Events\RouteMatched $event): void {
+            $this->app->make(\App\Http\Middleware\EnforceMarketplaceRouteBoundary::class)
+                ->handle($event->request, static fn () => null);
+        });
 
         parent::boot();
     }

@@ -13,6 +13,10 @@ class Kernel extends HttpKernel
             \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
             \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
         );
+        $this->addToMiddlewarePriorityBefore(
+            \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
+            \App\Http\Middleware\EnforceMarketplaceRouteBoundary::class,
+        );
     }
 
     /**
@@ -47,10 +51,12 @@ class Kernel extends HttpKernel
             // \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
+            \App\Http\Middleware\EnforceMarketplaceRouteBoundary::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
 
         'api' => [
+            \App\Http\Middleware\EnforceMarketplaceRouteBoundary::class,
             'throttle:60,1',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],

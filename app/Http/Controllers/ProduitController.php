@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Policies\ClientPolicy;
 
 use DB;
 
@@ -20,7 +21,10 @@ class ProduitController extends Controller
 
   public function show($id)
 {
+    $id = ClientPolicy::identifier($id);
+    abort_if($id === null, 404);
     $lang = app()->getLocale(); // fr, en, etc.
+    abort_unless(in_array($lang, ['en', 'fr'], true), 404);
 
     $produit = DB::table('produit')
         ->select(
@@ -34,6 +38,7 @@ class ProduitController extends Controller
             'etat_dispo'
         )
         ->where('id', $id)
+        ->where('etat_pub', 'Publié')
         ->first();
 
     if (!$produit) {
@@ -211,9 +216,11 @@ public function enregistrerphoto(Request $request, $id)
 
 public function VoirSuppression($id)
 {
-    abort_if(!ctype_digit((string) $id) || (int) $id < 1, 404);
+    $id = ClientPolicy::identifier($id);
+    abort_if($id === null, 404);
 
     $lang = app()->getLocale();
+    abort_unless(in_array($lang, ['en', 'fr'], true), 404);
 
     $produ = DB::table('produit')
         ->select(
@@ -227,6 +234,7 @@ public function VoirSuppression($id)
             'etat_dispo'
         )
         ->where('id', $id)
+        ->where('etat_pub', 'Publié')
         ->first();
 
     abort_if(!$produ, 404);
@@ -557,10 +565,14 @@ public function VoirSuppression($id)
 
     function bouti3($id)
     {
+        $id = ClientPolicy::identifier($id);
+        abort_if($id === null, 404);
 
 		$lang = app()->getLocale();
+        abort_unless(in_array($lang, ['en', 'fr'], true), 404);
 
-		$id = request('id');
+        // A public seller label permits catalogue display only, never seller authority.
+        abort_unless(DB::table('client')->where('id', $id)->where('profil', 'Vendeur')->exists(), 404);
 
 		$bou = DB::table('client')->where('profil','Vendeur')->orderBy('nom')->get();
 
@@ -578,6 +590,7 @@ public function VoirSuppression($id)
                 'etat_dispo'
             )
 			->where('fou_id', $id)
+			->where('etat_pub', 'Publié')
 			->paginate(9);
 
 

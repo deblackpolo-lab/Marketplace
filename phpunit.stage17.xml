@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage17-bootstrap.php" cacheResult="false"
+         failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Stage17Source">
+            <file>tests/Unit/Stage17AuthorizationTest.php</file>
+            <file>tests/Feature/Stage17AuthorizationBoundaryTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

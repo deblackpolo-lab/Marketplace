@@ -1,0 +1,90 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Router;
+
+/** Unreviewed HTTP actions never inherit access from a session or route location. */
+final class EnforceMarketplaceRouteBoundary
+{
+    public function __construct(private readonly Router $router) {}
+
+    public const AUTH_ACTIONS = [
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@create' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@store' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@destroy' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@account' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\AdminSessionController@create' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\AdminSessionController@store' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\AdminSessionController@destroy' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\AdminSessionController@account' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\RegisteredClientController@create' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\RegisteredClientController@store' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\PasswordResetLinkController@create' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\PasswordResetLinkController@store' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\NewPasswordController@create' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\NewPasswordController@store' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\EmailVerificationController@notice' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\EmailVerificationController@send' => ['POST'],
+        'App\\Http\\Controllers\\Auth\\EmailVerificationController@verify' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\ClientRecordController@profile' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\ClientRecordController@orders' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\ClientRecordController@order' => ['GET', 'HEAD'],
+    ];
+
+    public function handle(Request $request, Closure $next): mixed
+    {
+        abort_if(app()->bound('middleware.disable') && app('middleware.disable') === true,
+            403, __('authstage16.unavailable'));
+        $action = $request->route()?->getActionName();
+        $methods = DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action] ?? self::AUTH_ACTIONS[$action] ?? [];
+        abort_unless(in_array($request->method(), $methods, true), 403, __('authstage16.unavailable'));
+
+        // Resolve aliases/groups AND exclusions, exactly as the native router will.
+        // A known controller re-registered without its protections must also deny.
+        $effective = $this->router->gatherRouteMiddleware($request->route());
+        $required = [\Illuminate\Session\Middleware\StartSession::class,
+            VerifyCsrfToken::class, ForgetLegacyAuthentication::class];
+        if (isset(DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action])) {
+            $required[] = DenyLegacyBusinessAccess::class;
+        } else {
+            $required[] = AuthenticationResponseHeaders::class;
+            if (!str_ends_with($action, '@create')) {
+                $required[] = EnsureAuthenticationFoundationAvailable::class;
+            }
+            if (str_starts_with($action, 'App\\Http\\Controllers\\Auth\\ClientRecordController@')
+                || $action === 'App\\Http\\Controllers\\Auth\\ClientSessionController@account') {
+                array_push($required, Authenticate::class.':client',
+                    \Illuminate\Session\Middleware\AuthenticateSession::class, EnsureClientAccountActive::class);
+            } elseif ($action === 'App\\Http\\Controllers\\Auth\\AdminSessionController@account') {
+                array_push($required, Authenticate::class.':admin',
+                    \Illuminate\Session\Middleware\AuthenticateSession::class, EnsureAdministratorActive::class);
+            } elseif (str_starts_with($action, 'App\\Http\\Controllers\\Auth\\EmailVerificationController@')) {
+                array_push($required, Authenticate::class.':client',
+                    \Illuminate\Session\Middleware\AuthenticateSession::class, EnsureClientVerificationEligible::class);
+                if (str_ends_with($action, '@verify')) {
+                    $required[] = \Illuminate\Routing\Middleware\ValidateSignature::class;
+                }
+            }
+            $throttle = [
+                'App\\Http\\Controllers\\Auth\\ClientSessionController@store' => 'auth.client-login',
+                'App\\Http\\Controllers\\Auth\\AdminSessionController@store' => 'auth.admin-login',
+                'App\\Http\\Controllers\\Auth\\RegisteredClientController@store' => 'auth.register',
+                'App\\Http\\Controllers\\Auth\\PasswordResetLinkController@store' => 'auth.recovery',
+                'App\\Http\\Controllers\\Auth\\NewPasswordController@store' => 'auth.reset',
+                'App\\Http\\Controllers\\Auth\\EmailVerificationController@send' => 'auth.verify',
+                'App\\Http\\Controllers\\Auth\\EmailVerificationController@verify' => 'auth.verify',
+            ][$action] ?? null;
+            if ($throttle !== null) {
+                $required[] = \Illuminate\Routing\Middleware\ThrottleRequests::class.':'.$throttle;
+            }
+        }
+        abort_unless(array_diff($required, $effective) === [], 403, __('authstage16.unavailable'));
+
+        return $next($request);
+    }
+}

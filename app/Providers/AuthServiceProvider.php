@@ -20,7 +20,8 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        // 'App\Model' => 'App\Policies\ModelPolicy',
+        \App\Models\Client::class => \App\Policies\ClientPolicy::class,
+        \App\Models\Order::class => \App\Policies\OrderPolicy::class,
     ];
 
     public function register()
@@ -43,6 +44,20 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+
+        Gate::define('view-own-administrator-status', static fn ($actor): bool =>
+            $actor instanceof \App\Models\Administrator && $actor->isEnabled()
+            && \App\Policies\ClientPolicy::identifier($actor->getAttributes()['id'] ?? null) !== null
+        );
+        // Legacy role IDs/labels do not establish any administrator business capability.
+        // These operations stay closed until their authority and lifecycle are approved.
+        foreach (['manage-marketplace-products', 'manage-marketplace-categories',
+            'manage-marketplace-information', 'manage-marketplace-customers',
+            'manage-marketplace-orders', 'manage-marketplace-transactions',
+            'manage-marketplace-permissions', 'activate-marketplace-sellers',
+            'manage-marketplace-uploads'] as $ability) {
+            Gate::define($ability, static fn ($actor): bool => false);
+        }
 
         // Notification secrets must use the configured application root, never the incoming Host.
         ResetPassword::createUrlUsing(static fn ($client, string $token): string => self::notificationUrls()->route(

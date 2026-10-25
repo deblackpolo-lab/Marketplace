@@ -4,7 +4,38 @@ Last Updated: 2026-10-25 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage16C controlled development integration PASS (2026-10-25 UTC)
+## Current Stage17 source/mock authorization foundation PASS; overall PARTIAL (2026-10-25 UTC)
+
+- Canonical main began clean at published Stage16C closeout
+  `e7374c5a0749ed2e8583332f4bfce16ea009ddf6`; older pending-publication wording
+  below is historical. Configured Backend/Database/Security/QA/Frontend/Docs worked
+  in bounded waves, maximum3 concurrent/no descendants.
+- Complete [authorization matrix](STAGE17_AUTHORIZATION_MATRIX.md):121 app
+  declarations plus3 actual Ignition routes. Native matched-event and web/API
+  action/method denial require effective middleware protections, including native
+  exclusions. Unknown, diagnostic and incorrectly protected aliases deny.
+- Native Client/Order policies and guard-derived profile/list/detail reads enforce
+  canonical IDs/owned parents/dual-owner lines; scoped totals replace Blade's
+  unscoped query. Explicit admin self-status grants no business capability; nine
+  business Gates, legacy permission lookup and disabled broadcast channel deny.
+- Published-product detail/modal/vendor and bestseller eligibility close public
+  disclosure paths. Seller sales counters and ambiguous product ownership remain
+  unchanged; management/uploads/cart/financial/invoice/offre deletion stay denied.
+- Stage17 source/mock95/1,323 PASS; safe regressions924/8,093+175/2,043+144/1,277
+  PASS. Actual route-event coverage and selected Kernel/mock requests are distinct
+  from native SQL/browser acceptance. Frontend245/246 UI files identical, all150
+  public files unchanged; only data block in private order view differs, markupsame.
+- **Overall Stage17 remains PARTIAL:** native recoverable test baseline/canonical
+  fixture counter cleanup not established; dev_v2 runtime has no order/line SELECT.
+  Owner explicitly permits source/mock fallback; accepted source checkpoint does
+  not certify native/production integration or imply a privilege grant.
+- **Exact next task:** separately scope/approve Stage17 native acceptance baseline,
+  positive fixture/counter disposition, scoped isolation/rollback verification and
+  any runtime read-privilege/profile integration. No persistent enablement/SQL,
+  Stage18 onboarding or production operation follows automatically. Detailed
+  source/test/preservation/publication evidence is in State and portable Handoff.
+
+## Historical Stage16C controlled development integration PASS (2026-10-25 UTC)
 
 - Reviewed sixteen-file preparation published normally as
   `dcd6d006b8d1b8c507dae1044c10496730e465f8`, matching remote main;2,505 insertions/
@@ -1019,10 +1050,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 17: Roles, authorization, and ownership
 
 - Objective: Roles, authorization, and ownership.
-- Status: Planned; critical blocker.
+- Status: Source/mock foundation PASS,2026-10-25; overall PARTIAL pending native/runtime acceptance. No persistent enablement.
 - Acceptance criteria: Deny-by-default policies/middleware for roles, record ownership and all mutations; anonymous/unpublished access tests; retain legitimate admin access.
-- Dependencies/blockers: Stage 16 identity model and Stage 15 ownership decisions.
-- Verification/commit reference: Legacy guards incomplete; no stage acceptance tests.
+- Dependencies/blockers: Recoverable isolated auth-test baseline, canonical-positive fixture/counter disposition and native acceptance; separately approved runtime order/line read privileges. Administrator/seller/product/financial decisions remain denied.
+- Verification/commit reference: Starting main/e7374c5;27-file source/test/docs checkpoint follows independent acceptance and actual Git verification. Stage17Source95/1,323 plus Stage15/16 safe regressions PASS; complete124-route matrix/selected Kernel/mock evidence, UI preservation. No native SQL/browser certification.
 
 ## Stage 18: Seller registration and dashboard
 
@@ -1130,14 +1161,14 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Stage16C bounded process-only development integration is PASS; Stage16 overall
-retains real-identity/operational and production gates. The consumed workflow,
-backup and exact native results are recorded in STAGE16C_DEVELOPMENT_AUTH_PLAN.md.
-The exact next candidate requiring separate scope/approval is Stage17 roles,
-authorization and record-ownership policies/implementation with isolated tests.
-No Stage17/18 implementation follows automatically. Persistent development .env
-switching remains an optional separate operation. Preserve original/test databases,
-new dev_v2 schema/fictional fixtures, scoped accounts, old runners and all evidence.
-Do not replay initialization/provisioning/migrations/fixtures. Foundation and
-notifications stay persistently OFF. Real mail/payment, production and destructive
-cleanup/restoration remain excluded; offre/dependent deletion remain deferred.
+Stage17 source/mock authorization foundation is PASS; overall Stage17 is PARTIAL.
+The exact next candidate is a separately scoped Stage17 native acceptance and
+runtime-integration plan with verified recoverable auth-test baseline, approved
+canonical-positive fixtures/counter disposition, exact scoped isolation/rollback
+checks and any proposed runtime order-read privileges. No grants or SQL follow
+from this source checkpoint. Stage18 is the next numbered stage and remains
+unstarted/separately gated. Preserve original/test/dev_v2 databases, fixtures,
+scoped accounts, old runners and all historical evidence. Do not replay consumed
+initialization/provisioning/migrations. Persistent foundation/notifications remain
+OFF; real mail/payment, production, destructive recovery and offre deletion remain
+excluded. Existing Stage16C execution evidence remains historical and bounded.

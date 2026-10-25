@@ -386,7 +386,10 @@ class AuthentificationController extends Controller
             ->get();
 
 
-        $best = DB::table('seller')->where('qte_vendu', '>=', 1)->get();
+        // The legacy counter remains a counter; public cards may resolve only published products.
+        $best = DB::table('seller')->where('qte_vendu', '>=', 1)
+            ->whereIn('produit_id', DB::table('produit')->select('id')->where('etat_pub', 'Publié'))
+            ->get();
 
         $fou = DB::table('client')->where('profil', 'Vendeur')->get();
 

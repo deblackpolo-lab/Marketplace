@@ -82,6 +82,9 @@ final class Stage16AuthFixtures
         $this->app = new Stage16Container;
         Container::setInstance($this->app);
         $this->app->instance('app', $this->app);
+        // Providers now register native authorization policies; this resolver has no user or SQL.
+        $this->app->instance(\Illuminate\Contracts\Auth\Access\Gate::class,
+            new \Illuminate\Auth\Access\Gate($this->app, static fn () => null));
         Facade::clearResolvedInstances();
         Facade::setFacadeApplication($this->app);
         $this->app->instance('config', new Configuration([

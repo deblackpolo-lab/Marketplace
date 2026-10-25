@@ -11,7 +11,81 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current checkpoint and next task
+## Current Stage17 source/mock checkpoint and next task
+
+Published starting checkpoint is **`e7374c5a0749ed2e8583332f4bfce16ea009ddf6`**,
+the accepted Stage16C closeout on canonical `main`, clean when Stage17 began.
+It supersedes the dcd6d006/pending-publication cutoffs preserved in the historical
+sections below. This Stage17 source/test/documentation record belongs to the
+owner-authorized bounded source/mock checkpoint; inspect actual `git log`,
+`git status` and remote `refs/heads/main` for its containing revision/publication.
+Do not invent this document's future commit hash or infer a fresh database run.
+
+**Stage17 source/mock authorization foundation PASS; overall Stage17 PARTIAL.**
+Configured Backend, Database, Security, QA, Frontend and Documentation participated,
+maximum three concurrent specialists/no descendants. No critical source coverage
+gap remains after independent review; native database/runtime acceptance is still
+pending. Owner section6 explicitly permits this source/mock fallback; its reviewed
+source checkpoint does not mark operational Stage17 complete or authorize Stage18.
+
+Read the [complete authorization matrix](STAGE17_AUTHORIZATION_MATRIX.md) and
+current [State](ENGINEERING_STATE.md) before opening a legacy action. It covers121
+application declarations plus3 package diagnostics (124 actual routes), separate
+client/admin guards, native policies/Gates, effective middleware contracts and
+default denial through the native matched-route event, including package routes.
+Only confirmed owned profile/order reads are opened behind foundation/guard/
+session/status checks; route/query IDs cannot select another customer. Order
+children require both parent and customer predicates, and private totals derive
+from the same scoped records. Unknown/incorrectly protected routes and all admin
+business, seller, product mutation, upload, financial, invoice, permission and
+diagnostic operations remain denied. Legacy permission/channel lookups grant none.
+
+Public product detail/modal/vendor and bestseller reads now require publication;
+public vendor display uses an existing vendor label, without granting seller
+authority. Neither product owner column is equated with the other. Existing
+seller counters and all database schemas/records/credentials remain untouched.
+
+Verified source/mock acceptance: **95 tests/1,323 assertions PASS**, independently
+repeated by QA; safe existing924/8,093 +175/2,043 +144/1,277 regressions PASS.
+Every actual route/method is checked through native event dispatch; selected real
+Kernel requests use synthetic query rows with native PDO denied. Six bilingual
+home/catalog/detail renders check public HTML/cards/image fallbacks/locale links.
+This is not an HTTP visit to every route, native SQL, browser/pixel/computed-style
+or fresh modal acceptance. The tests exposed3 outside-group Ignition routes; the
+coordinator's native matched-event fix closes them before diagnostic execution.
+
+Frontend independently checked246 baseline UI files:245 unchanged, including all
+150 public files. Only the private order view's PHP data block changes; the rest
+of its markup is identical after line-ending/EOF normalization. Existing legacy
+profile-save, invoice/payment and dashboard controls can remain visible while
+their routes deny. No UI redesign or silent feature activation is claimed.
+
+No native PDO/SQL, database writes, grants, migration, real mail/payment, production
+access or persistent enablement occurred. .env/default flags remain unchanged;
+79 original runtime files were privately preserved before tests. Final preservation
+and publication verification are recorded with State and the private sanitized
+receipt. Native Stage16C results/fingerprints below are historical, not fresh
+Stage17 before/after SQL evidence. Never replay old native harnesses to fill this gap.
+
+**Exact next task remains Stage17 integration:** prepare an owner-reviewed minimal
+native plan establishing a recoverable isolated `samass_stage16_auth_test` baseline,
+canonical-positive fixtures/counter disposition, scoped connection/strict-mode/
+configuration isolation and verified transaction cleanup. Existing empty order
+tables and non-rollback auto-increment counters prevent silently reusing the old
+harness. The dev_v2 runtime account has no SELECT on `commande`/`ligne_commande`;
+any runtime read-grant/profile change needs separate exact review/authorization.
+Do not widen privileges, enable authentication or write dev_v2 by inference.
+Keep full Stage17 pending until native/runtime acceptance. Stage18 seller
+onboarding is the next numbered roadmap stage, unstarted and separately gated.
+Administrator capabilities, seller/product ownership, offre deletion, financial
+lifecycle/private uploads and real identity/delivery/production decisions remain
+unresolved and denied.
+
+Exact27 intended checkpoint files are inventoried in State: thirteen application,
+four routes/UI, six test/config and four documentation files. Secrets, private
+evidence, runtime, .codex, dependencies, migrations and old runners are excluded.
+
+## Historical Stage16C checkpoint and next task (superseded above)
 
 Observed published Stage16C preparation checkpoint:
 **`dcd6d006b8d1b8c507dae1044c10496730e465f8`** on canonical `main`, 2026-10-25 UTC.
@@ -426,7 +500,7 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16A | PASS for the published secure-authentication source foundation, with disabled persistent defaults. |
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
-| 17 | Planned, not implemented/accepted: roles, authorization, record ownership and mutation policies. Critical gate. |
+| 17 | Source/mock foundation PASS; overall PARTIAL. Native Gates/policies/124-route denial and scoped private reads accepted through95/1,323 source assertions; native isolation/runtime permissions pending. Next task remains Stage17 integration before Stage18. |
 | 18 | Planned, not implemented/accepted: seller registration, verified onboarding and scoped dashboard. |
 | 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
@@ -447,12 +521,11 @@ financial, production and publication operations retain their separate gates.
 
 ## Continue from another ChatGPT account
 
-The Stage16C preparation checkpoint is published at
-`dcd6d006b8d1b8c507dae1044c10496730e465f8`; it includes the earlier helpers/tests.
-This native integration/closeout delta remains uncommitted at the current cutoff;
-inspect actual Git/remote main and the coordinator's later publication receipt
-before claiming it is available on another account/device. Never transfer the
-private credential vault or raw native evidence as a substitute.
+The Stage16C final closeout is published at
+`e7374c5a0749ed2e8583332f4bfce16ea009ddf6`; Stage17 source/test/docs follow that
+baseline under the reviewed source/mock checkpoint. Inspect actual Git/remote
+main for the containing revision before claiming publication on another device.
+Never transfer the private credential vault or raw native evidence as a substitute.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and
    select or clone its current `main`. Keep `marketsamassgroup` as a preserved
@@ -483,11 +556,12 @@ private credential vault or raw native evidence as a substitute.
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The smallest next owner action is separate Stage17 approval naming its bounded
-roles, authorization and record-ownership policies/files/tests. Stage16C's bounded
-integration is accepted; its migration, provisioning and fixture operations are
-consumed and must not be replayed. A missing private receipt on another machine is
-a verification limit, not authority to recreate an initialized database or account.
-Persistent development switching is optional and separately scoped. Keep ordinary
-authentication/notifications OFF, current UI locked, protected/test databases and
-historical evidence preserved, and real mail/payments/production disabled.
+The smallest next owner action is review of the bounded Stage17 native integration
+plan described above: recoverable isolated baseline, canonical fixture/counter
+disposition and any exact runtime read privileges. The source foundation passes;
+overall Stage17 remains PARTIAL. Do not skip directly to Stage18 implementation.
+Stage16C migration/provisioning/fixture approvals are consumed; missing local
+evidence does not authorize recreating an initialized database or account.
+Persistent switching stays separately scoped. Keep authentication/notifications
+OFF, UI locked, original/dev_v2/test data and historical evidence preserved, and
+real mail/payments/production disabled.

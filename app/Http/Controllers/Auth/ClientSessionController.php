@@ -10,6 +10,7 @@ use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RuntimeException;
@@ -73,6 +74,10 @@ class ClientSessionController extends Controller
 
     public function account(Request $request): View
     {
-        return view('auth.stage16.account', ['client' => $request->user('client')]);
+        $client = $request->user('client');
+        abort_unless($client instanceof Client, 403);
+        Gate::forUser($client)->authorize('view', $client);
+
+        return view('auth.stage16.account', compact('client'));
     }
 }
