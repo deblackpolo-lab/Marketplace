@@ -2,14 +2,14 @@
 
 These instructions apply to this repository and all development stages. Explicit instructions from the current human user take precedence.
 
-1. Before any development, read docs/AGENT_TEAM.md, docs/ENGINEERING_STATE.md and docs/PRODUCTION_ROADMAP.md in full. Inspect current source, branch, HEAD, staged changes, working-tree changes, and relevant tests. Never rely solely on chat history or an old stage report.
+1. Before any development, read docs/AGENT_TEAM.md, docs/ENGINEERING_STATE.md, docs/PRODUCTION_ROADMAP.md and docs/CHATGPT_PROJECT_HANDOFF.md in full. Inspect current source, branch, HEAD, staged changes, working-tree changes, and relevant tests. Never rely solely on chat history or an old stage report.
 2. Preserve useful existing Laravel/Blade features, the user's files, and data. Work on one explicitly approved development task at a time. Do not quietly expand the scope or rebuild the application.
 3. Do not run destructive database operations, migrations, imports, seeders, rollback, schema changes, or production operations without explicit authorization for the target and operation. Verify local environment, host, database, existing schema/data, and backups before authorized writes. Never use reset/fresh/refresh/wipe as a repair shortcut.
 4. Never print credentials, encryption keys, session contents, payment secrets, or real customer data. Never commit .env, credentials, database exports, customer uploads, logs, sessions, generated bootstrap manifests, compiled views, vendor, or node_modules. Ignore rules do not sanitize old history.
 5. Do not contact production databases, payment providers, real mail services, or expose a local server publicly without explicit authorization. Sandbox mode is not permission to execute a payment.
 6. Test every applicable implementation change. Use PHP 8.4 for this Laravel 13 project. Prefer targeted syntax/static checks, then approved runtime and integration tests. Distinguish passing static checks, historical evidence in another workspace, actual current-workspace runtime evidence, and untested behavior. Do not invent completion percentages or test outcomes.
 7. Preserve middleware, CSRF, authorization, TLS, Composer platform/security checks, and validation. Do not weaken protections to make code run. Existing critical authentication/payment defects must remain visible as blockers until repaired and verified.
-8. Record important architecture, schema, security, and business decisions in ENGINEERING_STATE.md. Update both ENGINEERING_STATE.md and PRODUCTION_ROADMAP.md after every development prompt that authorizes file changes. Review code and corresponding documentation together.
+8. Record important architecture, schema, security, and business decisions in ENGINEERING_STATE.md. Update ENGINEERING_STATE.md, PRODUCTION_ROADMAP.md and CHATGPT_PROJECT_HANDOFF.md after every development prompt that authorizes file changes and every completed milestone. Keep the handoff's observed Git/publication status, remaining work, evidence limits and exact next task current; inspect Git rather than inventing a document's own future commit hash. Review code and corresponding documentation together. Strictly read-only tasks remain subject to instruction 9.
 9. For strictly read-only tasks, do not change documentation or other files; propose documentation updates in the report instead.
 10. Never mark a stage complete without supporting evidence, dates, workspace context, limitations, and a commit reference where available. Unfinished or blocked work stays explicitly unfinished. The handoff must always show the last verified result and one exact next task.
 11. Commit/push only when the current user or established task authorization permits it and applicable security/review checks pass. Otherwise leave changes reviewable and request the required approval. Stage exact intended files, inspect the staged diff, scan for secrets/data, and run git diff --cached --check. Never force-push or import the legacy sensitive Git history.
@@ -45,7 +45,7 @@ business decisions, and commits/pushes not already authorized. Prepare a concret
 reviewable proposal and preservation/recovery plan before such approval requests.
 Never bypass host permissions or security controls to finish a milestone.
 
-Update engineering state and roadmap with verified results; never mark untested
+Update engineering state, roadmap and ChatGPT project handoff with verified results; never mark untested
 functionality complete. Wait for specialists to finish, clean up test processes,
 and return one consolidated milestone report. Read-only subagent tasks make no
 file changes: they return findings for the coordinator's authorized documentation
@@ -59,4 +59,4 @@ before claiming automatic role availability; see AGENT_TEAM.md for activation.
 
 ## Resuming in Codex or ChatGPT
 
-The current source and the two documents are the source of truth. A new session must be able to resume without previous chat history. Reconcile documentation with actual Git/source state, preserve unexpected work, and ask for missing facts when necessary. Read-only inspection is allowed; publication, new features, database writes, authentication/payment changes, and installations require scope-specific authorization.
+The current source, engineering state, production roadmap and ChatGPT project handoff are the source of truth. A new session or different ChatGPT account must be able to resume without previous chat history. Read the handoff, then reconcile it with actual Git/source state and the detailed records; newer verified repository facts take precedence over older supplied handoffs. Preserve unexpected work and ask for missing facts when necessary. Access to the private repository does not transfer local credentials, native test evidence, configured agent availability or operation-specific approval. Never paste private secrets or historic sensitive Git history into a handoff. Read-only inspection is allowed; publication, new features, database writes, authentication/payment changes, and installations require scope-specific authorization.

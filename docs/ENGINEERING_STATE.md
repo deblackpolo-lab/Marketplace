@@ -2,6 +2,90 @@
 
 Last Updated: 2026-10-25 (UTC)
 
+## Current Stage16B checkpoint closure / Stage16C readiness (2026-10-25 UTC)
+
+Owner goal25795372-0b7f-42f8-8874-999fae1a8e78 authorized publication of the exact
+accepted16-file Stage16B snapshot and source-only development integration planning.
+Canonical Marketplace/main was6908ab6, with precisely9modified+7new files and an
+empty index; all16 matched the accepted private final-source SHA256 manifest.
+Actual configured Backend, Security, QA and Documentation independently accepted
+the checkpoint, and Database reconciled the Stage16C plan. At most three concurrent
+specialists, no descendants. Root retained shared-file ownership and publication.
+
+**Checkpoint publication PASS:** exact16files/2,156insertions/32deletions committed
+as `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7` at03:23:06UTC, message
+`feat(auth): checkpoint Stage 16B isolated native acceptance`. Security inspected
+staged paths/blobs/normalization and secret/generated-data scope; cached whitespace
+PASS. Normal `git push origin main` exit0; fresh remote refs/heads/main equals the
+full local SHA. No force push, private evidence/runtime/credential staging or
+later preparation publication. New handoff was explicitly excluded from that16.
+GitHub connector returned404 and gh had no login; no fresh API privacy metadata
+was obtained. A direct stored-Git-credential read was rejected by automatic policy
+before execution and was not retried or bypassed. Normal Git access to the owner's
+existing private target succeeded; remote commit equality is directly verified.
+
+Fresh PHP8.4.27/PHPUnit12.5.40 checks: QA175/2,043 Stage16Pure and924/8,093
+Stage15Pure PASS; Security independently175/2,043 PASS; root repeated both suites
+after the new commit and before push, both exit0. All12 changed/new PHP lints,
+native PHPUnit XML/XSD and working/index whitespace PASS. Application UI/routes/
+dependencies/migrations/team settings were unchanged by that snapshot. Safe dotenv
+parsing confirms both auth directives absent/defaultfalse and no process override;
+no cached project configuration. No application HTTP/browser flow, database
+connection, SQL, native Feature rerun, backup, migration, fixture, .env change or
+authentication enablement occurred in this closure. Retained72/717 native and28
+cumulative browser receipts remain prior execution evidence with their limits.
+Both old-database preservation claims refer to their accepted Stage16B after
+receipt, not a newly measured database snapshot in this planning goal. The final
+source/runtime preservation receipt is02:56:13UTC;02:53:30 was preliminary.
+
+**Readiness preparation complete; execution remains unapproved.** New
+[Stage16C development plan](STAGE16C_DEVELOPMENT_AUTH_PLAN.md) specifies existing
+samassmarket_dev_v2 only, verified private16-table backup, three explicit standard
+Laravel migration paths000016–18, expected17tables/118columns/17PK/30secondary
+indexes/18ledger rows (new16–18batch2; old15 unchanged), strict actual sessions,
+source-derived runtime/backup grants, private fictional admin and process-only
+native fake-notification integration. Existing setup SELECT/INSERT/CREATE/ALTER
+suffices for these exact ALTER-based unique indexes; no INDEX/DROP widening.
+Runtime proposed SELECT on five guest tables includes seller sales counters to
+preserve the homepage, plus constrained client/user/token privileges. Proposed
+runtime11statements and backup17statements require owner approval, authoritative
+account absence and actual grant/statement verification; none executed.
+No runtime role/permission/order/payment or seller-management writes. The project
+reads CACHE_DRIVER, so file-cache persistence must be verified across requests.
+Do not copy/repoint the old hardpinned runners or Stage16B native harness.
+
+Created [portable ChatGPT handoff](CHATGPT_PROJECT_HANDOFF.md) covering purpose,
+seven roles/concurrency, all1–30stages, current Git/evidence/database/auth boundaries,
+UI preservation and cross-account continuation. AGENTS now requires handoff
+maintenance alongside State/Roadmap after authorized milestones, while preserving
+the read-only exception; README links it and corrects stale no-runtime wording.
+Historical documents remain; no older external owner handoff was provided here.
+
+Current uncommitted preparation is exactly seven docs/instruction files: modified
+AGENTS.md,README.md,docs/ENGINEERING_STATE.md,docs/PRODUCTION_ROADMAP.md,
+docs/STAGE16_AUTH_ASSESSMENT.md; new docs/CHATGPT_PROJECT_HANDOFF.md and
+docs/STAGE16C_DEVELOPMENT_AUTH_PLAN.md. Index empty. No further publication is
+authorized. Final independent Security/QA readiness review PASS; all21 relative
+Markdown links resolve and the handoff includes all1–30stages/seven roles. Database
+plan review PASS after clarifying strict actual session verification before first
+DDL/every writing reconnect and migration ledger nextID19 versus unchanged business
+counters. Fresh filesystem checks rehash79 original runtime files+79 private
+backups without mismatch, confirm .env unchanged and8045 listener absent; no fresh
+database snapshot is claimed. Source and handoff were reviewed together.
+
+**Exact next owner decision:** review/approve the plan's bounded Stage16C execution
+on existing samassmarket_dev_v2: fresh preflight, exact scoped backup/runtime
+provisioning if absent, independently verified private backup, three migrations,
+specified fictional customer/admin writes and private loopback-only fake-delivery
+integration. Approve the status/MD5/admin recovery/privacy recommendations or revise
+them. Required thin native process profile/backup checker still need preparation
+and review before future writes; no claim they are implemented. Persistent .env
+switching is excluded unless separately named. Both existing databases, retained
+test resources and unfinished runners remain preserved; authentication and
+notifications OFF. No Stage17/18, UI redesign, real mail/payment or production.
+
+## Historical Stage16B acceptance snapshot (before checkpoint publication)
+
 Current source checkpoint: canonical C:\Users\Nana Kwadwo\Documents\Marketplace,
 main/6908ab6de3d45d3865b141b1e8f80300463b2d24, normally pushed to private main.
 Stage16A is the published source-only checkpoint; Stage16B native acceptance below
@@ -2972,9 +3056,11 @@ General marketplace, bilingual English/French, Laravel/Blade preservation, Windo
 
 ## Exact next task and resuming work
 
-Current handoff,2026-10-25: Stage16B isolated native acceptance PASS; main6908ab6,
-16Stage16B files remain unstaged/uncommitted. Separately approve Stage16C
-development enablement planning as defined at the top; neither existing database
+Current handoff,2026-10-25: Stage16B acceptance and publication PASS;
+main12e15374d1ba97a49a91f64673b2fd7f1bf0aba7 matches remote. Seven closure/readiness
+docs/instruction files remain unstaged/uncommitted. Stage16C plan is prepared;
+separately approve bounded integration execution as defined at the top, not another
+planning cycle. Neither existing database
 has the auth migrations and persistent authentication/notifications stay OFF.
 Preserve the retained auth test database/account and all original data/runtime.
 No additional SQL, switch, cleanup, publication or Stage17 is authorized here.

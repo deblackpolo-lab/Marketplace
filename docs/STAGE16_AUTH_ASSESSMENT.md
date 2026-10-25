@@ -1,6 +1,28 @@
 # Stage 16: authentication source implementation and native acceptance gate
 
-## Current Stage 16B isolated native acceptance (2026-10-25 UTC)
+## Current Stage16B publication / Stage16C plan (2026-10-25 UTC)
+
+The accepted exact16-file Stage16B snapshot below was independently reviewed,
+committed as `12e15374d1ba97a49a91f64673b2fd7f1bf0aba7` and normally pushed to
+private main; local/remote SHA equality verified. Fresh postcommit pure tests
+PASS175/2,043 and924/8,093,12PHP lints/XMLXSD/whitespace PASS. Native72/717 and
+28cumulative browser cases remain the retained execution evidence, not rerun
+here. The final frozen-source preservation receipt is02:56:13UTC;02:53:30 below
+was an earlier valid preliminary observation. All16 source hashes were verified
+before publication. No SQL, migration, fixture, .env change, authentication
+enablement or application-browser acceptance was executed in this closure.
+
+[Stage16C development integration plan](STAGE16C_DEVELOPMENT_AUTH_PLAN.md) and
+[portable handoff](CHATGPT_PROJECT_HANDOFF.md) are prepared for owner review,
+uncommitted with the related seven-file instruction/docs follow-up. The current
+candidate is execution of the reviewed plan on existing samassmarket_dev_v2 only,
+after explicit target/credential/backup/three-migration/fictional-admin/private
+notification authority and policy decisions. No automatic account/grant, live
+delivery, persistent switch or Stage17 authority. Defaults remain OFF. Historical
+snapshot statements below that Stage16B must remain uncommitted are superseded
+only by this separate owner-authorized checkpoint publication.
+
+## Historical Stage16B isolated acceptance snapshot (2026-10-25 UTC)
 
 Canonical workspace: `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`;
 Stage 16A source checkpoint **`6908ab6de3d45d3865b141b1e8f80300463b2d24`**.
