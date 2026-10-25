@@ -6,6 +6,15 @@ use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
 {
+    public function __construct(\Illuminate\Contracts\Foundation\Application $app, \Illuminate\Routing\Router $router)
+    {
+        parent::__construct($app, $router);
+        $this->addToMiddlewarePriorityBefore(
+            \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
+        );
+    }
+
     /**
      * The application's global HTTP middleware stack.
      *
@@ -33,6 +42,8 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\ForgetLegacyAuthentication::class,
+            \App\Http\Middleware\AuthenticationResponseHeaders::class,
             // \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
@@ -53,6 +64,13 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $routeMiddleware = [
+        'auth.foundation' => \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
+        'auth.headers' => \App\Http\Middleware\AuthenticationResponseHeaders::class,
+        'auth.session' => \Illuminate\Session\Middleware\AuthenticateSession::class,
+        'client.active' => \App\Http\Middleware\EnsureClientAccountActive::class,
+        'client.verification' => \App\Http\Middleware\EnsureClientVerificationEligible::class,
+        'admin.active' => \App\Http\Middleware\EnsureAdministratorActive::class,
+        'legacy.blocked' => \App\Http\Middleware\DenyLegacyBusinessAccess::class,
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'bindings' => \Illuminate\Routing\Middleware\SubstituteBindings::class,

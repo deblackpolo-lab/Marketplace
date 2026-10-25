@@ -1,12 +1,63 @@
 # Samass Market production roadmap
 
-Last Updated: 2026-10-24 (UTC)
+Last Updated: 2026-10-25 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
 Stage 14A: completed private GitHub source publication. Initial fresh root commit ac1405a319bebb175cde6003d187ebea7ed591ab was pushed and remote/document contents verified; details and validation limits are recorded in ENGINEERING_STATE.md. Its clean snapshot must receive a separately authorized local bootstrap before Stage 15 writes.
 
-## Stage 15 handoff / Stage 16 readiness (2026-10-24 UTC)
+## Current Stage 16A closeout and Stage 16B gate (2026-10-25 UTC)
+
+- Canonical Marketplace/main/6e88ed6159f1ef4019961c40f4d0cb661908651d. Actual
+  Backend, Database, Frontend, Security, QA and Documentation roles, at most three
+  concurrent/no children. Initial clean baseline preserved;51 reviewable changed
+  files (15 tracked/36 new), exact inventory in ENGINEERING_STATE.md. No stage,
+  commit or push. This current section supersedes older planning-only next steps.
+- **Stage16A source acceptance PASS; native Stage16/production acceptance incomplete.**
+  Native client/admin guards on client/singular user, maintained Hash, bounded
+  customer registration, native client broker/signed verification, explicit account
+  states/admin enablement, CSRF/session lifecycle/throttles and bilingual forms.
+  Foundation/notifications default false; no .env/persistent database change.
+- Three additive migrations prepared/unexecuted: client verification/status/unique
+  email, user auth_enabled/unique login and client_password_reset_tokens. Fifteen
+  approved migrations unchanged. No records, accounts, grants, schema or SQL touched.
+- Legacy password/activation/shared-seller handlers deny directly; explicit public
+  read/search actions remain open, other legacy administrative/ownership/financial
+  routes remain denied pending their stages. Old whole-row sessions cannot become
+  authority. Existing publication/upload/payment defects remain visible blockers.
+- Root/independent QA/Security Stage16Pure PASS157/1,969; Stage15Pure PASS924/8,093;
+  PHP8.4 syntax47 files,10 Blade compile/parse,44 matching locale keys, XML schema
+  and working/index whitespace PASS. Real native components use memory/mock fixtures,
+  not SQL/database Feature tests. Host/Forwarded warm-cache URL regression and actual
+  RoutingPipeline/Handler error privacy/status/session cases included.
+- Database-disabled actual Kernel HTTP33PASS (14×200/6×503/13×403); English/French
+  desktop1366/mobile390 form DOM20PASS. Scoped button float correction fixed mobile
+  overflow; no shared CSS redesign. Native pipeline/error-view behavior initially
+  caused two blocked factory attempts before PDO; standard Handler fix passed both
+  subsequent HTTP runs,92 finished receipts/zero attempts. Initial failures retained.
+  Existing Google-font import CSP-blocked/zero foreign bytes, local assets load.
+- Private evidence stage16a-20261024T234606Z-5f52cfa5; independent Security/QA review
+  PASS. All449 baseline paths present;79 original runtime files/private backups
+  identical. .env/team/dependencies/15migrations/Stage15 evidence unchanged. Browser
+  context closed, owned server stopped,8044 listener absent. No new MariaDB
+  fingerprint or successful record-auth/browser/notification acceptance is claimed.
+- **Exact next task: owner approval of Stage16B isolated native tests**, candidate
+  samass_stage16_auth_test, after authoritative absence/server/account/snapshot
+  preflight. Review exact least-privilege provisioning SQL, approve isolated target
+  CREATE and one15+3 native migration invocation; expect17tables/18batch1ledgerrows.
+  Approve bounded synthetic identity/token/status writes and loopback HTTP/browser
+  checks with fake delivery/private runtime, strict actual sessions and before/after
+  protected+development preservation. Separate setup/runtime privileges; no global/
+  GRANT OPTION/oldDB access. No teardown without explicit approval and conditions.
+- Native collation/uniqueness/equivalent-identifier throttling, reset concurrency/
+  suspension, cross-device sessions, full Kernel/global-error/access-log privacy
+  remain acceptance gates. Matched-route source redaction does not certify server
+  access logs. Historical account transition/first-admin/trusted recovery/seller
+  approval need separate decisions. Stop/retain partial DDL/evidence; no automatic
+  retry/repair/rollback/drop/admin fallback or widening. Full approval plan and
+  remaining decisions in STAGE16_AUTH_ASSESSMENT.md. No Stage17/18/production begun.
+
+## Stage 15 handoff / Stage 16 readiness (historical, 2026-10-24 UTC)
 
 - Owner-approved guest integration and reviewed private-main checkpoint begin from
   canonical Marketplace/main/c4c1ee5; existing five tracked/sixteen untracked files
@@ -800,10 +851,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 16: Secure authentication
 
 - Objective: Secure authentication.
-- Status: Planned; critical blocker.
-- Acceptance criteria: Laravel password hashing, ownership-proving reset/invitation flow, individual seller credentials, throttling, session rotation/invalidation and regression tests.
-- Dependencies/blockers: Account/data migration policy; existing custom client/user/session logic.
-- Verification/commit reference: Read-only source assessment and prioritized test/decision plan in docs/STAGE16_AUTH_ASSESSMENT.md (2026-10-24); known reset/MD5/session/ownership defects persist. No secure-auth implementation or runtime acceptance evidence.
+- Status: Stage16A source PASS,2026-10-25; Stage16B native acceptance pending separate authorization. Stage16 overall incomplete.
+- Acceptance criteria: Native two-guard customer/admin authentication, verified activation, maintained Hash, ownership-proving client reset, CSRF/throttles/session rotation/invalidation; native/browser acceptance on isolated fictional accounts. Seller approval and first-administrator/recovery policies remain separately scoped.
+- Dependencies/blockers: Execute approved additive schema and native tests only after isolated-target/scoped-account approval. Resolve historical identity transition and operational privacy; no existing account or real delivery enabled by source preparation.
+- Verification/commit reference: main/6e88ed6159f1ef4019961c40f4d0cb661908651d baseline; uncommitted51-file source/docs change. Root/QA/Security157/1,969, Stage15 regression924/8,093, database-disabled HTTP33 and form/browser20 PASS. Exact evidence/limits/files and Stage16B plan in engineering state and auth assessment; no native authentication or publication claim.
 
 ## Stage 17: Roles, authorization, and ownership
 
@@ -919,4 +970,4 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Stage15's approved local technical foundation is complete; no initialization retry or fingerprint-guard expansion is needed. Review docs/STAGE16_AUTH_ASSESSMENT.md, resolve authoritative identity/provider mapping, legacy password transition, ownership-proving recovery/invitation/activation and regression scope, then obtain bounded Stage16 implementation approval. Application-account provisioning, persistent database switching, guest browser acceptance and Git publication need separate scopes. Preserve both databases, original runners/tests/evidence and all current uncommitted work. No rerun, new grants, cleanup or production operation is authorized by this closeout. offre remains explicitly deferred/dependent deletion unapproved.
+Stage16A source implementation and non-destructive acceptance are complete; Stage16 overall remains incomplete. Obtain separate Stage16B authorization for authoritative local preflight/private snapshots, reviewed scoped account provisioning and CREATE of samass_stage16_auth_test only after authoritative absence verification, one exact15+3 native migrate invocation and bounded synthetic authentication/integration/browser writes with fake delivery and strict sessions. Exact native acceptance, preservation, stop/recovery and optional cleanup conditions are in STAGE16_AUTH_ASSESSMENT.md and ENGINEERING_STATE.md. Keep foundation/notifications disabled and preserve both existing databases, original runners/tests/evidence and all51 uncommitted source/docs files. No native writes, persistent switch, real delivery/payment, cleanup, Git publication or later stage is authorized by this closeout. offre/dependent deletion remain deferred.

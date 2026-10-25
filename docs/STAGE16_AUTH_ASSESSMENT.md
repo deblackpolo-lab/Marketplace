@@ -1,4 +1,294 @@
-# Stage 16: source-based authentication readiness plan
+# Stage 16: authentication source implementation and native acceptance gate
+
+## Current Stage 16A scope (2026-10-24–25 UTC)
+
+Canonical workspace: `C:\Users\Nana Kwadwo\Documents\Marketplace`; branch `main`;
+reviewed starting checkpoint `6e88ed6159f1ef4019961c40f4d0cb661908651d`.
+The owner request `27a30e9f-e3aa-4f3f-a357-c8936819f70b` authorizes the secure
+authentication source foundation, safe non-destructive tests and documentation.
+It supersedes the earlier planning-only approval for this bounded implementation.
+It does not authorize database connections/writes, migrations, seeders, accounts,
+privileges, persistent configuration switching, real email, payments, deployment,
+commit or push. The historical assessment below remains provenance; its proposed
+files and decisions are not the current implementation inventory.
+
+Stage 15's agreed development foundation and bounded guest handoff remain accepted.
+Native database and browser results in ENGINEERING_STATE.md are historical Stage 15
+evidence, not new Stage 16 authentication tests. The original protected database,
+the initialized development database, fifteen accepted migrations, old runners,
+tests and private evidence must remain preserved. `offre` and dependent product
+deletion remain deferred. Stage 16A source completion cannot certify native
+authentication, full authorization or production readiness.
+
+### Adopted identity and access contract
+
+- Two ordinary Laravel session guards and Eloquent providers: `client` with
+  `App\Models\Client` on existing `client`, and `admin` with
+  `App\Models\Administrator` on singular `user`. Both disable model timestamps,
+  hide passwords and disable remember tokens. No scaffold `users` migration,
+  third seller guard, historical identity import or new auth package.
+- Customers sign in using normalized email/password; administrators use trimmed
+  login/password. The database collation still governs case-equivalence and
+  uniqueness. Public registration assigns the customer identity only; submitted
+  role/status/profile fields cannot grant seller or administrator authority.
+  Existing `profil`, `profile`, `roles`, `etat` and `user.role` meanings remain
+  intact; full seller approval and business permissions remain Stages 18 and 17.
+- New additive `client.auth_status` distinguishes `pending`, `active` and
+  `suspended` in source. Pending unverified identities may authenticate only to
+  reach verification/logout; they have no activated-account access. Access
+  requires both `active` and a verified email. Unknown, suspended and inconsistent
+  status/verification combinations fail closed. `user.auth_enabled` defaults
+  false, independently of the legacy role; no administrator is publicly created.
+- New registration/reset passwords use Laravel Hash and its maintained provider;
+  minimum twelve characters and maximum seventy-two UTF-8 bytes prevent bcrypt
+  truncation; login also rejects overlong byte sequences. No MD5 fallback or shared
+  seller credential. Remember-me is disabled. Historical
+  password transition, first-administrator provisioning and seller invitations
+  remain separate reviewed decisions; no account is enabled by preparing source.
+- Explicit guards, session regeneration, native `auth.session` password-hash
+  checks, full browser-session invalidation and regenerated CSRF tokens replace
+  legacy row-session authority at the new entry points. Logout clears both guards
+  in that browser. Revocation of other stored sessions after password reset still
+  needs native acceptance; source checks do not prove cross-device behavior.
+- Foundation and notification settings default false. Source preparation does not
+  enable auth against the selected local database. No public administrator reset
+  exists because an approved trusted recovery channel is absent.
+
+### Recovery, verification and privacy
+
+The named native `clients` password broker uses `client_password_reset_tokens`,
+60-minute expiry and a 60-second broker resend throttle, with additional web route
+limiters. Reset storage holds hashed tokens. Registration and recovery responses
+avoid exposing account existence or broker status. Reset submission requires email,
+the token and a confirmed modern password; numeric-ID reset and legacy password
+flows are closed at their routing boundary rather than retained as alternatives.
+Suspended identities are excluded from recovery. Password reset does not activate
+an account or log it in. The current browser session is invalidated on success.
+
+The installed native broker checks token ownership/expiry before the password
+callback and deletes it afterward. This supports rejection of subsequent ordinary
+reuse; it is **not a claim of atomic parallel token consumption**. Stage 16B must
+exercise concurrent submissions and record the native behavior before stronger
+single-use/concurrency guarantees are accepted.
+
+Verification uses Laravel's authenticated `EmailVerificationRequest` and expiring
+signed middleware. The model's conditional update matches the current client ID,
+email, pending state and null verification timestamp, then marks the row active
+and verified together. An observed suspension no longer satisfies the pending
+predicate. The email predicate uses the
+database collation: it does not prove byte-identical email matching or rejection
+of every case-equivalent in-flight address change. Native collation and
+concurrent-update tests remain required. The Verified event is emitted only after the transition succeeds.
+Repeated valid visits are idempotent; signed verification URLs are not separately
+consumed password-reset tokens. No ID/code link alone creates an authenticated
+principal. Native transition races, event counts and session behavior require
+Stage 16B evidence.
+
+The minimal bilingual auth views use local assets and web CSRF, never refill
+passwords, and keep reset tokens out of locale-switch links. Token-bearing forms
+necessarily contain the submitted proof; no plaintext token belongs in status
+messages, diagnostics, logs or documentation. Response no-cache/referrer controls,
+flash-input filtering, notification defaults and route access must be verified
+together. Faked notification assertions do not authorize real delivery.
+Native notification URL callbacks use the validated configured application origin,
+not incoming Host/Forwarded headers. Reset and verification URLs are generated by
+a separate native URL-generator instance, including when the original generator's
+route helper is already warm. Invalid credential-bearing/query/fragment origins
+are rejected; production requires HTTPS. These callbacks are source-prepared;
+notification transport remains disabled.
+
+Current routing preserves the legacy URLs while allowing only an explicit set of
+reviewed guest read/search actions to reach their original controllers. Other
+legacy administrative, permission, seller, order, payment, activation and password
+actions return denial even for a new authenticated identity; no role privilege is
+invented to reopen them. Legacy authentication/password/activation handlers and
+the two shared-password seller creation/edit handlers themselves now deny before
+database access. Remaining legacy business-controller bodies are preserved and
+blocked by routing, not security-certified. `/clear-cache` and the scaffold API `/user` identity route are
+closed. A web middleware removes stale `session('client')`/`session('user')` rows;
+these rows cannot become a second authentication authority.
+
+Named per-minute identifier/IP limits in `AuthServiceProvider` are respectively
+5/20 for each login, 3/5 for registration, 3/10 for recovery, 5/10 for reset and
+6/10 for verification. Identifier keys are normalized and HMAC-derived; IP keys
+are hashed. These are local source defaults, not tested production abuse capacity.
+
+### Source map and prepared schema
+
+| Exact source | Responsibility and verification limit |
+| --- | --- |
+| `app/Models/Client.php`, `app/Models/Administrator.php` | Singular-table identity, explicit status contract, guarded attributes, hidden credentials and remember-me off; client verification/notification behavior. |
+| `app/Http/Controllers/Auth/ClientSessionController.php`, `AdminSessionController.php` | Explicit guard login, generic credential rejection, session rotation, isolated account/status screen and both-guard logout. |
+| `app/Http/Controllers/Auth/RegisteredClientController.php` | Validated customer-only registration, normalized email, maintained password hashing and generic duplicate response; no administrator/seller registration. |
+| `app/Http/Controllers/Auth/PasswordResetLinkController.php`, `NewPasswordController.php`, `EmailVerificationController.php` | Named broker recovery and signed authenticated verification; no legacy ID-only fallback. |
+| `app/Http/Middleware/EnsureClientAccountActive.php`, `EnsureClientVerificationEligible.php`, `EnsureAdministratorActive.php` | Activated-account versus verification-only access; enabled-administrator checks. |
+| `app/Http/Middleware/EnsureAuthenticationFoundationAvailable.php`, `AuthenticationResponseHeaders.php`, `ForgetLegacyAuthentication.php`, `DenyLegacyBusinessAccess.php` | Exact-boolean enablement gate, auth error/response privacy headers, legacy-row purge and default-denied legacy business routes. |
+| `config/auth.php`; `routes/auth.php`, `routes/web.php`, `routes/api.php`; `app/Http/Kernel.php`; `app/Providers/AuthServiceProvider.php` | Two guards/providers, sole client broker, default-disabled enablement/notifications, localized new auth routes, CSRF/named-throttle/native-session boundaries and closed legacy/API entry points. |
+| `app/Http/Middleware/Authenticate.php`, `RedirectIfAuthenticated.php`; `app/Exceptions/Handler.php` | Correct client/admin redirects, secret fields excluded from validation flash input, matched-auth exception reporting/rendering privacy and native status preservation. |
+| `app/Http/Controllers/AuthentificationController.php`, `FournisseurController.php` | Legacy auth/reset/activation/password and shared seller credential methods deny directly; public storefront methods remain available through the reviewed route allowlist. |
+| `app/Providers/AppServiceProvider.php`, `resources/views/layout.blade.php` | Auth views skip the storefront business-data composer; storefront identity display/logout uses the new client guard only when foundation enablement is explicit. |
+| `resources/views/auth/stage16/{layout,client-login,admin-login,register,forgot-password,reset-password,verify-email,account,admin-status}.blade.php`; `resources/lang/{en,fr}/authstage16.php` | Small localized forms/status pages using existing local design assets; source/compiled checks and future actual browser acceptance are distinct. |
+| `phpunit.stage16.xml`, `tests/stage16-bootstrap.php`, `tests/Support/Stage16AuthFixtures.php`, `tests/Unit/Stage16AuthenticationTest.php`, `Stage16AuthenticationMigrationTest.php`, `Stage16AuthRouteBoundaryTest.php` | Dedicated explicitly enumerated source-only harness and independent mock/schema/middleware checks; no stock Feature discovery or native database execution. |
+
+Exactly three additive migration files are prepared and **unexecuted**:
+
+| Order and file under `database/migrations/` | Prepared definition |
+| --- | --- |
+| `2026_10_24_000016_add_client_authentication_fields.php` | Nullable TIMESTAMP `email_verified_at`; VARCHAR(20) `auth_status` default `pending`; unique email index `client_email_unique`. Existing identity fields and signed IDs are preserved. |
+| `2026_10_24_000017_add_administrator_authentication_fields.php` | Boolean `auth_enabled` default false on singular `user`; unique login index `user_login_unique`. No default administrator or role inference. |
+| `2026_10_24_000018_create_client_password_reset_tokens_table.php` | InnoDB/utf8mb4/utf8mb4_unicode_ci; email VARCHAR(255) primary key, token VARCHAR(255), nullable TIMESTAMP `created_at`. No administrator broker table, FK, remember token or new session table. |
+
+The unique indexes do not normalize/backfill historical rows or make existing
+nullable email/login columns mandatory. Before execution, inspect nulls, blanks,
+normalization/collation collisions and duplicates; stop for reviewed data decisions
+instead of deleting/merging identities. Existing Stage 15 nonunique indexes remain.
+MariaDB DDL can persist before ledger logging; down methods are source only and
+provide no authority for automatic destructive recovery.
+
+### Stage 16B: exact native-testing approval proposal
+
+Candidate isolated target: **`samass_stage16_auth_test`**, on the same local
+King/MariaDB 10.4.32 server at TCP `127.0.0.1:3306`. Its availability is unverified;
+the name is a proposal, not permission to create/adopt/drop it. The accepted
+`samassmarketdb` and `samassmarket_dev_v2` are preservation targets, never test
+write targets. No persistent local switch follows from this plan.
+
+Proposed identities, neither provisioned nor verified:
+`samass_stage16_setup@127.0.0.1` for setup, and
+`samass_stage16_runtime@127.0.0.1` for synthetic authentication. Setup would have
+only SELECT/INSERT/CREATE/ALTER on the literal isolated database; every underscore
+must be escaped in a database-level grant pattern. Runtime uses the table/column
+grants below. Neither receives global privileges, GRANT OPTION, protected access
+or DROP authority. These names and privilege descriptions are an owner-review
+proposal, not provisioning SQL or permission to execute it. Stop on an existing
+account instead of replacing or widening it.
+
+1. Approve a qualified read-only preflight: exact server/account identities,
+   authoritative target/account absence, complete protected/development object,
+   schema/row/count/counter/ledger fingerprints and current logging/global mode.
+   Preserve configuration/runtime hashes and private evidence. Restricted metadata
+   invisibility is not proof of absence. Stop on unexpected state.
+2. Review exact account names, operation-specific privileges and provisioning SQL
+   before granting anything. Separate test setup DDL/ledger/fixture authority from
+   runtime DML. Proposed runtime access is SELECT/INSERT on isolated `client`,
+   column-scoped UPDATE of only `password`, `email_verified_at`, `auth_status` on
+   that table, SELECT on isolated `user` with UPDATE of only `password`, and
+   SELECT/INSERT/DELETE on isolated
+   `client_password_reset_tokens`; confirm actual native Hash rehash and broker
+   SQL against installed source. Session/rate-limit stores should be isolated file/
+   array stores, avoiding speculative database privileges. No global grants,
+   GRANT OPTION, wildcard pattern matching or protected/development access.
+3. Approve the exact `CREATE DATABASE samass_stage16_auth_test` operation and
+   native DDL/ledger execution on that absent isolated target: one ordinary
+   Laravel migrate invocation with only the fifteen accepted business paths
+   followed by the three new auth paths above. No starter migration discovery,
+   migration reset/fresh/refresh/wipe,
+   historical dump or protected seeder. Verify every actual connection's scoped
+   identity, effective grants, target and strict SESSION mode; global mode unchanged.
+4. Independently verify exact schema, uniqueness/collation/nullability/status
+   defaults and ledger before inserting specifically approved synthetic identities.
+   For that fresh single migration invocation, expect seventeen tables including
+   the ledger, eighteen ordered migration records in batch 1 and no business rows.
+   The client token table is the only additional table beyond Stage 15; adding
+   client/admin fields does not create additional identity tables.
+   Confirm legacy identity fields and four DECIMAL(18,2) money definitions are
+   preserved. Test synthetic collisions rather than changing real records.
+5. Approve bounded synthetic record writes and isolated native/HTTP/browser tests:
+   correct/incorrect modern passwords, unsupported historic hashes, normalized
+   duplicates, privilege-field injection, pending/active/suspended restrictions,
+   client/admin isolation, signed verification ownership/expiry/replay/races,
+   hashed/expired/foreign/reused/concurrent reset tokens, generic responses,
+   throttling, CSRF, session rotation/logout and other-session password revocation.
+   Native fakes or isolated notification capture only; no real mail/provider call.
+   Include actual MariaDB email/login collation and normalization cases, parallel
+   resets, suspension versus verification/login/reset races and measured known/
+   unknown-account response timing. Generic text and source mocks alone do not
+   certify timing resistance or native concurrency semantics.
+6. Repeat English/French desktop/mobile auth and guest storefront checks on a
+   private loopback server with isolated runtime, sessions, compiled views,
+   outbound delivery disabled and safe asset/network scope. Test legacy denials
+   under valid CSRF and both authenticated guards; do not execute cart/admin GETs
+   that historically write records or enable marketplace policies not yet defined.
+   Configure and verify access-log redaction/omission for reset-token URLs and
+   signed verification query strings before testing those proofs. Application
+   exception redaction and no-referrer headers do not sanitize server/proxy access
+   logs, browser diagnostics or a real mail transport.
+   Exercise pre-routing/global exceptions and explicitly verify debug is false;
+   current matched-auth-route privacy tests do not certify those earlier paths.
+7. Independently review sanitized Security/QA evidence and repeat protected/
+   development preservation comparisons. Stop and retain any partial test schema,
+   ledger and diagnostics on failure; no automatic retry/repair, privilege widening,
+   administrator fallback, data restoration or cleanup. Optional exact-target
+   teardown needs its own explicit success conditions and owner approval.
+
+Native setup/runtime credentials, generated synthetic credentials, reset proofs
+and session contents remain private and outside Git. Source acceptance does not
+authorize these seven steps. First-administrator enablement/recovery, historical
+account migration, seller approval, full role/order ownership, real delivery and
+payment operations remain separately scoped decisions.
+
+### Verification state and next task
+
+Coordinator, independent QA and independent Security source results:
+**157 tests / 1,969 assertions PASS**, exit 0. All forty-seven changed PHP files
+pass PHP 8.4 syntax checks; ten Blade compile/parse checks, forty-four equal
+English/French translation keys, dedicated XML/schema and git diff/index whitespace
+checks PASS. Stage 15 pure
+regression separately PASS **924 tests / 8,093 assertions**. These tests include
+the native guard/broker/CSRF/throttle components with in-memory fixtures, migration
+source parsing, route/middleware boundaries, trusted notification URL generation
+and auth-view business-read exclusion. They do not run migrations or native SQL.
+
+**Stage 16A source acceptance PASS**, closed 2026-10-25 UTC at the same starting
+checkpoint with the implementation uncommitted. Native database authentication,
+database-changing Feature tests, authenticated browser sessions, real notification
+delivery and production acceptance remain unrun. Overall Stage 16 requires its
+separately approved native acceptance; no account or payment enablement follows.
+
+Actual DB-disabled HTTP matrix PASS: thirty-three cases, fourteen status 200,
+six expected disabled-foundation 503 and thirteen expected legacy/API denials 403.
+Actual browser DOM matrix PASS: five public authentication forms in English and
+French at 1366px/390px, twenty cases; normal English→French→English navigation
+observed. These are guest form rendering and disabled/denied operation checks,
+not successful customer/admin database authentication. Local styles/icon load 200.
+
+An initial bounded browser check found a mobile auth-layout defect: the existing
+stylesheet's floated registration button pushed auth links beyond a 390px
+viewport. The correction is restricted to the new `auth/stage16/layout.blade.php`
+button selector (`float: none`); shared CSS is unchanged. Initial failure and
+correction evidence are retained; the final twenty-case browser rerun passes. The
+existing stylesheet imports an external Google font; the test CSP blocks it with
+zero response bytes. This expected denial must be distinguished from local asset
+failures and application console faults; no zero-console-error claim is made.
+
+The first disabled-foundation HTTP error encountered a separate integration defect:
+Laravel's native Routing Pipeline reports/renders exceptions within each slice,
+before an outer middleware catch can sanitize them. The default error view
+invoked the business-data composer, causing two denied factory-resolution
+attempts before PDO. No native credentials or connection were used. The correction
+uses the ordinary exception handler's matched-auth report/render boundaries and
+shared header protection; `prepareException` preserves native 403/419/404 status,
+and unauthenticated HTML/JSON preserves guard-aware 302/401 behavior. Tests exercise
+the actual Routing Pipeline components with in-memory fixtures. Pre-routing/global failures,
+debug configuration and access logs remain explicit Stage 16B gates above.
+
+Private execution evidence: `stage16a-20261024T234606Z-5f52cfa5` under the existing
+outside-Git Samass backup root. The full run records 165 GETs; the two initial
+factory denials are retained, and all ninety-two requests after the last failure
+finish with zero connection attempts. Seventy-nine original runtime files and
+their private backups match; all 449 baseline paths remain present. `.env`, team
+configuration and the fifteen accepted migrations remain unchanged. Temporary
+server stopped, owned browser context closed and listener absent. No SQL, native
+credential use, migration, seeder, account/grant change, persistent switch, real
+email/payment operation, commit or push occurred. Preservation here is file and
+zero-native-execution evidence; no new live database fingerprint capture is claimed.
+
+The next operation boundary is owner approval of the exact Stage 16B isolated
+native-testing workflow and scoped credentials after source acceptance. Keep both
+enablement settings false and preserve `.env`, existing databases, Stage 15 source
+and private evidence until that separately approved acceptance passes.
+
+## Historical source-based readiness plan (before Stage 16A approval)
 
 Source review dated 2026-10-24 UTC, canonical
 `C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`, HEAD

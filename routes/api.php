@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:api')->get('/user', function (Request $request) {
-    return $request->user();
+// The legacy plural-users API identity is unavailable until a separately scoped API policy.
+Route::get('/user', function () {
+    abort(403);
 });

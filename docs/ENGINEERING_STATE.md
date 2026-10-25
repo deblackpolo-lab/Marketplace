@@ -1,12 +1,218 @@
 # Samass Market engineering state
 
-Last Updated: 2026-10-24 (UTC)
+Last Updated: 2026-10-25 (UTC)
 
-Current reviewed source checkpoint: ba30112d9c0ce58ba2ecff9f1a5d5dd1e9092a06,
-published normally to private origin/main on2026-10-24; postcommit pure924/8,093
-PASS. This publication record is a documentation-only follow-up; inspect actual
-Git HEAD/origin/main for that follow-up's exact revision. Stage15 development
-foundation and bounded guest handoff PASS; Stage16 is planning only.
+Current source baseline: main/6e88ed6159f1ef4019961c40f4d0cb661908651d in
+C:\Users\Nana Kwadwo\Documents\Marketplace. Stage15 development foundation and
+bounded guest handoff remain accepted. Stage16A below is implemented and source
+accepted, with reviewable uncommitted changes; no commit or push is authorized.
+Native authentication acceptance and Stage16B database execution remain unrun.
+This current closeout supersedes historical Stage16 planning-only/next-task text
+below; historical database receipts are preserved, not rerun evidence.
+
+## Stage 16A secure authentication source acceptance (2026-10-24–25 UTC)
+
+Owner request 27a30e9f-e3aa-4f3f-a357-c8936819f70b authorized bounded source
+implementation, non-destructive tests and documentation. Actual configured
+samass_backend, samass_database, samass_frontend, samass_security, samass_qa and
+samass_docs roles were invoked in waves of at most three; no descendants. Root
+integrated shared files and collected independent Security/QA acceptance.
+The initial canonical main tree/index was clean at the exact baseline above.
+
+### Implemented source and boundaries
+
+- Laravel session guards client/admin use separate Eloquent Authenticatable
+  models on existing client and singular user. No plural users provider, third
+  seller guard, dependency change or historical account import. Customer email is
+  normalized; administrator login is trimmed. Explicit pending/active/suspended
+  client status and independent auth_enabled administrator flag fail closed.
+- Customer registration assigns only the fixed customer fields; privilege input
+  is ignored. Verification is required for activated-account access; pending
+  identities have verification/logout access only. Administrator self-registration
+  and public recovery are absent. Seller approval/record policies remain later
+  stages. Existing legacy role/profile fields are not repurposed as authority.
+- Maintained Hash API, minimum twelve characters and maximum seventy-two UTF-8
+  password bytes; no new MD5/default seller passwords or remember-me persistence.
+  Native clients password broker stores hashed expiring tokens, uses generic
+  registration/recovery responses, and rejects sequential token reuse. Reset
+  neither activates nor logs in an account. Parallel consumption is not yet proven
+  atomic; native race/suspension behavior is a Stage16B acceptance gate.
+- Authenticated signed verification uses native request ownership/signature checks
+  and a conditional pending-to-active verified update. Email comparisons inherit
+  MariaDB collation; exact-address/race guarantees require native verification.
+  Verified events occur only after the successful conditional transition.
+- Sessions rotate on login/verification; native auth.session checks password
+  snapshots. Logout clears both guards, invalidates the session and rotates CSRF.
+  Native guard-aware HTML login redirects/JSON401 and route-specific IP/identifier
+  throttles are prepared. Actual cross-device revocation remains unrun.
+- Both auth.foundation_enabled and auth.notifications_enabled default false.
+  No .env change or local database switch. New form GETs render without the
+  storefront business-data composer; protected auth operations return unavailable
+  before guard queries. Native notification URL callbacks use validated app.url,
+  not request Host/Forwarded headers; cloning resets the cached native route helper.
+- Web middleware removes legacy whole-row client/user session aliases. Seventeen
+  old authentication/password/activation handlers and two shared-seller-password
+  handlers deny directly before database access. An explicit public read/search
+  allowlist preserves guest storefront routes; other legacy administrative,
+  permission, seller, cart/order and payment actions remain denied even for a new
+  authenticated identity. Clear-cache/API identity entry points are closed.
+  Their underlying authorization, publication, upload and financial defects remain
+  visible production blockers; this milestone does not implement later policies.
+- Authentication response privacy is enforced by the standard exception handler
+  as well as header middleware. Native RoutingPipeline reports/renders each inner
+  exception before outer middleware can catch it; direct middleware tests alone
+  were insufficient. Handler-level matched-auth-route reporting suppression,
+  native prepareException status mapping, generic responses and no-store/CSP/
+  no-referrer controls now pass actual pipeline tests. Generic legacy403 responses
+  avoid error-view business queries. Global/pre-routing errors and server access
+  logs are not certified; APP_DEBUG=false/log redaction need Stage16B acceptance.
+
+### Prepared additive schema: NOT EXECUTED
+
+Exactly three new migrations follow the fifteen unchanged approved migrations:
+000016 adds nullable client.email_verified_at TIMESTAMP, client.auth_status
+VARCHAR(20) default pending and client_email_unique; 000017 adds user.auth_enabled
+BOOLEAN default false and user_login_unique; 000018 creates the InnoDB/utf8mb4
+client_password_reset_tokens table (email VARCHAR255 primary, token VARCHAR255,
+created_at nullable TIMESTAMP). Existing nullable identities, signed IDs, role
+fields, indexes and money definitions are preserved. No remember/session/admin
+broker tables, foreign keys, data normalization or account backfills are added.
+Identity collision/null/blank/collation preflight is mandatory before execution.
+
+### Actual validation and corrections
+
+- PHP8.4.27/Laravel13.38.0/PHPUnit12.5.40 in canonical Marketplace: coordinator,
+  independent QA and independent Security Stage16Pure PASS157 tests/1,969
+  assertions, exit0. Exact command: C:\php84\php.exe vendor/phpunit/phpunit/phpunit
+  -c phpunit.stage16.xml --testsuite Stage16Pure --do-not-cache-result
+  --fail-on-phpunit-notice. Explicit file enumeration/autoload-only bootstrap;
+  native guards/broker/token repository/CSRF/throttles/signed requests/pipeline
+  components run against memory/mock fixtures, not SQL or database Feature tests.
+- Separate unchanged Stage15Pure regression PASS924/8,093, exit0. All47 changed
+  PHP files syntax PASS; ten Blade templates compiled/PHP-parsed without app
+  bootstrap; both locales have44 matching keys; PHPUnit XML schema PASS.
+  Working/index whitespace checks PASS; no dependencies installed/updated.
+- Database-disabled actual Kernel HTTP matrix PASS33/33: fourteen form/alias200,
+  six default-off protected503 and thirteen legacy/API403. English/French browser
+  PASS20/20: five forms at desktop1366 and mobile390, labels/password types/empty
+  secrets/CSRF-field presence, no horizontal overflow, normal English-French-English
+  locale navigation. No forms submitted, identities created or real auth accepted.
+- Initial mobile links overflow came from the existing floated button; corrected
+  only the new auth layout selector with float:none; all20 cases reran afterward.
+  Existing CSS's Google-font import is blocked by CSP (zero foreign response bytes);
+  local styles/icon loaded. No zero-console-warning claim or shared CSS change.
+- Two initial protected-page probes triggered the denied factory before PDO:
+  default exception views invoked the wildcard storefront composer because outer
+  middleware could not intercept native pipeline rendering. Retained diagnostic
+  evidence led to the standard Handler correction above. Final two successful HTTP
+  runs contain92 subsequent receipts, all finished/zero factory attempts/no native
+  credentials/no exception. All165 recorded requests are GET. Earlier failures
+  remain visible; they are not counted as successful acceptance.
+- Independent Security and QA source/evidence reviews PASS. Private evidence:
+  C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage16a-20261024T234606Z-5f52cfa5
+  (browser-dom.json, http-matrix.json, http-failure.json, preservation-and-results.json,
+  runtime/requests.jsonl and sanitized source-diagnostic.json, owned stop receipt).
+  Temporary GET-only harness enforced loopback/method/path scope, no project .env,
+  ephemeral child environment, private sessions/views/cache, early denied native
+  factory/connector and disabled delivery. Source router restored to reviewed
+  SHA256 1db473c4e691118b4be6f76adf0dae5f8330b961c74316a6fa6226b330c78e0c.
+  Browser context closed, owned server stopped and port8044 listener absent.
+- All449 baseline files remain present; original79 runtime files and79 private
+  backup copies match their captured hashes. .env, team config, dependency files,
+  fifteen migrations, old runners/tests and accepted Stage15 evidence are preserved.
+  No PDO/database operation, migration, seed, account/grant, real mail/payment,
+  production connection, persistent switch, staging, commit or push was performed.
+  No fresh MariaDB fingerprints were measured; Stage15 native receipts remain
+  historical evidence, not Stage16 authentication or database-state acceptance.
+
+### Exact changed-file inventory (51 files; 15 tracked modifications / 36 new)
+
+All paths are relative to canonical Marketplace. No runtime, .env, credential,
+dependency, .codex or backup file is part of this reviewable source change.
+
+```text
+app/Exceptions/Handler.php
+app/Http/Controllers/AuthentificationController.php
+app/Http/Controllers/FournisseurController.php
+app/Http/Controllers/Auth/AdminSessionController.php
+app/Http/Controllers/Auth/ClientSessionController.php
+app/Http/Controllers/Auth/EmailVerificationController.php
+app/Http/Controllers/Auth/NewPasswordController.php
+app/Http/Controllers/Auth/PasswordResetLinkController.php
+app/Http/Controllers/Auth/RegisteredClientController.php
+app/Http/Kernel.php
+app/Http/Middleware/Authenticate.php
+app/Http/Middleware/RedirectIfAuthenticated.php
+app/Http/Middleware/AuthenticationResponseHeaders.php
+app/Http/Middleware/DenyLegacyBusinessAccess.php
+app/Http/Middleware/EnsureAdministratorActive.php
+app/Http/Middleware/EnsureAuthenticationFoundationAvailable.php
+app/Http/Middleware/EnsureClientAccountActive.php
+app/Http/Middleware/EnsureClientVerificationEligible.php
+app/Http/Middleware/ForgetLegacyAuthentication.php
+app/Models/Administrator.php
+app/Models/Client.php
+app/Providers/AppServiceProvider.php
+app/Providers/AuthServiceProvider.php
+config/auth.php
+database/migrations/2026_10_24_000016_add_client_authentication_fields.php
+database/migrations/2026_10_24_000017_add_administrator_authentication_fields.php
+database/migrations/2026_10_24_000018_create_client_password_reset_tokens_table.php
+docs/ENGINEERING_STATE.md
+docs/PRODUCTION_ROADMAP.md
+docs/STAGE16_AUTH_ASSESSMENT.md
+phpunit.stage16.xml
+resources/lang/en/authstage16.php
+resources/lang/fr/authstage16.php
+resources/views/auth/stage16/account.blade.php
+resources/views/auth/stage16/admin-login.blade.php
+resources/views/auth/stage16/admin-status.blade.php
+resources/views/auth/stage16/client-login.blade.php
+resources/views/auth/stage16/forgot-password.blade.php
+resources/views/auth/stage16/layout.blade.php
+resources/views/auth/stage16/register.blade.php
+resources/views/auth/stage16/reset-password.blade.php
+resources/views/auth/stage16/verify-email.blade.php
+resources/views/layout.blade.php
+routes/api.php
+routes/auth.php
+routes/web.php
+tests/Support/Stage16AuthFixtures.php
+tests/Unit/Stage16AuthRouteBoundaryTest.php
+tests/Unit/Stage16AuthenticationMigrationTest.php
+tests/Unit/Stage16AuthenticationTest.php
+tests/stage16-bootstrap.php
+```
+
+### Exact next task and remaining human approval
+
+**Stage16A SOURCE PASS; Stage16 overall/native acceptance INCOMPLETE.** Keep both
+enablement flags false. Next task is separately approved Stage16B isolated native
+testing as detailed in STAGE16_AUTH_ASSESSMENT.md, not application enablement.
+Candidate target samass_stage16_auth_test (availability unverified) on local King/MariaDB10.4.32,
+127.0.0.1:3306; name/server/account state must be reverified before any writes.
+Owner must approve qualified protected/development snapshots/private preservation,
+exact scoped account provisioning SQL/identities and target CREATE, then one native
+migrate with only15+3 exact paths, strict sessions, bounded fictional identity/
+token/status writes and loopback integration/browser tests with delivery faked.
+Expect seventeen total tables, eighteen ordered batch1 ledger rows and no business
+records before synthetic fixtures. No original/development database writes.
+
+Separate setup DDL/ledger/fixture authority from runtime client SELECT/INSERT and
+UPDATE(password,email_verified_at,auth_status), user SELECT/UPDATE(password), and
+token SELECT/INSERT/DELETE. No global privileges, GRANT OPTION, unescaped pattern
+scope or old database access. Actual native SQL needs least-privilege verification.
+Verify uniqueness/collation-equivalent identifier throttling, native hashed-token
+ownership/expiry/sequential/concurrent reuse, suspension races, signed verification,
+CSRF/limits, both guard sessions/cross-device reset revocation and full Kernel
+pre-routing/global/privacy/access-log behavior with APP_DEBUG=false. Real mail,
+historical hashes/identity migration, first-admin provisioning/trusted recovery,
+seller approval and full role/ownership policies remain separate decisions.
+On any unexpected state or partial nontransactional DDL/ledger failure, stop and
+retain evidence/target; no automatic retry, rollback, teardown, repair, administrator
+fallback or privilege widening. Optional exact-target cleanup requires explicit
+approval/conditions. No Stage17/18/payment/production or Git publication authority
+is implied by source acceptance or the proposed Stage16B workflow.
 
 ## Project, source of truth, and business model
 

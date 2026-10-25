@@ -290,12 +290,19 @@ body {
 
 							<ul>
 
-							   @if( session('client') ==  null )
+                               @php
+                                   $stage16Client = config('auth.foundation_enabled') === true ? auth('client')->user() : null;
+                                   if (!$stage16Client instanceof \App\Models\Client || !$stage16Client->canAuthenticate()) {
+                                       $stage16Client = null;
+                                   }
+                               @endphp
+							   @if($stage16Client === null)
 								 <li><a href="{{route('client')}}">{{ __('messages.ms1') }}</a></li>
 							   @else
-								    <li style="color:white"><i class="fa fa-user"></i> {{session('client')->prenom}} </li>
+								    <li style="color:white"><i class="fa fa-user"></i> {{$stage16Client->prenom}} </li>
 
-								    <li><a href="{{route('compte')}}"> {{ __('messages.ms2') }} </a></li>
+                                    <li><a href="{{ route($stage16Client->hasAccountAccess() ? 'auth.account' : 'verification.notice') }}">{{ __('messages.ms2') }}</a></li>
+                                    <li><form method="post" action="{{ route('Deconnexion_client') }}">@csrf<button type="submit" class="btn btn-link text-white p-0">{{ __('authstage16.sign_out') }}</button></form></li>
 							   @endif
 
 

@@ -67,74 +67,21 @@ class AuthentificationController extends Controller
 
 
     function resetpass ($id) {
-
-        $newpassword = md5(request("newpassword"));
-        $confirmpass= md5(request("confirmpass"));
-
-        if($newpassword == $confirmpass){
-
-            DB::table('client')->where('id', $id)->update(
-                [
-                    'password' => $newpassword,
-                ]
-            );
-
-         return redirect()->route('client')->with('status', 'Mot de passe rénitialisé avec succes !');
-
-        }else{
-
-            return redirect()->route('reset', ['id' => $id ])->with('error', 'Mots de passe sont incorrects');
-
-        }
-
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function reset ($id) {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('reset', [
-
-            'info' => $info,
-
-            'iduser' => $id,
-
-            ]);
+        abort(403, __('authstage16.unavailable'));
     }
 
     function verifier (Request $request){
-
-        $email= request("email");
-
-        $verification = DB::table('client')->where('email',$email)->first();
-
-        if ($verification) {
-
-            $iduser = DB::table('client')->where('email',$email)->first()->id;
-
-            return redirect()->route('reset', ['id' => $iduser ]);
-        }
-        else{
-            return redirect('/forgot_password')
-            ->with('error', 'Votre email est invalide')
-            ->withInput();
-
-        }
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function pass () {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('password', [
-
-            'info' => $info,
-
-            ]);
+        abort(403, __('authstage16.unavailable'));
     }
 
 
@@ -150,82 +97,7 @@ class AuthentificationController extends Controller
 
 
     function somptesave (){
-
-        $idcli =  session('client')->id;
-
-        $nom= request("nom");
-        $nom = strtoupper($nom);
-        $prenom= request("prenom");
-        $email= request("email");
-        $adresse= request("adresse");
-
-        $oldpassword=request("oldpassword");
-
-        $newpassword=request("newpassword");
-
-        $confirmpass= request("confirmpass");
-
-
-        $password = DB::table('client')->where('id', $idcli)->first()->password;
-
-        if ( ($oldpassword != null ) && ($newpassword != null ) && ($confirmpass != null )){
-
-            $oldpassword=md5($oldpassword);
-
-            $newpassword=md5($newpassword);
-
-            $confirmpass= md5($confirmpass);
-
-            if( $password == $oldpassword ){
-
-                if($newpassword == $confirmpass){
-
-                 DB::table('client')->where('id', $idcli)->update(
-
-                        [
-                            'nom' => $nom,
-                            'prenom' => $prenom,
-                            'email' => $email,
-                            'adresse' => $adresse,
-                            'password' => $newpassword,
-                        ]
-                 );
-
-                 return redirect()->back()->with('status', 'Modification effectuée avec succes !');
-
-                }else{
-
-
-                    return redirect()->back()->with('error', 'Le nouveau mot de passe et la confirmation sont incorrectes ! ');
-
-                }
-
-
-
-            }else{
-
-                return redirect()->back()->with('error', 'Le mot de passe actuel saisi est incorrect !');
-
-            }
-
-        }else{
-
-            DB::table('client')->where('id', $idcli)->update(
-
-                [
-                    'nom' => $nom,
-                    'prenom' => $prenom,
-                    'email' => $email,
-                    'adresse' => $adresse,
-
-                ]
-         );
-
-        return redirect()->back()->with('status', 'Modification effectuée avec succes!');
-
-        }
-
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
@@ -391,38 +263,13 @@ class AuthentificationController extends Controller
 
 
 	function confirm ($id) {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('confirm', [
-
-            'info' => $info,
-
-            'id' => $id,
-
-            ]);
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
 
 	function confirmpost (Request $request) {
-		$code= request("code");
-		$id= request("id");
-		$verif = DB::table('client')->where('id', $id)->where('code', $code)->first();
-		if ($verif){
-			DB::table('client')->where('id', $id)->where('code', $code)->update(
-			[
-				'etat' => 'Actif',
-			]
-			);
-			$client = DB::table('client')->where('id',$id)->where('code',$code )->first();
-			session(['client' => $client]);
-			return redirect()->route('compte');
-
-		} else {
-			return redirect()->route('confirmation-de-compte', ['id'=>$id])->with('error', 'Le code de confirmation saisi est incorrect !');
-		}
+        abort(403, __('authstage16.unavailable'));
     }
 
 
@@ -446,52 +293,7 @@ class AuthentificationController extends Controller
 
 
     function enregistrerclient (Request $request){
-
-        $profil= "Client";
-        $nom= request("nom");
-        $nom = strtoupper($nom);
-        $prenom = request("prenom");
-        $adresse = request("adresse");
-        $email= request("email");
-        $tel= request("tel");
-        $password=md5(request("password"));
-        $confirm=md5(request("confirm"));
-
-        $veri = DB::table('client')->where('email', $email)->first();
-
-        if($veri){
-
-            return redirect()->route('register')->with('error', 'Cet email existe déja');
-
-        }else{
-
-            if ($confirm == $password){
-				$code = rand(1, 100000);
-                DB::table('client')->insert(
-                    [
-                        'profil' => $profil,
-                        'nom' => $nom,
-                        'prenom' => $prenom,
-                        'tel' => $tel,
-                        'email' => $email,
-                        'adresse' => $adresse,
-                        'password' => $password,
-                        'code' => $code,
-
-                    ]
-                );
-				$id = DB::table('client')->where('email', $email)->first()->id;
-
-				return redirect()->route('client')->with('status', 'Compte crée avec succès');
-
-
-            } else {
-                return redirect()->route('register')->with('error', 'Echec! les mots de passe sont incorrectes');
-
-            }
-
-        }
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
@@ -606,128 +408,37 @@ class AuthentificationController extends Controller
 
 
     function login () {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('login', [
-
-            'info' => $info,
-
-            ]);
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function loginclient () {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('client', [
-
-            'info' => $info,
-
-            ]);
-
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function logclient ($id) {
-
-            $info = DB::table('information')->get()->last();
-
-            return view('login_client', [
-
-                'info' => $info,
-
-                'idprod' => $id,
-
-                ]);
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function reg () {
-
-        $info = DB::table('information')->get()->last();
-
-        return view('register', [
-
-            'info' => $info,
-
-            ]);
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function Connecter (Request $request){
-
-        $login= request("login");
-        $password=md5(request("password"));
-        $user = DB::table('user')->where('login',$login)->where('password',$password )->first();
-        if ($user) {
-				session(['user' => $user]);
-
-
-                    return redirect('/accueil_admin');
-
-            }
-        else{
-            return redirect('/admin')
-            ->with('error', 'Login ou mot de passe invalide')
-            ->withInput(
-                $request->except('password')
-              );
-        }
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function Connecterclient (Request $request){
-
-        $idproduit= request("idprod");
-
-        $email= request("email");
-        $password=md5(request("password"));
-        $client = DB::table('client')->where('email',$email)->where('password',$password )->first();
-        if ($client) {
-				session(['client' => $client]);
-
-                return redirect('/');
-
-              }
-
-        else{
-            return redirect()->route('login_client', ['id'=>$idproduit])
-            ->with('error', 'Login ou mot de passe invalide')
-            ->withInput(
-                $request->except('password')
-              );
-        }
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function Conclient (Request $request){
-
-        $email= request("email");
-        $password=md5(request("password"));
-        $client = DB::table('client')->where('email',$email)->where('password',$password )->first();
-        if ($client) {
-				session(['client' => $client]);
-
-                return redirect()->route('compte');
-
-              }
-
-        else{
-            return redirect('/client')
-            ->with('error', 'Login ou mot de passe invalide')
-            ->withInput(
-                $request->except('password')
-              );
-        }
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
@@ -793,18 +504,12 @@ class AuthentificationController extends Controller
 
 
     function deconnecter() {
-
-        session(['user'=>null]);
-
-        return redirect('/admin');
+        abort(403, __('authstage16.unavailable'));
     }
 
 
     function deconnecterclt() {
-
-        session(['client'=>null]);
-
-        return redirect('/');
+        abort(403, __('authstage16.unavailable'));
     }
 	function mespub()
     {

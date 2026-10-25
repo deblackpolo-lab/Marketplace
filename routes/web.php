@@ -20,9 +20,12 @@ Route::group([
 
     ],function() {
 
-        Route::get('/forgot_password','AuthentificationController@pass')->name('forgot_password');
+        require __DIR__.'/auth.php';
 
-        Route::post('/forgot_passwordPost','AuthentificationController@verifier')->name('forgot_passwordPost');
+        // Preserve legacy URLs for links; only audited public reads/searches remain open.
+        Route::middleware('legacy.blocked')->group(function (): void {
+
+
 
         Route::get('/reset/{id}','AuthentificationController@reset')->name('reset');
 
@@ -30,19 +33,13 @@ Route::group([
 
         Route::get('/','AuthentificationController@accueil')->name('accueil');
 
-        Route::get('/admin','AuthentificationController@login')->name('Login');
 
-        Route::post('/Deconnexion','AuthentificationController@deconnecter')->name('Deconnexion');
 
-        Route::post('/Deconnexion_client','AuthentificationController@deconnecterclt')->name('Deconnexion_client');
 
-        Route::post('/loginPost','AuthentificationController@Connecter')->name('loginPost');
 
         Route::get('/accueil_admin','AuthentificationController@accueil_admin')->name('Accueil_admin');
 
-        Route::get('/login_client/{id}','AuthentificationController@logclient')->name('login_client');
 
-        Route::get('/register','AuthentificationController@reg')->name('register');
 
         Route::get('/confirmation-de-compte/{id}','AuthentificationController@confirm')->name('confirmation-de-compte');
 
@@ -50,13 +47,9 @@ Route::group([
 
         Route::post('/SupprimerprouPost','AuthentificationController@supprimer')->name('SupprimerprouPost');
 
-        Route::post('/registerPost','AuthentificationController@enregistrerclient')->name('registerPost');
 
-        Route::post('/loginclientPost','AuthentificationController@Connecterclient')->name('loginclientPost');
 
-        Route::get('/client','AuthentificationController@loginclient')->name('client');
 
-        Route::post('/clientPost','AuthentificationController@Conclient')->name('clientPost');
 
 
         Route::get('/liste_commande','AuthentificationController@liste_cmde')->name('liste_commande');
@@ -278,9 +271,7 @@ Route::group([
 
 
         Route::get('/clear-cache', function () {
-            Artisan::call('config:clear');
-            Artisan::call('config:cache');
-            return 'Config cache cleared!';
+            abort(403);
         });
 
 
@@ -292,4 +283,5 @@ Route::group([
 
 
 
+        });
 });

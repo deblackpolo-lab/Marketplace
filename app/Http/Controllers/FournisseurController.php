@@ -87,100 +87,13 @@ class FournisseurController extends Controller
 
 
     function enregistrer (Request $request){
-
-        $profile= request('profile');
-        $profil= "Vendeur";
-        $tel= request("tel");
-        $email= request("email");
-        $raison_sociale= request("raison_sociale");
-		$raison_sociale = strtoupper($raison_sociale);
-        $adresse= request("adresse");
-        $tof=$request->file('tof');
-
-        $name_tof = time().'.'.$tof->getClientOriginalName();
-
-        $veri = DB::table('client')->where('profil','Vendeur')->where('nom', $raison_sociale)->first();
-
-
-            if($veri){
-
-                return redirect()->route('nouveau_fournisseur')->with('error', 'Cet enregistrement existe déjà !')
-								->withInput(
-
-              );
-
-            }else{
-
-				 $veri2 = DB::table('client')->where('email', $email)->first();
-
-                     if($veri2){
-
-						return redirect()->route('nouveau_fournisseur')->with('error', 'Cette adresse email est déjà associée à un compte !')
-										->withInput(
-
-						);
-
-                    }else{
-
-
-
-								DB::table('client')->insert(
-
-								[
-									'profil' => $profil,
-									'nom' => $raison_sociale,
-									'tel' => $tel,
-									'adresse' => $adresse,
-									'password' => md5(env('LEGACY_SELLER_DEFAULT_PASSWORD') ?: throw new \LogicException('Secure seller onboarding is pending; no default seller password is configured.')),
-									'profile' => $profile,
-									'etat' => 'Actif',
-									'profile' => $profile,
-									'email' => $email,
-									'photo' => $tof->storeAs('Image_produit', time(). '_'.$name_tof, 'public'),
-								]
-							);
-
-
-
-						return redirect()->route('nouveau_fournisseur')->with('status', 'Enregistrement effectué avec succes !');
-
-                    }
-
-			}
-
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
 
     function valider (Request $request, $id){
-
-        $profil= "Vendeur";
-        $tel= request("tel");
-        $email= request("email");
-        $raison_sociale= request("raison_sociale");
-        $raison_sociale = strtoupper($raison_sociale);
-        $adresse= request("adresse");
-        $tof=$request->file('tof');
-
-        $name_tof = time().'.'.$tof->getClientOriginalName();
-
-
-		DB::table('client')->where('id', $id)->update(
-
-			[
-				'profil' => $profil,
-				'nom' => $raison_sociale,
-				'tel' => $tel,
-				'email' => $email,
-				'adresse' => $adresse,
-				'password' => md5(env('LEGACY_SELLER_DEFAULT_PASSWORD') ?: throw new \LogicException('Secure seller onboarding is pending; no default seller password is configured.')),
-				'photo' => $tof->storeAs('Image_produit', time(). '_'.$name_tof, 'public'),
-			]
-		);
-
-        return redirect()->route('liste_des_fournisseurs')->with('status', 'Modification effectuée avec succes !');
-
+        abort(403, __('authstage16.unavailable'));
     }
 
 
