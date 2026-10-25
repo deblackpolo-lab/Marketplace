@@ -1,17 +1,50 @@
 # Stage17 authorization and record-ownership matrix
 
-Source review:2026-10-25 UTC, canonical
+Source and native review:2026-10-25 UTC, canonical
 `C:\Users\Nana Kwadwo\Documents\Marketplace`, branch `main`, published Stage16C
 baseline `e7374c5a0749ed2e8583332f4bfce16ea009ddf6`. This matrix describes the
-current Stage17 working source. It is not a production-readiness claim or evidence
-that new routes were exercised against a native database. Stage17 publication
-remains conditional on complete independent acceptance and exact-file Git review.
+current Stage17 source foundation, published as d19680e. Native acceptance below
+supersedes its historical source-only execution limits. This is not production
+readiness. Publication follows actual complete independent acceptance and exact-file
+Git review; inspect the containing revision rather than inventing a future hash.
 
 The owner request `eec809d1-da74-49d1-9c23-64f57b345fa2` authorizes this bounded
 authorization milestone. The coordinator owns shared configuration and permanent
 State/Roadmap/Handoff records; Documentation owns only this new matrix during its
 assigned edit window. No credentials, private records, backup content or proofs
 belong here. Historical Stage15/16 evidence remains in the permanent records.
+
+## Current isolated native acceptance PASS
+
+Owner native request `f164b515-7d29-46b1-acd7-1d6bf3b46885` authorized the existing
+auth-test target and fictional transaction fixtures. The121 declarations/124 actual
+routes and policy/Gate rules below are unchanged from d19680e. Native **1/271 PASS**
+exercised114 ordinary Kernel requests against real MariaDB records: positive own
+profile/list/order reads for A/B, foreign/query/malformed denial, both parent/owner
+line constraints and scoped totals, separate guards/admin self-status, suspended
+denial, session/CSRF checks and blocked admin/seller/product/upload/financial/
+permission/package-diagnostic entry points. Not every route was submitted over HTTP;
+the complete source route-event contract remains separate coverage.
+
+Browser **25/25 PASS** adds fresh en/fr desktop/mobile catalogue, published popup/
+detail/unpublished404, normal locale switches and actual customer/admin/guest/
+suspended/form419 interactions. All137 application responses used one verified PDO
+per request,13 explicit fictional fixture rows and verified rollback to all17-table
+record hashes before response delivery. No committed browser fixtures or identity
+injection. ZeroJS errors/external requests; owned processes/listener stopped.
+
+Security/QA independently accepted actual evidence and final complete protected
+database preservation. Test rows/schema/ledger unchanged, ONLY seven predeclared
+counter advances retained (State lists exact values). Original runtime and all246
+UI files unchanged. Source127/1,389 and safe earlier924/8,093+175/2,043+144/1,277
+PASS. No pixel/accessibility or restore execution claim. Failed pre-fixture profile
+attempts and exact-byte source/diagnostic evidence remain privately preserved.
+
+Stage17 is PASS in this approved isolated local scope. Ordinary flags remain OFF;
+persistent dev_v2 grants/integration are separately excluded. All unresolved business
+operations below stay denied. Exact next candidate is separately approved Stage18
+seller eligibility/approval, capability/ownership decisions and onboarding planning;
+no Stage18 implementation or seller activation is authorized here.
 
 ## Inventory and enforcement
 
@@ -354,7 +387,7 @@ permission to reopen these flows. Public product/cart links may likewise lead
 to deliberate legacy denials. No silent seller, upload, cart, financial or
 administrator management feature is claimed.
 
-## Validation limits, publication and next task
+## Historical source-only validation limits, publication and next task
 
 The Documentation specialist independently prepared the complete static121-route
 declaration inventory without application bootstrap, SQL, tests or browser use.

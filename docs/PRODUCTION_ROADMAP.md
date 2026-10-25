@@ -4,7 +4,40 @@ Last Updated: 2026-10-25 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage17 source/mock authorization foundation PASS; overall PARTIAL (2026-10-25 UTC)
+## Current Stage17 isolated native authorization acceptance PASS (2026-10-25 UTC)
+
+- Owner-authorized native milestone began clean on canonical main/d19680e. Actual
+  Backend/Database/Security/QA/Frontend/Docs participated, maximum3/no descendants.
+  This closeout supersedes historical source-only native-gap wording below.
+- Exact existing auth-test TCP principal/grants/strict sessions/isolation passed;
+  fresh17-table28-row private backup and independently decoded schema/row/manifest
+  verification passed. No new account/grant/database/schema or restore operation.
+- Native1/271 PASS across114 ordinary Kernel requests,13 transaction-scoped fictional
+  rows/solePDO/verified rollback: positive owners, cross-owner and malformed denials,
+  dual-owner lines/totals, separated guards, admin self-status, suspended/CSRF/session
+  checks and denied seller/admin/product/upload/financial/diagnostic operations.
+- Browser25/25 PASS: bilingual desktop/mobile catalogue/quickview/detail/locale
+  roundtrips, published/unpublished access and private boundaries. All137 application
+  responses verified their own sole-PDO fixture rollback before sending; zeroJS
+  errors/external requests. Actual owned worker/server exit and8047 absence passed.
+- Final independent read-only preservation PASS: BOTH protected databases exact;
+  all17 test-table records/schema/ledger equal, only seven predeclared counter
+  advances retained (see State). No counter reset. Original79 runtime files/copies,
+  .env/default flags and all246 UI files unchanged. No production/pixel/restore claim.
+- Safe source/regression1,370 tests/12,802 assertions PASS plus native1/271;
+  PHP syntax/XML checks PASS. Security/QA accepted actual native/browser/preservation;
+  Frontend accepted functional interaction and source preservation. Two reviewed
+  pre-fixture profile failures and recovery comparisons remain private.
+- **Stage17 PASS in this bounded local scope.** Persistent development auth remains
+  OFF and order-read privileges unchanged. No seller activation/payment/production
+  readiness or automatic Stage18 authorization. Eleven-file exact reviewed checkpoint
+  is owner-authorized after full acceptance; inspect containing Git/remote revision.
+- **Exact next candidate:** separately approve Stage18 seller eligibility/approval,
+  authoritative ownership and capability decisions plus a minimal onboarding plan.
+  Stage18 implementation is unstarted. Detailed evidence/limits/recovery in State,
+  portable Handoff and authorization Matrix.
+
+## Historical Stage17 source/mock authorization foundation PASS; overall PARTIAL at that cutoff (2026-10-25 UTC)
 
 - Canonical main began clean at published Stage16C closeout
   `e7374c5a0749ed2e8583332f4bfce16ea009ddf6`; older pending-publication wording
@@ -1050,10 +1083,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 17: Roles, authorization, and ownership
 
 - Objective: Roles, authorization, and ownership.
-- Status: Source/mock foundation PASS,2026-10-25; overall PARTIAL pending native/runtime acceptance. No persistent enablement.
+- Status: PASS for approved source/native/browser isolated local acceptance,2026-10-25. No persistent enablement or production certification.
 - Acceptance criteria: Deny-by-default policies/middleware for roles, record ownership and all mutations; anonymous/unpublished access tests; retain legitimate admin access.
-- Dependencies/blockers: Recoverable isolated auth-test baseline, canonical-positive fixture/counter disposition and native acceptance; separately approved runtime order/line read privileges. Administrator/seller/product/financial decisions remain denied.
-- Verification/commit reference: Starting main/e7374c5;27-file source/test/docs checkpoint follows independent acceptance and actual Git verification. Stage17Source95/1,323 plus Stage15/16 safe regressions PASS; complete124-route matrix/selected Kernel/mock evidence, UI preservation. No native SQL/browser certification.
+- Dependencies/blockers: Isolated baseline/backup/strict scoped connection/positive fixtures/rollback accepted; persistent dev_v2 order-read privileges and enablement remain separately excluded. Unresolved administrator/seller/product/financial business operations remain denied.
+- Verification/commit reference: Source foundation published main/d19680e; current eleven-file native acceptance checkpoint uses containing commit/verified remote. Native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses, source127/1,389 plus safe Stage15/16 regressions PASS. Security/QA accepted actual preservation; all246 UI files unchanged. No restore/production claim.
 
 ## Stage 18: Seller registration and dashboard
 
@@ -1161,13 +1194,12 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Stage17 source/mock authorization foundation is PASS; overall Stage17 is PARTIAL.
-The exact next candidate is a separately scoped Stage17 native acceptance and
-runtime-integration plan with verified recoverable auth-test baseline, approved
-canonical-positive fixtures/counter disposition, exact scoped isolation/rollback
-checks and any proposed runtime order-read privileges. No grants or SQL follow
-from this source checkpoint. Stage18 is the next numbered stage and remains
-unstarted/separately gated. Preserve original/test/dev_v2 databases, fixtures,
+Stage17 source/native/browser authorization acceptance is PASS within the isolated
+scope recorded above. The exact next candidate is separately approved Stage18 seller
+eligibility/approval, authoritative ownership/capability decisions and onboarding
+planning. Stage18 implementation remains unstarted. Persistent runtime switching,
+order-read grants and authentication enablement require separate exact authorization.
+No grants or SQL follow from this checkpoint. Preserve original/test/dev_v2 databases, fixtures,
 scoped accounts, old runners and all historical evidence. Do not replay consumed
 initialization/provisioning/migrations. Persistent foundation/notifications remain
 OFF; real mail/payment, production, destructive recovery and offre deletion remain

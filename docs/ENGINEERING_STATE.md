@@ -2,7 +2,120 @@
 
 Last Updated: 2026-10-25 (UTC)
 
-## Current Stage17 authorization foundation: source/mock PASS; overall PARTIAL (2026-10-25 UTC)
+## Current Stage17 native authorization acceptance: PASS (2026-10-25 UTC)
+
+Owner request `f164b515-7d29-46b1-acd7-1d6bf3b46885` authorized this isolated native
+acceptance and reviewed publication after full acceptance. Canonical Marketplace,
+`main`, began clean at `d19680e2200d34cede9a4cb090fe2964d6909bf6`. Actual configured
+Backend, Database, Security, QA, Frontend and Documentation specialists participated
+in bounded waves, at most three concurrently, with no descendants. This dated
+closeout supersedes the source-only native-gap/next-task wording below.
+
+**Stage17 PASS within the approved local source/native/browser scope.** This is
+not production certification, persistent development enablement, seller approval
+or permission to begin Stage18. Ordinary authentication/notification flags remain
+OFF. Existing application authorization logic and all246 UI files are unchanged
+from d19680e; the optional native profile is never registered by the ordinary app.
+
+### Isolation, recovery data and actual execution
+
+- Fresh read-only preflight independently verified King /127.0.0.1:3306 /
+  MariaDB10.4.32, complete protected/test inventories, objects, exact historical
+  records/schema/ledger/counters, quiescence, disabled query/audit logging and
+  unchanged global SQL mode. Existing `samass_stage16_test@127.0.0.1` has only
+  USAGE globally and SELECT/INSERT/UPDATE/DELETE/CREATE/ALTER/INDEX on the escaped
+  literal `samass_stage16_auth_test` database; no GRANT OPTION/roles/global access.
+  Actual TCP identity/grants and denied protected/dev/mysql SELECTs passed.
+  CREATE/ALTER/INDEX privileges were not exercised. No grants/accounts changed.
+- The private17-table/28-row backup includes all18 migration records. Two distinct
+  restricted READ ONLY sessions compared full schemas/metadata/records/counters;
+  independent projection/order and decoded typed-row hashes matched preflight.
+  Manifest/archive rereads and hashes passed. Restoration was NOT executed or
+  claimed. Recovery material is retained privately; do not automatically import it.
+- Optional native/bootstrap guards fix the sole MySQL target/account and reject
+  cached/ambient/URL/socket/replica/alternate connections, second PDOs and reconnects.
+  Every actual PDO verifies exact TCP/server/account/grants and six strict modes:
+  ONLY_FULL_GROUP_BY, STRICT_TRANS_TABLES, NO_ZERO_IN_DATE, NO_ZERO_DATE,
+  ERROR_FOR_DIVISION_BY_ZERO, NO_ENGINE_SUBSTITUTION. No global setting changed.
+  Private file sessions/cache/views/bootstrap, stable bcrypt12 fixtures, fake-only
+  notifications/mail and blocked outgoing HTTP keep existing runtime isolated.
+- Native PHPUnit **1 test/271 assertions PASS**, exit0/stderr0: **114 ordinary
+  Kernel requests**, one PDO, one transaction,13 fictional rows, no commits.
+  Legitimate A/B profile/order reads succeeded; foreign/query/malformed identifiers,
+  contradictory order-line ownership/totals, guard crossing, suspended login,
+  seller/ambiguous-owner escalation and unauthorized admin/permission/product/
+  upload/financial/diagnostic requests were denied. Real CSRF/session cookies and
+  ordinary login/logout remained active; no actingAs/session identity bypass.
+- Actual headless Chromium **25/25 grouped browser cases PASS** at13:58:52 UTC:
+  English/French desktop1366x900/mobile390x844 catalogue, settled normal quick-view
+  clicks/close/detail, unpublished HTML/JSON404, canonical locale roundtrips,
+  anonymous/A/B/admin/suspended flows and opaque-origin tokenless form419.
+  **137 application responses** (122 GET/15 POST;66 French) each created the same
+  explicit13 rows in its own verified single-PDO transaction, handled the ordinary
+  Kernel, checked all17 fixture fingerprints and rolled back to baseline BEFORE
+  sending the response. Browser fixtures were never committed for visibility.
+  Statuses:70x200,22x302,6x401,26x403,12x404,1x419; no5xx. Zero JavaScript errors
+  or external requests/successes. No pixel/computed-style/accessibility claim.
+- Browser process/temporary profiles remained private; access streams discarded.
+  Actual worker/server exit and absent8047 listener passed before overall success.
+  Post-native and final independent authoritative/scoped read-only snapshots PASS:
+  `samassmarketdb` and `samassmarket_dev_v2` FULL receipts unchanged. All17 test-table
+  records/counts,118 columns,17 PK/30 secondary indexes,18-entry ledger, objects
+  and normalized schemas match baseline. Global SQL mode/logging/grants unchanged.
+
+Exactly seven predeclared test AUTO_INCREMENT advances remain: client212→215,
+user35→36, categorie1→2, information1→2, commande1→3, ligne_commande1→4,
+produit1→3. Every other counter is unchanged; repeated browser requests reused the
+same IDs and caused no additional advancement. Counters were never reset. Existing
+records are exact; rollback does not imply unchanged AUTO_INCREMENT table options.
+
+### Corrections, validation, independent reviews and checkpoint
+
+Two native attempts stopped BEFORE fixture insertion: an unavailable connection
+API, then the ordinary hashing config's rounds10 fallback versus fixture cost12.
+The optional profile now uses installed getNameWithReadWriteType and explicitly
+bcrypt12. These were test-profile compatibility defects, not authorization-rule
+changes. Full three-database snapshots INCLUDING original counters passed before
+each reviewed retry. Original intents/logs/STOP/manifests/runtime and hash-matching
+failed profile source reconstructions remain private in attempt-one/attempt-two.
+Browser review corrected its test's same-origin tokenless-CSRF assumption before
+execution; Laravel's ordinary same-origin protection was preserved.
+
+Current PHP8.4.27/PHPUnit12.5.40 validation: Stage17Source127/1,389,
+Stage15Pure924/8,093, Stage16Pure175/2,043, Stage16CSource144/1,277, all exit0.
+Total source/regression1,370 tests/12,802 assertions; native1/271 is separate.
+All five new PHP files lint; both Stage17 XML files validate against installed XSD.
+Security and QA independently accepted ACTUAL native/browser/final preservation
+evidence; Frontend accepted all246 unchanged UI files and actual browser receipts.
+Documentation reconciled the bounded scope, historical cutoffs and next task.
+
+Private evidence:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage17-native-20261025T123313Z-381ef6da`.
+Preserve it and the private operator sources; never commit/transfer credentials,
+raw backup, sessions or runtime. All79 original runtime files and their preserved
+copies remain byte-identical; .env/key/default flags and unrelated source stay
+unchanged. No migration, seeder, schema operation, database/account creation,
+GRANT/REVOKE, persistent switch, real provider/payment/mail or production operation.
+
+Exactly eleven checkpoint files: app/Support/Stage17NativeProfile.php;
+phpunit.stage17.xml; phpunit.stage17-native.xml;
+tests/stage17-native-bootstrap.php; tests/Support/Stage17NativeFixtures.php;
+tests/Feature/Stage17NativeAuthorizationTest.php;
+tests/Unit/Stage17NativeProfileSourceTest.php; this State; PRODUCTION_ROADMAP.md;
+CHATGPT_PROJECT_HANDOFF.md; STAGE17_AUTHORIZATION_MATRIX.md. Publication uses the
+owner-authorized reviewed exact-file workflow after acceptance; inspect the
+containing commit and remote main for final publication, not a future self-hash.
+
+**Exact next candidate:** separately approve Stage18 seller onboarding planning:
+decide authoritative seller eligibility/approval, client/admin capability mapping,
+and product ownership before a minimal implementation/test proposal. Stage18 is
+unstarted. Persistent dev_v2 order-read privileges/auth enablement are separately
+excluded and unchanged; missing runtime SELECT is not a blocker for this accepted
+isolated-target test. Financial states/currency/idempotency/immutable snapshots,
+private-file policy, offre deletion and real identity/delivery/production gates
+remain unresolved and denied. Never replay consumed harnesses or widen privileges.
+
+## Historical Stage17 authorization foundation: source/mock PASS; overall PARTIAL at that cutoff (2026-10-25 UTC)
 
 Owner request `eec809d1-da74-49d1-9c23-64f57b345fa2` approved the bounded Stage17
 authorization audit/implementation, source/mock fallback when native isolation

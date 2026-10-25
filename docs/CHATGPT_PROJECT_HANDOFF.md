@@ -11,7 +11,63 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current Stage17 source/mock checkpoint and next task
+## Current Stage17 native acceptance and next task
+
+**Stage17 PASS for the approved isolated local source/native/browser milestone**,
+2026-10-25 UTC. Published starting checkpoint is
+`d19680e2200d34cede9a4cb090fe2964d6909bf6`, canonical `main`, clean before this work.
+The containing eleven-file source/test/documentation checkpoint is eligible for
+the owner's reviewed publication after full acceptance; verify actual Git/remote
+main for its revision. Do not invent a future commit hash. This section supersedes
+historical native-gap, pending-native-approval and next-task wording below.
+
+Configured Backend/Database/Security/QA/Frontend/Documentation participated,
+maximum3 concurrent/no descendants. Fresh King/MariaDB10.4.32 read-only inspection
+verified the existing restricted `samass_stage16_auth_test` account and isolation.
+Private17-table/28-row backup/schema/records/manifest independently verified;
+restoration was not run. No accounts/grants/schema/migrations were changed.
+
+Actual native **1 test/271 assertions**, **114 ordinary Kernel requests** PASS:
+legitimate A/B profile/order reads succeed, cross-owner/query/malformed IDs fail,
+lines require both owner and parent, guards stay separate, admin self-status works,
+suspended/CSRF/session and all unresolved seller/admin/financial boundaries deny.
+Thirteen fictional rows used one verified transaction/PDO and all17 table record
+fingerprints returned to baseline after rollback. Two pre-fixture test-profile
+compatibility failures were preserved, independently reviewed and corrected;
+complete original-counter preservation passed before both retries.
+
+Actual headless browser **25/25 PASS**, en/fr desktop/mobile public catalogue,
+normal settled quickview/detail/locale navigation plus both customer/admin/guest/
+suspended flows and genuine tokenless419. Every one of137 application responses
+used its own sole-PDO transaction with the same explicit13 fictional IDs and
+verified unchanged fixture hashes/rollback BEFORE response delivery. No committed
+browser fixtures. ZeroJS errors/external requests; worker/server stopped/8047 absent.
+All246 UI files unchanged; no redesign or pixel/accessibility certification.
+
+Final independent Security/QA acceptance and authoritative read-only preservation
+PASS: samassmarketdb/dev_v2 complete snapshots unchanged; test records, normalized
+schema, objects, indexes and18-entry ledger exact. Seven declared counter advances
+ONLY: client212→215,user35→36,categorie1→2,information1→2,commande1→3,
+ligne_commande1→4,produit1→3; never reset. Original79 runtime files/copies, .env/key
+and ordinary authentication/notification flags remain unchanged/OFF. Source/pure
+regressions1,370/12,802 PASS; native1/271 is separate. No real provider, production,
+payment, persistent auth switch, protected write, seller activation or Stage18 work.
+
+Private evidence lives under the Stage17-native20261025T123313Z-381ef6da directory
+named in State. Keep backups, DPAPI credentials, session contents and raw runtime
+private. Consumed launchers are one-shot evidence, not commands to replay. Any
+unexpected record/schema/counter change requires STOP and preserved evidence;
+do not reset counters, import backup or widen privileges automatically.
+
+**One exact next task:** separately approve Stage18 seller eligibility/approval,
+authoritative product ownership and admin/client capability decisions, followed by
+a minimal onboarding implementation/test plan. Stage18 implementation is unstarted.
+Persistent dev_v2 order-read grants/runtime integration remain separately excluded;
+they do not invalidate this isolated native acceptance. Financial state/currency/
+idempotency, immutable snapshots, uploads, offre deletion and real identity/delivery/
+production gates remain unresolved and denied. Read current State/Roadmap/Matrix.
+
+## Historical Stage17 source/mock checkpoint and next task
 
 Published starting checkpoint is **`e7374c5a0749ed2e8583332f4bfce16ea009ddf6`**,
 the accepted Stage16C closeout on canonical `main`, clean when Stage17 began.
@@ -368,9 +424,9 @@ into a handoff to compensate.
 
 ## Recorded local database states
 
-The following reconciles the accepted Stage16C `final.json` against its fresh
-preflight on2026-10-25. The coordinator performed native inspection; Documentation
-reviewed its evidence without issuing SQL. Reverify actual target/server/account
+The following reconciles the Stage16C baseline with the accepted Stage17 fresh
+preflight and final preservation on2026-10-25. The coordinator performed native
+inspection; Documentation reviewed evidence without SQL. Reverify target/server/account
 and preservation immediately before any separately authorized future operation.
 
 Server identity: MariaDB 10.4.32, hostname `King`, TCP `127.0.0.1:3306`.
@@ -379,12 +435,12 @@ Server identity: MariaDB 10.4.32, hostname `King`, TCP `127.0.0.1:3306`.
 | --- | --- | --- |
 | `samassmarketdb` | Seven tables including ledger; information 1, categories 3, products 3, client/seller/similar-media 0; six applied business migrations | Original protected local fixture database, unchanged. No Stage 16 auth schema. Never a disposable target. |
 | `samassmarket_dev_v2` | Seventeen tables including ledger/token table;118 columns,17 primary/thirty secondary indexes; old15 ledger rows/batch1 plus IDs16–18/batch2/next19; original seven fictional storefront rows, two verified fictional clients (one suspended/one active), one enabled fictional administrator; role/reset tokens and other business tables empty | Stage16C process-only development integration PASS. Three auth migrations applied once. Client/user next counters3/2. No persistent application switch or production acceptance. |
-| `samass_stage16_auth_test` | Seventeen tables, 118 columns, seventeen primary/thirty secondary indexes, eighteen batch-one ledger entries; seven fictional clients, two synthetic roles, one fictional administrator; zero reset-token/other business rows | Stage 16B acceptance only. Retain database and scoped account; no automatic teardown, migrations replay or use as the marketplace development database. |
+| `samass_stage16_auth_test` | Seventeen tables,118 columns,seventeen primary/thirty secondary indexes,eighteen batch-one ledger entries; seven fictional clients,two synthetic roles,one fictional administrator; zero reset-token/other business rows; seven exact Stage17 counter advances listed above | Retained Stage16B and Stage17 isolated acceptance target. Stage17 fixtures rolled back; original records/schema/ledger preserved. Retain database/account; no teardown, migration replay or use as the ordinary marketplace development database. |
 
-Protected original and retained test schema, ordered-record hashes, counts,
-counters, ledgers and object inventories match Stage16C fresh preflight. Development
-changes match the exact approved schema/identity delta; global SQL mode and logging
-remain unchanged. Do not
+Protected original/development COMPLETE snapshots remain unchanged from the accepted
+Stage16C final baseline. Retained test records, normalized schema, counts, ledger
+and objects are unchanged; ONLY the seven declared Stage17 AUTO_INCREMENT advances
+remain as listed above. Global SQL mode/logging are unchanged. Do not
 substitute this summary for a new backup or fresh target-specific preflight.
 Stage 15's old disposable rehearsal/restore targets were cleaned up under their
 own accepted milestone; this grants no authority to recreate them.
@@ -500,7 +556,7 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16A | PASS for the published secure-authentication source foundation, with disabled persistent defaults. |
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
-| 17 | Source/mock foundation PASS; overall PARTIAL. Native Gates/policies/124-route denial and scoped private reads accepted through95/1,323 source assertions; native isolation/runtime permissions pending. Next task remains Stage17 integration before Stage18. |
+| 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Next candidate: separately approved Stage18 decisions/planning. |
 | 18 | Planned, not implemented/accepted: seller registration, verified onboarding and scoped dashboard. |
 | 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
@@ -521,10 +577,10 @@ financial, production and publication operations retain their separate gates.
 
 ## Continue from another ChatGPT account
 
-The Stage16C final closeout is published at
-`e7374c5a0749ed2e8583332f4bfce16ea009ddf6`; Stage17 source/test/docs follow that
-baseline under the reviewed source/mock checkpoint. Inspect actual Git/remote
-main for the containing revision before claiming publication on another device.
+The Stage17 source foundation is published at
+`d19680e2200d34cede9a4cb090fe2964d6909bf6`; the accepted eleven-file native closeout
+follows under the owner's reviewed publication authorization. Inspect actual
+Git/remote main for its containing revision before claiming publication on another device.
 Never transfer the private credential vault or raw native evidence as a substitute.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and
@@ -556,10 +612,10 @@ Never transfer the private credential vault or raw native evidence as a substitu
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The smallest next owner action is review of the bounded Stage17 native integration
-plan described above: recoverable isolated baseline, canonical fixture/counter
-disposition and any exact runtime read privileges. The source foundation passes;
-overall Stage17 remains PARTIAL. Do not skip directly to Stage18 implementation.
+The smallest next owner action is separate approval of Stage18 seller eligibility,
+authoritative ownership and capability decisions plus onboarding planning. Stage17
+passed the isolated source/native/browser scope above. Stage18 implementation is
+unstarted; persistent dev_v2 order-read grants/enablement remain separately excluded.
 Stage16C migration/provisioning/fixture approvals are consumed; missing local
 evidence does not authorize recreating an initialized database or account.
 Persistent switching stays separately scoped. Keep authentication/notifications
