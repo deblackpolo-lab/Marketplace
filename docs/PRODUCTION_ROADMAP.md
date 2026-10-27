@@ -8,8 +8,10 @@ Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This
 
 - Objectiveb3bff306 authorizes reviewing/publishing exact13 Stage18B paths and a
   verified-hash documentation follow-up, then stopping at Stage18C readiness.
-  Main/d56d0fd/13unstaged/indexempty is the initial pre-publication capture; current
-  Git and later publication record determine actual revision/status.
+  Initial main/d56d0fd/13pending/indexempty is historical. Actual checkpoint
+  `b07ec501506ab6d70d0162e9d06dee4a69b62af3` was pushed normally to private main and
+  local/remote verified2026-10-27 17:03:22UTC. Documentation closeout uses its
+  containing Git revision; inspect HEAD/remote for that revision/publication.
 - Security/QA independently accept retained94/618/186, approval/suspension/races,
   exact7cleanup/final30/empty seller tables/protected-dev/UI252/runtime80 preservation.
   Fresh safe source255/2,352, PHP7/XML2/whitespace PASS; no native rerun/SQL now.
@@ -1320,7 +1322,7 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 - Status: Stage18A source and Stage18B approved isolated onboarding acceptance PASS2026-10-27. Runtime preparation corrected; currentCSRF2/approved52/rollback/race/suspended40, post-runtime regression, independent reviews, exact cleanup/final preservation PASS. Persistent seller enablement and broader operational/dashboard scope remain separate; no production-completion claim.
 - Acceptance criteria: Verified individual onboarding, seller-only dashboard, scoped listings/orders and onboarding recovery tests.
 - Dependencies/blockers: No essential blocker remains within completed isolated Stage18B. Current objectiveb3 authorizes exact13-path publication and documentation follow-up; Stage18C development/execution still requires separate owner decisions. Operational reviewer authority, reapplication/reactivation, KYC/privacy/public store, product ownership and finance remain decisions. No Stage18C/19 implementation authorized.
-- Verification/commit reference: INITIAL pre-publication capture main/d56d0fd,13 pending paths/index empty; objectiveb3 now authorizes publication, with actual verified revision to be recorded after push. Actual94browsercases/618assertions/186HTTP, native rollback5Kernelrequests and race5+5 distinctPDO/observedlockoverlap302302; source255/2,352 before/after runtime PASS. Exact7cleanup2/2/2/1 committed after allgates; final30original/0fixtures/empty seller tables/19tables135cols19primary35secondary4FK20ledger/counters225/39/7/7/21,protected/dev/grants/global preserved. SecurityQAfinalPASS/UI252 unchanged/ownedprocesses0. Evidence/hashes/limits and13-filemanifest in State/Foundation; no catalogue/pixel/production inference.
+- Verification/commit reference: Published Stage18B checkpoint b07ec501506ab6d70d0162e9d06dee4a69b62af3, private main/local-remote match2026-10-27 17:03:22UTC; documentation closeout identified by containing Git revision. Actual94browsercases/618assertions/186HTTP, native rollback5Kernelrequests and race5+5 distinctPDO/observedlockoverlap302302; source255/2,352 before/after runtime PASS. Exact7cleanup2/2/2/1 committed after allgates; final30original/0fixtures/empty seller tables/19tables135cols19primary35secondary4FK20ledger/counters225/39/7/7/21,protected/dev/grants/global preserved. SecurityQAfinalPASS/UI252 unchanged/ownedprocesses0. Evidence/hashes/limits and13-filemanifest in State/Foundation; no catalogue/pixel/production inference.
 
 ## Stage 19: Product and inventory management
 

@@ -15,8 +15,25 @@ evidence of their original scope. A roadmap entry is not operation approval.
 
 Owner objectiveb3bff306 authorizes Stage18B checkpoint publication and Stage18C PLAN
 only. Canonical Marketplace/main began at d56d0fd,13 pending paths/index empty;
-publication is pending at this initial capture. Read the verified publication record
-and actual Git for later revisions rather than inferring a future commit hash.
+that initial baseline is now superseded by the verified publication below.
+
+### Verified Stage18B checkpoint publication
+
+Stage18B implementation/documentation checkpoint `b07ec501506ab6d70d0162e9d06dee4a69b62af3` was
+pushed normally to private `deblackpolo-lab/Marketplace` `origin/main` and independently
+matched local/remote at **2026-10-27 17:03:22 UTC**. The reviewed13-path commit has
+parent d56d0fd; worktree/index were clean immediately after publication. No force
+push, sensitive-history import, database operation or Stage18C implementation.
+
+This documentation-only closeout records that observed publication. Its own exact
+revision/publication state is identified by the containing Git commit: inspect
+current HEAD and remote main rather than inventing a self-referencing hash. The
+initial13-pending/no-publication snapshots below describe their dated cutoffs.
+
+A new account/session should verify canonical main and current local/remote Git,
+read all six permanent instructions/state documents, then seek the exact Stage18C
+approval below. Private evidence, local credentials and operation-specific approval
+do not transfer through repository access. Do not rerun consumed native launchers.
 
 Independent closure acceptance confirms94 cases/618 assertions/186 HTTP requests,
 live CSRF/historical approval/suspension/actual lock races, source255/2,352, exact7
@@ -940,7 +957,7 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
 | 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Published native closeout98656c2; current Stage18A source extension is separately documented above. |
-| 18 | Stage18A source and Stage18B approved isolated onboarding acceptance PASS; INITIAL pre-publication capture: source baseline d56d0fd with13 pending Stage18B paths; objectiveb3 authorizes publication, actual hash/remote verification to follow. Current94 browser cases/618 assertions/186requests plus rollback/race/cleanup/final preservation PASS; source255/2,352 before/after runtime. Final30original/0fixtures,19tables135cols4FK20ledger,counters225/39/7/7/21,protected/dev/UI/runtime preserved. Persistent seller activation and broader operational/business decisions remain excluded; no automatic Stage18C/19 or publication. |
+| 18 | Stage18A source and Stage18B approved isolated onboarding acceptance PASS; Stage18B checkpoint b07ec501506ab6d70d0162e9d06dee4a69b62af3 published and local/remote verified2026-10-27 17:03:22UTC; current documentation closeout is identified by its containing Git revision. Current94 browser cases/618 assertions/186requests plus rollback/race/cleanup/final preservation PASS; source255/2,352 before/after runtime. Final30original/0fixtures,19tables135cols4FK20ledger,counters225/39/7/7/21,protected/dev/UI/runtime preserved. Persistent seller activation and broader operational/business decisions remain excluded; no automatic Stage18C/19 or publication. |
 | 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
 | 21 | Planned, not implemented/accepted: verified sandbox payments, trusted currency, TLS, signed callbacks and idempotency. |

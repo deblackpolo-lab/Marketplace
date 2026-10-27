@@ -5,9 +5,22 @@
 Owner objectiveb3bff306 authorizes independent closure review, publication of the
 exact13 reviewed Stage18B paths and documentation follow-up, and the proposal below.
 Canonical Marketplace/main began at d56d0fd with13 unstaged paths/empty index.
-Publication is pending at this pre-checkpoint capture; inspect the newer State/
-handoff publication record and actual Git for verified revisions. No Stage18C source,
-database, privilege, reviewer or persistent-activation change is authorized here.
+That baseline is now superseded by the verified publication below. No Stage18C source,
+database, privilege, reviewer or persistent-activation change was performed here.
+
+### Verified Stage18B checkpoint publication
+
+Stage18B implementation/documentation checkpoint `b07ec501506ab6d70d0162e9d06dee4a69b62af3` was
+pushed normally to private `deblackpolo-lab/Marketplace` `origin/main` and independently
+matched local/remote at **2026-10-27 17:03:22 UTC**. The reviewed13-path commit has
+parent d56d0fd; worktree/index were clean immediately after publication. No force
+push, sensitive-history import, database operation or Stage18C implementation.
+
+This documentation-only closeout records that observed publication. Its own exact
+revision/publication state is identified by the containing Git commit: inspect
+current HEAD and remote main rather than inventing a self-referencing hash. The
+initial13-pending/no-publication snapshots below describe their dated cutoffs.
+
 
 ### Stage18C: smallest proposed development integration
 
