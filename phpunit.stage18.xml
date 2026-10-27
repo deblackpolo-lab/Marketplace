@@ -7,6 +7,9 @@
         <testsuite name="Stage18Source">
             <file>tests/Unit/Stage18SellerFoundationTest.php</file>
             <file>tests/Unit/Stage18SellerMigrationTest.php</file>
+            <file>tests/Unit/Stage18NativeProfileSourceTest.php</file>
+            <file>tests/Unit/Stage18NativeFixtureSqlTest.php</file>
+            <file>tests/Unit/Stage18NativeDiagnosticSourceTest.php</file>
             <file>tests/Feature/Stage18SellerBoundaryTest.php</file>
         </testsuite>
     </testsuites>

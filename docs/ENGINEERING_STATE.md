@@ -1,8 +1,687 @@
 # Samass Market engineering state
 
-Last Updated: 2026-10-25 (UTC)
+Last Updated: 2026-10-27 (UTC)
 
-## Current Stage18A seller foundation: source PASS; native Stage18B pending (2026-10-25 UTC)
+## Current Stage18B closure and Stage18C planning (2026-10-27 UTC)
+
+Owner objectiveb3bff306 authorizes closure review/publication of the exact13 Stage18B
+paths and a documentation follow-up, plus Stage18C readiness planning ONLY. Canonical
+Marketplace/main began at d56d0fd with13 unstaged paths/empty index. Publication is
+pending at this pre-checkpoint capture; the later verified publication record and
+actual Git supersede it. No Stage18C source/DB/grant/reviewer/activation change now.
+
+Independent closure review confirms retained94 browser cases/618 assertions/186
+requests, historical native approval and races, seven-fixture cleanup, original30/
+empty seller tables/protected-dev preservation, UI252/runtime80 exact and no
+persistent activation. Security1035/Database477/QA1162 file assertions PASS; fresh
+safe Stage18Source255/2,352 PASS, seven PHP lints/two XML-XSD/whitespace PASS. No
+expensive native/browser scenario or SQL connection was rerun for this closure.
+All six configured specialists participate in bounded waves/max3/no descendants.
+
+Existing Git credentials independently verified origin `deblackpolo-lab/Marketplace`
+private/main/push access; read-only remote main equals d56d0fd. Connector404 and
+unauthenticated gh were resolved using the existing Git helper privately, with no
+global credential/config change or credential output. Stage exact13 only after
+independent staged review/sensitive-data checks; normal push only/no force/history import.
+
+Stage18C proposal is recorded in STAGE18_SELLER_FOUNDATION.md. Retained dev baseline
+17tables118columns18ledger28records lacks only seller migrations000019→20. Expected
+19tables135columns35secondary/4RESTRICTFK/20ledger and30records before fixtures;
+batch3 only if fresh baseline matches. Current setup/runtime contracts require
+reviewed adaptation: old fixed auth16–18 paths/grant map, notifications=true, old
+16-table pre-auth backup, old storefront seeder. Proposed two column-scoped seller
+grant additions are SQL proposals only. Keep process-only flags, explicit fictional
+reviewer IDs, verified-active/manual-review policies and non-approved denial;
+resubmission/reactivation/KYC/Stage19/finance deferred. Account/UI unchanged/direct URLs.
+
+**Exact next owner task after closure:** approve concrete Stage18C source preparation,
+dev_v2-only two migration paths/scoped privilege delta/temporary reviewer scope and
+fixture visibility/counters/retention-or-cleanup protocol after a fresh full17-table
+backup. No execution is authorized by this readiness plan. No persistent flags,
+real reviewers, database/privilege modifications, production, payments or notifications.
+
+## Verified Stage18B execution before closure publication (2026-10-27 UTC)
+
+Canonical `C:\Users\Nana Kwadwo\Documents\Marketplace`, main at published Stage18A
+`d56d0fd1b5888053ea78b8c1244a23810cae9e4d`. Owner objective0209
+(`goal-objective.md` SHA256 `8d5dfc6c72d13c1b4e102c500c0bd409892a85fca40acd0d60314b41e1f6eeae`)
+authorized the documented private-directory correction, repeatable non-destructive
+pre-write preparation checks, then ONE native continuation. Binding:
+`explicit-owner-goal0209-stage18b-continuation-20261027`. Actual configured Database,
+Backend, Security, QA, Frontend and Docs participated, maximum3 concurrent/no children.
+All13 existing project changes/index state and every earlier STOP/source/backup were
+preserved. No prior migration, fixture provisioning, B approval, pending/rejection
+scenario or A race was replayed. No Stage18C/19 or automatic publication.
+
+### Preparation correction and fresh prerequisites
+
+The prior115247 failure omitted18 required runtime children. In a fresh private
+context, created `bootstrap`, `storage`, `sessions`, `cache`, `views`, `no-environment`
+under each of browser-runtime/worker-one-runtime/worker-two-runtime. Independent
+owner/ACL/canonical/no-reparse checks PASS. Actual PHP69 checks invoked the existing
+profile guard positively and with a missing-child negative; PHP and Node each
+wrote/read/removed their own18 private probe files. No application/profile/framework
+change. An initial probe byte-count error and copied-fence newline mismatch were
+corrected during authorized preparation, with zero database connections; these
+were not native workflow failures or retries. Prior failed context remains intact.
+
+Fresh authoritative/scoped read-only checks PASS: King/MariaDB10.4.32 at
+TCP127.0.0.1:3306, existing `samass_stage16_test@127.0.0.1` and exact literal
+auth-test-only grants/denied protected access, six actual strict session modes,
+quiescence, all schemas/objects/records/ledger/counters/global mode/logging. Private
+backup independently verified19 tables/37 rows/20 ledger entries using two distinct
+strict READ ONLY sessions, decoded typed records/schema/counters/archive/manifest
+and restricted paths. B presentation captured privately from its verified snapshot.
+No restore, new account/database/grant/global change or protected/dev write.
+
+### Actual ordered acceptance
+
+| Item | Current actual evidence | Limit |
+| --- | --- | --- |
+| Read-only Laravel/Chromium startup and live CSRF |2 cases/25 assertions,6 HTTP requests. Real fictional login/profile read then missing/wrong-token API POST419×2; every actual PDO session verified READ ONLY, strict/sole PDO,0 writes and equal19-table record guards. | Explicit cross-site APIRequestContext fallback checks, not real browser cross-origin attack transport. Laravel origin-or-token protection unchanged. |
+| approved52 |52 cases/364 assertions,108 requests:60×200/24×302/8×401/8×419/8×422. English/French desktop1366×900/mobile390×844. Ownership/forgery/token denials, normal forms, locale navigation/reviewer controls PASS. | Four successful own-profile form submissions produced one SQL update and three legitimate identical-value no-ops. No B-approval replay. |
+| Inactive-owner suspension |5 ordinary Kernel requests/one strict PDO;2 fixture updates,302; outer rollback verifies all19 record fingerprints, committed=false. | Fictional existing B only; no counter allocation. |
+| Final suspension/profile edit race |Two workers,5 Kernel requests each, independent PDO IDs1763/1764; client224 lock held, contender SQL observed, release followed by second acquisition;302/302. Profile edit commits before suspension. | Actual overlap and final B-suspended metadata verified; A/original30 unchanged. |
+| suspended40 |40 cases/229 assertions,72 requests:44×200/16×302/8×401/4×403; bilingual desktop/mobile denial/terminal forms/locale checks PASS,0 writes. | Functional seller/auth/reviewer scope; no catalogue/popup/pixel/full-product certification. |
+| Regression |Stage18Source255 tests/2,352 assertions PASS before and AFTER native/browser execution, PHP8.4.27/PHPUnit12.5.40. Source proofs:worker283/database116/CSRF58/pacing771/arguments10; syntax/readiness PASS. | Explicit safe source-only profile, no stock/native rediscovery. |
+
+Current browser aggregate: **94 cases/618 assertions/186 HTTP requests**, every
+request one verified strict PDO and original-record guards; zero JavaScript errors,
+external requests or unexpected methods. Native worker15 Kernel requests are
+separate evidence. Historical native1/491/105, guest48/80, submission/decision races,
+pending40 and inactive rejection retain accepted hashes/auth scopes without replay.
+
+### Independent acceptance, exact cleanup and final preservation
+
+Security and QA independently accepted all five CURRENT scenarios, four pinned
+historical references, precleanup, post-runtime regression, source and shutdown.
+Frontend accepted functional locale/viewport/UI preservation. Only then the scoped
+cleanup locked exact markers and deleted profiles5/6 → applications5/6 → clients223/224
+→ reviewer38 in one transaction, affected counts **2/2/2/1**. All original30 hashes
+were verified before COMMIT. No broader deletion, restore or counter reset.
+
+Final authoritative plus independent scoped READ ONLY preservation PASS, reviewed
+independently by Security592 and QA597 file assertions: **30 original records,
+zero transient fixtures, both seller tables empty**,19 tables/135 columns/19 primary/
+35 secondary indexes/four exact RESTRICT FKs/20 ordered migration entries. Old18
+ledger entries and installed19–20/batch2 remain exact. Counters retain
+**client225,user39,application7,profile7,ledger21** with no new allocation/reset.
+Protected `samassmarketdb` and development `samassmarket_dev_v2` full receipts,
+schema/objects/grants/global SQL mode/logging remain unchanged. Owned processes0,
+8048 listener0. No unexpected native failure/retry occurred in this continuation.
+
+Private evidence:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T155929Z-32e1f052`.
+Frozen508-path source SHA256 `35ee908c355148a72d474d396989ce4c03e6bf7130affe6118a47a67fdcaff60`;
+runtime preparation `1d073d7c0f5a1db764e17456bc6e0ed5982aff60a52fc7f6f06d3cd1ba1c1499`;
+preflight `5223105c284a7e7022d742a22eb5bc030d0dee93107b678622e578afeda8fdd1`;
+backup `6a037cf237f4acf4553907498d27d87fd11d17868d4dbe646fda7897065aa484`;
+live CSRF `f2a3cb4032428de11c22399eb268a744820b7ab5376b9e92a3e777d79357b928`;
+approved52 `c06040dcf6640d8a06d3d5caa74f9efce5326f9f01a3c4f11c94c7403eb2daab`;
+inactive suspension `aa902f24f175e2e5777aa126d3b8cfe81b8b1032b338ff358bdc51fe494cef11`;
+race `d236142f182fff21e391ca274e7033124b3d80a356f5ad389c0accd6402d0901`;
+suspended40 `119588983bf560e14fab7f88a6d4695d92923e22ec458adcce23b8d9f1445ca2`;
+cleanup `11ff743e40bf6e4f7bb45b32be47cfada5fbcb89588403bfaae37ffc8edd78ec`;
+final preservation `f8529cec9fb2c04a68947fb9f069873f6f9cce2b2bd60a5bd8b72a5af38da66f`.
+All508 source paths matched through final reviews; subsequent four-document
+closeout is authorized documentation drift, not repinned execution evidence.
+Private credentials/archives/session/runtime records remain outside Git.
+
+**Observed Git/next task:** main/d56d0fd, same13 unstaged paths (8 new/5 modified),
+empty index; this continuation changes only four repository documentation records.
+Existing nine source/config/test changes are preserved. No commit/push. Owner review
+of this consolidated Stage18B handoff and uncommitted checkpoint is next; no further
+development milestone or publication is automatically authorized. Persistent
+authentication/notifications/onboarding/activation remain OFF/reviewers empty.
+Real reviewer authority, reapplication/reactivation, KYC/privacy, public store,
+product ownership and financial operations remain separate decisions. This PASS
+is the approved isolated Stage18B acceptance, not production seller enablement.
+
+Final filesystem closeout PASS:478 original paths present, only five intended
+modifications/eight additions; all252 UI files and80 original runtime files/private
+copies exact. Frozen508 source comparison differs only in the four authorized
+closeout documents; other504 paths exact. Whitespace/targeted nonprinting secret
+checks PASS, index empty/owned processes0. Private closeout receipt SHA256
+`e9fe6e0571481571c40a4ab92cf08af6cefdb88367ce778120746e3a392d56db`
+records the checks before this final evidence note, not a future document revision.
+
+## Historical controlled continuation bootstrap STOP before objective0209 correction
+
+Canonical Marketplace/main remains `d56d0fd1b5888053ea78b8c1244a23810cae9e4d`.
+The owner's latest **STAGE18B CONTROLLED CONTINUATION APPROVED** message authorized
+ONE attempt of the reviewed correction plan. It was bound as
+`explicit-owner-stage18b-controlled-continuation-20261027`, with no automatic commit
+or push. Actual configured Database, Backend, Security, QA, Frontend and Docs
+participated in bounded waves, maximum3 concurrent/no descendants. All13 existing
+unstaged paths (8 new/5 modified) and old source/STOP/backup evidence are preserved.
+
+Fresh actual prerequisites PASS: exact King/MariaDB10.4.32/TCP127.0.0.1:3306 and
+scoped `samass_stage16_test@127.0.0.1`, grants/denied protected access, actual strict
+sessions, full protected/dev/test schemas/objects/records/ledger/counters and
+quiescence. Test remains19 tables/135 columns/four RESTRICT FKs/20 ledger/37 rows.
+Independent private backup PASS:19 tables/37 rows, two distinct strict READ ONLY
+sessions and decoded record/schema/counter/archive/manifest/ACL verification.
+B's current owned profile presentation was captured privately from the verified
+snapshot; no inferred old prefix or silent profile repair was used.
+
+Corrected CSRF source uses standard shared-cookie Playwright APIRequestContext,
+fixed loopback/profile POST, explicit cross-site metadata, missing/wrong tokens,
+rate gate, redirects0, forbidden-field fallback,419/zero-write/equal-record guards.
+Laravel's origin-or-token middleware, UI and business code remain unchanged.
+Independent current Stage18Source **255 tests/2,352 assertions PASS**. Inert
+proofs PASS: CSRF58, pacing771, worker283 (including12 installed middleware cases),
+database112, argument10; PHP8.4 lints/Node syntax PASS. These do not prove live CSRF.
+
+**Actual execution STOP at2026-10-27 12:00:52 UTC:** first browser request failed
+during profile initialization, `LogicException` at
+`app/Support/Stage18NativeProfile.php:276`, bootstrap phase. The coordinator omitted
+the six already-required child directories under each of the three private runtime
+bases (`bootstrap`, `storage`, `sessions`, `cache`, `views`, `no-environment`).
+The bases existed; all18 children were absent. The guard raised before Laravel
+application/PDO initialization. Source review had missed this preparation gap.
+No browser cases completed; no application-request/results receipt was produced.
+No new approved52, inactive-suspension, final race or suspended40 result is accepted.
+The operator immediately stopped owned processes; no retry, runtime repair or cleanup.
+This is a private test-harness readiness failure, not an application/CSRF finding.
+
+Separately reviewed fenced READ ONLY failure inspection PASS, independently accepted
+by Security and QA (QA531 receipt checks): **FULL37-row test receipt equals fresh
+preflight**, protected `samassmarketdb` and development `samassmarket_dev_v2` exact;
+original30 unchanged, seven retained fictional fixtures, A/B approved. Counters
+**client225,user39,application7,profile7,ledger21**, all others unchanged. Actual
+grants/global SQL mode/logging/objects/ledger unchanged. No workflow database write,
+counter allocation, migration, provision, grant, restore or cleanup occurred.
+Owned process count0/8048 listener0; Frontend independently rehashed252 UI files exact.
+
+Current private evidence:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T115247Z-32c496e4`.
+Frozen506-path manifest SHA256 `a29ec055611189c918db50fb510b39c842078c060feaedf63cf444c1fd952d2f`;
+preflight `90d03e3c838d94d368db0df0f5a9c29024da3e0cf255d200e62837844f554ff6`;
+backup receipt `3588d7957f105e3d8fdea0f62f88f916d1438f299aacde5c3c5066f3483a54e1`;
+schema `4c6f46e709018c785f2c4778e2c8ee055a0710b33168571c4fccacfe8b19e5d5`;
+server STOP `c32d6806392df29b1a57e137e18d1a3edeed1f92248f13adbed930efa5d8647c`;
+operator STOP `24e13594438837df1b6fa40dc900d1ae8babd1595b864de43cdd92a866b4c746`;
+failure preservation `d0ab82a000eef45fd56e299cf3d7df49cc429a89b5ecf8ae24fecdcd8d47865d`.
+Appended read-only inspection files are outside the frozen manifest; no repin/replay.
+All506 paths matched through execution/review; later four-document closeout is
+authorized documentation drift. No credentials, raw records or private runtime enter Git.
+
+**One exact next task:** owner decision on ONE fresh continuation after preparing
+and independently verifying the existing profile's required18 child directories
+before source freeze/server launch. Use canonical owner/ACL/reparse checks plus a
+source-only negative/positive readiness check of the existing directory contract;
+do not expand the framework/profile or weaken safeguards. Preserve this STOP/context.
+Then fresh read-only preservation, independently verified37-row backup and B capture;
+reuse the reviewed CSRF correction and existing7/A&B approved. Execute approved52
+(skip consumed B approval), inactive-suspension rollback, final suspension/edit race,
+suspended40. Skip pending/rejection/A races; no new rows/counters/DDL/grants. Exact
+conditional cleanup2/2/2/1 only after ALL acceptance/reviews/preservation/shutdown.
+Any new unexpected failure stops again. Current ONE attempt is consumed.
+
+Git remains main/d56d0fd,13 unstaged/index empty/no commit or push; latest owner
+explicitly forbids automatic publication even if future tests pass. Persistent
+auth/notification/seller flags OFF/reviewers empty. Stage18B PARTIAL; Stage19 unstarted.
+Earlier native1/491/105, guest48/80, two302/409 races, pending40 and inactive-rejection
+rollback retain their historical evidence/limits; none was replayed in this attempt.
+
+Final filesystem closeout PASS:478 original paths present/only five intended
+modifications/eight additions; UI252 and original runtime80/private copies exact.
+Only four authorized documents differ from frozen506 source, other502 exact;
+whitespace/targeted nonprinting secret-pattern checks PASS, index empty/processes0.
+Private closeout receipt `7abae93a8010a7dfee925ff5abcb23017bf758d257acda5d1e1ee4d6221c43bc`
+records checks before this final evidence note; it is not a future document hash.
+
+## Historical retained continuation after429: pending40 PASS; approved302 expectation STOP
+
+Canonical Marketplace/main remains published Stage18A
+`d56d0fd1b5888053ea78b8c1244a23810cae9e4d`. Owner reply
+`call_5e03822dbe184affbeef4ed5e36a2723` authorized ONE retained-state continuation
+after the historical429. That continuation ran and has now STOPPED; its authority
+does not permit another browser attempt, fixture repair or cleanup. Configured
+Database, Backend, Security, QA, Frontend and Docs participated in bounded waves,
+maximum3 concurrent/no descendants. No migration replay or application/UI change.
+
+Fresh qualified read-only preflight/schema PASS: retained37 rows/19 tables/135
+columns/19 primary/35 secondary indexes/four RESTRICT FKs/20 ledger entries.
+Independently verified private37-row backup PASS using two distinct strict READ
+ONLY connections, lossless decoded records/schema/counters, archive/manifest/ACL
+verification. No restoration executed. The corrected redirect-aware pacing ran
+without another429 in the completed phases; framework throttles remain unchanged.
+
+- Pending authenticated browser **40 cases/234 assertions/72 requests PASS**:
+  English/French desktop/mobile,64 GET/8 login POST,44×200/16×302/8×401/4×403.
+  All72 requests verified one strict scoped PDO, original records and unchanged
+  full19-table fingerprints; no submission, INSERT, database record write,
+  JavaScript error or external request. Three measured pacing waits, not retries.
+- Inactive-owner rejection **PASS**: five ordinary Kernel requests/one strict PDO;
+  two allowed fixture updates inside an outer transaction, rejection302, then
+  verified rollback of all19 record fingerprints. No committed change/INSERT.
+- Approved browser **STOP after6 completed cases/19 requests**, assertion61.
+  B's ordinary review-form approval completed; owned status/application/profile
+  and locale cases passed. Forged profile identity422 passed. A subsequent
+  same-origin browser POST without a form token returned302 where the test
+  incorrectly expected419. All19 request strict-PDO/preservation guards passed;
+  no SQL exception/server500 was recorded. No later phase or cleanup ran.
+
+The coordinator's token-only browser expectation was incorrect. Installed Laravel
+13 `VerifyCsrfToken` inherits `PreventRequestForgery`: its `handle` accepts a valid
+`Sec-Fetch-Site: same-origin` origin OR a matching token. The application inherits
+this behavior with an empty exception list. Security independently reviewed it;
+QA's inert inherited-middleware proof passed12 assertions without app bootstrap,
+PDO or browser. Actual failed-request headers were not retained: the precise
+historical origin branch remains a source-supported inference. The302 alone does
+not establish a CSRF vulnerability. Do not weaken origin/token checks to fix tests.
+
+Reviewed fenced READ ONLY failure preservation **PASS**: protected
+`samassmarketdb`, development `samassmarket_dev_v2`, all30 original test records,
+normalized schemas/objects/20 ledger/grants/global SQL mode/logging remain exact.
+Exactly seven approved fictional rows remain/37 total: clients223/224, reviewer38,
+applications/profiles5/6, **A approved/B approved**. Counters remain
+**client225,user39,application7,profile7,ledger21**; all others unchanged.
+B's final tokenless302 request recorded one owned-profile update. Its exact current
+presentation was not projected by preservation receipts.
+The request source suggests a name/description change; literal values must not be
+reported as verified or silently restored. Owned browser/server stopped/8048 clear.
+Security accepts preservation only; full acceptance and publication remain unmet.
+
+Private evidence directory:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T041302Z-bff118ee`.
+Frozen504-path source manifest SHA256
+`508c741ee0c4e2084ed31bfa746dc9dbc29024451ebb68f1021480260386d789`;
+backup receipt `4fd14f41c93867c4c63496e09a673be8102bced8e88164cb0eb6ae220f1b5ece`;
+archive `584e59d79e96c599452156417587cced9036d01c0a256ed4a0d1486bc216fd4d`;
+manifest `da0255829586a16909ad858c02236d24ac850c496bcc643a36ce955a05ec713b`;
+pending PASS `5f7353dcffb1f2401f68d8822dd74f6f4d0d8ff30a61df46423c0b51853ffc7a`;
+inactive rejection `0f58d4db0fb10404452793f081b32c2e880824d38bb589e09a0517b262a46786`;
+approved STOP `487a76757895eef1938bed0310eabd5206376cc32bc6133b19084510afa351e2`;
+failure preservation `985de633dc3a97a03f5455b4c02cca70e0b1c8a97ea4fb944b33e2cae692d10d`.
+All earlier STOPs, source manifests and backups remain immutable; never repin or
+replay consumed launchers. Private credentials/records/runtime evidence stay outside Git.
+
+**One exact next task:** owner review/authorization of Foundation's minimal
+retained-state CSRF test correction and remaining acceptance. Use supported
+Playwright request-context transport for explicitly paced missing/wrong-token
+fallback419 checks with explicit cross-site Fetch Metadata and no-mutation guards;
+retain normal browser forms and Laravel protections. Fresh read-only checks,
+independent37-row backup and actual B presentation verification come first.
+Reuse only these seven rows, A/B already approved; skip B approval, pending matrix,
+inactive rejection and A's races. Remaining approved52, rollback-only inactive-owner
+suspension, final suspension/profile-edit race, suspended40. Conditional exact
+child-first7-row cleanup2/2/2/1 only after ALL acceptance, independent reviews,
+preservation and shutdown pass. No new fixtures/counters/DDL/grants or Stage19.
+
+Earlier native1/491/105, anonymous48/80, two actual302/409 races and source
+1,625/15,302 remain accepted within their limits. Latest private source-only
+proofs100 database/285 worker/771 pacing/10 argument/12 middleware assertions are
+not extra native acceptance. Exact13 project paths remain unstaged (8 new/5 modified),
+index empty/main d56d0fd/no commit or push. Four permanent records are updated;
+persistent authentication/notification/seller flags remain OFF/reviewers empty.
+
+Final independent Frontend review accepts the completed subsets and all252 UI
+hashes, not full approved/mobile/reviewer/pixel acceptance. QA's independent48
+receipt assertions and source-only correction-plan review PASS. Final filesystem
+rehash: all478 original paths present, only the five intended modified project
+paths, eight intended additions; all80 preserved runtime files/private copies
+exact. Frozen504-source comparison differs only in these four authorized closeout
+documents; other500 paths exact. Index empty, no owned test process/8048 listener,
+whitespace checks PASS. No additional native run follows from these file checks.
+
+## Historical shared races and429 STOP before the consumed retained continuation
+
+Canonical Marketplace/main remains published Stage18A
+`d56d0fd1b5888053ea78b8c1244a23810cae9e4d`. Owner reply
+`call_91723ea883964202ac0e73475b9439b4` approved the exact seven-row shared-fixture
+protocol and conditional cleanup. The following verified execution supersedes
+earlier unapproved-proposal/empty-seller-table/counter223 records below.
+Configured Backend, Database, Security, QA, Frontend and Docs worked in bounded
+waves, maximum3 concurrent/no descendants. UI and application business code are unchanged.
+
+Fresh qualified preflight, independent private backup and schema verification PASS:
+19 tables/135 columns/four RESTRICT foreign keys/20 ledger entries/30 baseline rows.
+Two distinct strict READ ONLY connections independently verified the archive,
+decoded records/schema/counters and manifest. No restoration or migration replay.
+Scoped writes committed exactly clients223/224 and reviewer38; normal submission
+workflows created applications/profiles5/6. Submission and approval-versus-rejection
+races PASS with distinct strict scoped PDOs, actual held-lock/contender overlap
+and302/409 outcomes. A is approved; B remains pending. The suspension/edit race did not run.
+
+Pending authenticated browser STOP:22 completed cases/42 requests. English desktop11,
+French desktop10 and English mobile login1 passed; the next GET `/seller/application`
+returned429. The stage label still names login; it is not the failure URL. Response
+totals25×200/10×302/4×401/2×403/1×429,36 GET/6 POST. All42 requests retained strict
+single-PDO and original-record guards. No server500 or SQL exception was recorded.
+QA/Security confirmed the driver's route interceptor counted8 application requests
+while the server received11 within32 seconds: three redirect GETs were uncounted.
+Installed Playwright routing handles only the first URL of a redirect chain.
+The743-assertion pacing proof simulated direct interceptions and did not cover
+redirect transport. Existing Laravel throttles remained correctly enforced.
+
+STOP retained all seven approved fixtures:37 total records, A approved/B pending,
+next counters **client225,user39,application7,profile7,ledger21**, others unchanged.
+Separately reviewed fenced READ ONLY failure inspection PASS: protected/dev full
+receipts and all30 original test records/normalized schemas/objects/ledger remain
+unchanged. No retry, cleanup, later native/browser phase, grant or restoration ran.
+Owned browser/server stopped;8048 has no listener. Security, QA and Frontend review
+distinguish accepted subsets from full Stage18B, which remains PARTIAL.
+
+Actual evidence directory:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T035312Z-506d64e2`.
+Frozen505-path manifest SHA256
+`9ea89c960711e70ba70282e4700e90f36f48287571a3330bc5cd2a1ceb9c990d`;
+backup receipt `207332f7a724be6178ff25dacd846e4c7114d19b40bdab02ede4cb74191c146a`;
+pending STOP `155ba6ff844e79ff9bd76a049d71c8a4d1e91660224bf8a5109927d6cc19cfc1`;
+failure preservation `c3b73cdd3a965a7b6bbef75f2a252387db89100943468ad856220003f51b3f2e`.
+The predecessor032834 context failed its first argument-count check before any
+connection. QA/Security proved the null optional-argument defect; the fresh context
+contains only its minimal launcher correction/path substitutions. Both STOPs and
+frozen sources remain immutable. Later four-record documentation edits are closeout,
+not drift during execution; never repin/replay consumed launchers.
+
+Earlier native1/491 over105 Kernel requests, anonymous48/80 and source1,625/15,302
+remain accepted within their limits. All252 UI files remain exact. Persistent
+auth/notifications/onboarding/activation remain OFF, reviewers empty; no Stage19.
+Git: main/d56d0fd,13 intended unstaged paths (8 new/5 modified), index empty,
+no commit/push. Conditional all-acceptance publication is unmet.
+
+**One exact next task:** obtain owner authorization for the reviewed retained-state
+continuation after the private atomic redirect-budget source correction/regression.
+Fresh read-only target/preservation checks and a verified37-row backup precede any
+continuation. Reuse only existing seven markers/IDs; do not reprovision, replay A's
+completed races or resubmit B. Remaining sequence: pending40 browser cases,
+rollback-only inactive-owner rejection, approved53 browser cases including B approval,
+rollback-only inactive-owner suspension, final suspension/profile-update race,
+suspended40 browser cases last. No new fixtures/migrations/grants/counter advances.
+Conditional child-first exact7-row cleanup remains unavailable until ALL acceptance,
+independent reviews, preservation and shutdown pass under the reviewed continuation;
+otherwise retain rows/evidence and stop. Real seller/business decisions remain excluded.
+
+Separate private `failure-review/browser-proposed.cjs` and `redirect-budget-proof.cjs`
+prepare the correction without changing frozen execution source. Their operator directory is
+`C:\Users\Nana Kwadwo\AppData\Local\Temp\samass-stage18-shared-20261027T035312Z-506d64e2`,
+and they are new files outside its505-path execution manifest. Atomic cost2
+reservations cover guarded POST/GET and `/en` canonical redirect chains; persistent
+budgets and framework limits remain unchanged. Independent QA ran the actual
+extracted-function proof:771 assertions PASS, zero browser/network/application/PDO,
+replaying42 receipt paths and the three missed redirects. Mock corrected peak9/60s;
+model assumes at most two requests per known chain and0–1000ms follow-up latency.
+The proposed driver unconditionally refuses execution before imports and has no
+continuation authority. Security/QA accept source preparation only; live success
+and owner continuation remain unverified. No frozen manifest or STOP was changed.
+Final filesystem check:478 original paths contain only five intended modifications,
+plus eight new project files; all252 UI and80 original runtime files/private copies
+match. Only four authorized documentation paths now differ from the frozen505;
+other501 paths remain exact. Whitespace passes; index empty and8048 absent.
+
+## Historical corrected native and anonymous browser subsets (2026-10-27 UTC)
+
+Canonical Marketplace/main remains `d56d0fd1b5888053ea78b8c1244a23810cae9e4d`,
+the published Stage18A baseline. Stage18B began clean there; all subsequent useful
+source and failure evidence are preserved. Actual configured Backend, Database,
+Security, QA, Frontend and Documentation specialists worked in bounded waves,
+maximum three concurrent/no descendants. Full Access did not expand approval.
+
+**Stage18B PARTIAL:** the installed schema, corrected sequential native workflow,
+anonymous bilingual browser subset and preservation checks PASS. Authenticated
+seller/reviewer browser workflows, common-row multi-connection concurrency and
+the specific inactive-owner rejection/suspension cases remain unaccepted. They
+must not be inferred from source tests or sequential locks. Shared fictional
+fixture COMMIT and exact cleanup are not authorized; conditional all-acceptance
+Git publication remains unmet. No Stage19 work or production readiness is claimed.
+
+### Authorized continuation and verified target
+
+Owner reply `call_b0ce2c839f9e48989ce660d61d5a364d` approved ONE corrected
+rollback-only native attempt. Reply `call_a43746fe48fe4e6fb15d3caeee7c5089`
+separately approved the existing fenced privileged READ ONLY inspection helper
+for protected/dev/test preservation. It permits SELECT/SHOW and exact read-only
+session/transaction operations; it was never a migration/test write fallback.
+All fixture writes used only `samass_stage16_test@127.0.0.1` on existing
+`samass_stage16_auth_test`, King/MariaDB10.4.32/TCP127.0.0.1:3306.
+
+Fresh qualified read-only preflight matched the retained19-table baseline.
+Private backup verification passed:19 tables/30 rows/20 ledger records, two
+distinct scoped strict READ ONLY snapshots, independently decoded schema/records/
+counters, archive/manifest rereads and restricted ACLs. No restoration ran.
+Scoped literal database-only privileges, denied protected/dev/mysql access,
+actual six-mode strict sessions, quiescence, configuration and logging/global
+SQL mode passed. No accounts/grants/global settings/databases were changed.
+
+The original operation installed ONLY000019 then000020 once with standard
+Laravel. They were NOT replayed. Actual accepted totals remain19 tables/135
+columns/19 primary/35 secondary indexes/four exact RESTRICT FKs/20 ledger rows.
+Old18 ledger rows remain exact; IDs19–20 use batch2, next ledger21. Original17
+normalized schemas and records remain preserved. Both seller tables are empty.
+
+### Actual native and browser acceptance
+
+- Corrected native PASS: PHP8.4.27/PHPUnit12.5.40, **1 test/491 assertions/105
+  Kernel requests/one scoped strict PDO**. Actual approval, approved own-profile
+  behavior, dual-owner separation, rejection, seller suspension, customer/reviewer
+  revocation, suspended-owner approval denial, terminal replay and CSRF/guard/
+  forged-field denials passed. This is sequential HTTP/SQL evidence, not a race.
+- Outer and savepoint rollback PASS across19 record fingerprints. Four fictional
+  clients/one fictional administrator/two application-profile pairs left no
+  committed records. No persistent reviewer assignment/activation. Declared
+  continuation counters client219→223,user37→38,application/profile3→5 remain;
+  ledger21 and other counters are unchanged. No reset/cleanup/restore occurred.
+- Anonymous browser PASS: **48 English/French desktop/mobile cases over80 GET
+  requests** (40×200,24×302,16×401). Login form semantics/visibility, normal locale
+  roundtrips/canonical URLs and anonymous seller/reviewer redirects/JSON denials
+  passed. Every request verified one strict READ ONLY PDO and unchanged19-table
+  baseline; zero JS errors/external/non-GET requests/database writes. No catalogue,
+  product popup, authenticated seller/reviewer or concurrency claim follows.
+- Owned browser/server shutdown passed;8048 has no listener. New guest context
+  explicitly authorizes zero native attempts/migrations/fixture commits/writes.
+  Its four prerequisite copies are provenance-pinned HISTORICAL REFERENCES to
+  the accepted parent receipts, not new native/preflight/backup execution.
+- Final qualified READ ONLY inspection after all browsing PASS: full protected
+  `samassmarketdb`, development `samassmarket_dev_v2` and test receipts equal the
+  accepted native final, including records/counts/normalized schemas/metadata/
+  objects/20 ledger records/exact counters223/38/5/5/21. Global mode/logging remain
+  unchanged. Security and QA independently accepted actual receipts; Frontend
+  source review preserves the locked UI. No recovery restoration was executed.
+
+### Retained failures and evidence precision
+
+The first native attempt stopped after164 assertions with an unexpected server
+error. Earlier reports called it HTTP500; the original generic assertion retained
+neither exact status nor Throwable. The confirmed Eloquent qualified-updated_at
+guard defect and subsequent success do not retrospectively prove its cause.
+Keep the failed source,493-path manifest, backup and STOP unchanged. The narrow
+same-table timestamp correction preserves IDs/fields/bindings/audit/status fences.
+Private diagnostic projection now retains safe exception metadata and actual
+integer response status, excluding messages/SQL/bindings/trace/session/credentials.
+
+The first guest driver stopped with zero completed cases after one READ ONLY
+GET/client200. Source and an inert Chromium reproduction confirmed CSS capitalize
+versus innerText expectation incompatibility; its generic assertion did not
+identify the exact failed comparison. Correcting visible textContent checks in a
+fresh read-only context was an ordinary test correction; locked CSS was unchanged.
+Its STOP/source/502-path manifest and separate preservation receipt remain intact.
+No second native write attempt followed the successful authorized continuation.
+
+Private continuation evidence:
+`C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T021759Z-28fcd4f5`.
+Backup SHA256 `70dfd891a669498ff65c6a5c18c097cfdb2ab8c4c6840c04a61158feeebf7921`;
+native `8d1a59e94c73411aa60031d8d3765b3f55a7d0209d53309129d2dde804e2ac8f`;
+final post-browser preservation `7a62bd71b8a3f7f20436a01b87a676acf62f128af9309fb593b7a526298c2a44`.
+Successful guest evidence is in sibling `stage18-native-20261027T025848Z-f749d17e`;
+browser SHA256 `78dc07e479f16dc4b74709511b9534ea51e3c8350c3132ab4d0e79c1ba8ea17f`.
+Original/frozen manifests remain immutable; do not replay consumed launchers or
+clear failures. Private records, credentials, keys, sessions and raw logs stay out
+of Git/documentation.
+
+### Source validation, checkpoint and one exact next task
+
+Current Stage18Source **255/2,352 PASS**, independently repeated by QA; the four
+safe suites already run in this goal total1,370/12,950. Combined source acceptance
+is **1,625 tests/15,302 assertions PASS**, separate from native1/491 and guest48.
+SQL-definition/privacy/guard tests do not imply additional native execution.
+All252 UI files remain unchanged. Ordinary auth/notification/seller flags remain
+OFF and reviewers empty. Application business logic/routes/views/locales,
+20 migration definitions, `.env`, dependencies and agent configuration are unchanged.
+
+Final filesystem preservation PASS:478 original source/local-config paths have
+only the five intended modifications; eight new files complete the13-path scope.
+All80 original runtime files and both sets of private preservation copies match,
+with no runtime additions. Seven new PHP files lint under8.4.27; both dedicated
+XMLs pass installed PHPUnit XSD; tracked/untracked whitespace and nonprinting
+credential-shape checks pass. Both auth environment flags are absent, using false
+config defaults, with no ambient override. Source receipt differences after
+execution are the four authorized documentation edits; frozen manifests retain
+their executed versions. Cached origin/main equals local d56d0fd (0ahead/0behind),
+without a fresh remote-fetch claim.
+
+Git remains main/d56d0fd, **13 intended unstaged files:8 new/5 modified**, nothing
+staged/committed/pushed. See [exact manifest and remaining operation proposal](STAGE18_SELLER_FOUNDATION.md).
+**One exact next task:** owner review/approval of that bounded seven-row committed
+fictional shared-fixture protocol and conditional exact cleanup, needed for the
+remaining authenticated bilingual seller/reviewer browser and common-row races.
+It predeclares client223/224, reviewer38, application/profile5/6 and counters
+225/39/7/7/21, fresh backup/preservation, process-only capabilities and failure
+retention. NO such fixture COMMIT/cleanup is executed or authorized by this record.
+Real reviewers, resubmission/reactivation, KYC/retention, product ownership and
+financial capabilities remain separate decisions.
+
+## Historical first Stage18B attempt: migrations/preservation PASS; native stopped (2026-10-27 UTC)
+
+Owner request `98a679d1-84a2-446b-b542-9433f7498ff3` authorized the bounded
+native milestone, including exactly two seller migrations and transaction-only
+fictional acceptance on existing `samass_stage16_auth_test`. Canonical
+`C:\Users\Nana Kwadwo\Documents\Marketplace`, `main`, began CLEAN at published
+Stage18A `d56d0fd1b5888053ea78b8c1244a23810cae9e4d`. The prior18A and older
+sections below are historical. Actual configured Backend, Database, Security,
+QA, Frontend and Documentation specialists participated in bounded waves,
+maximum three concurrent/no descendants. Full Access did not expand approval.
+
+**Stage18B PARTIAL.** The two migrations and independent preservation passed.
+The first native authorized approval POST returned an unexpected server error
+(original exact status unretained; previously reported as500); execution
+stopped, its outer transaction rolled back, and no native retry/browser/race,
+cleanup, restore, counter reset, migration replay, Git commit or push followed.
+Conditional publication requires ALL acceptance to pass; that condition is unmet.
+
+### Verified preparation and actual migration execution
+
+- Fresh qualified READ ONLY preflight confirmed King/MariaDB10.4.32,
+  TCP127.0.0.1:3306, exact scoped test identity/grants and denied protected/dev/mysql
+  reads through that identity. Protected/dev/test complete schema, objects,
+  ledger, records and counters matched accepted historical receipts. Cached/URL/
+  alternate connection settings and default flags were checked. Query/audit
+  logging and competing peers were checked. Qualified privileged inspection was
+  fenced to reads; migration/test execution never used administrator credentials.
+- `samass_stage16_test@127.0.0.1` retains global USAGE only and
+  SELECT/INSERT/UPDATE/DELETE/CREATE/ALTER/INDEX on literal escaped
+  `samass\_stage16\_auth\_test` only; no roles, global privileges, GRANT OPTION,
+  new account/grant/database or protected access. Every actual scoped connection
+  verified strict six-mode SESSION configuration; global mode is unchanged.
+- Private17-table/28-row backup (including18 ledger entries) passed two independent
+  restricted READ ONLY snapshots, reverse projection/order, lossless decoded
+  records/schema/counters, manifest/archive rereads and owner-restricted ACL checks.
+  Restoration was NOT executed or claimed.
+- Exactly `2026_10_25_000019_create_seller_application_table.php` then
+  `2026_10_25_000020_create_seller_store_profile_table.php` ran once through one
+  standard Laravel ConsoleKernel migrate call, sole verified scoped PDO. Source
+  SHA256 values: `874796420b6a1345f369264be6bbfee4b95b754779ffae708ccc5615ddd936f9`
+  and `bc30bf33579a3e40034c354b32a75e29c7306b8b07d99b2128f13ff6143cbde6`.
+  A source-only ledger-order predicate correction and real framework recording
+  proof (29 assertions/11 DDL definitions/two ledger inserts, zero PDO) preceded DDL;
+  no failed migration or partial-DDL repair occurred.
+- Independent schema inspection accepted19 tables/135 columns/19 primary indexes/
+  35 secondary indexes/four exact RESTRICT foreign keys/20 ledger entries. Old18
+  ledger rows and original17 normalized schemas/records remain exact; new IDs19–20
+  use batch2, next ledger21. Both new tables were empty after migration.
+
+### Actual native failure, rollback and source-only diagnosis
+
+PHP8.4.27/PHPUnit12.5.40 executed one native test: **164 assertions, one failure,
+exit1**, first authorized approval POST at `Stage18NativeSellerTest.php:151`.
+Earlier requests exercised real client logins, CSRF/guard denials, A/B pending
+submissions, duplicate409, owner privacy/escaping, pending activation denial,
+self/unauthorized reviewer denial, forged audit422, missing rejection reason422
+and tokenless419. An assertion count is not full workflow acceptance. Successful
+approval, approved profile ownership, rejection/suspension/revocation/replays,
+common-row concurrency and actual bilingual browser cases remain unaccepted.
+
+The private receipt records NATIVE_INCOMPLETE, acceptance=NULL, ROLLBACK_VERIFIED,
+19 baseline record fingerprints equal, committed=false. Four fictional clients,
+one fictional administrator and two application/profile pairs left no committed
+rows. No persistent reviewer assignment or seller activation was made. InnoDB
+counter consumption is retained, as declared: client215→219, user36→37,
+application1→3 and profile1→3; ledger remains21 and all other counters match plan.
+
+QA independently reproduced a source incompatibility with installed Eloquent:
+it qualifies `seller_application.updated_at`, but the failed native fixture guard
+accepted only bare UPDATE columns and throws before PDO for that exact SQL shape.
+Security independently confirmed the source chain. The original Throwable was
+NOT captured; this is a confirmed harness defect and plausible500 explanation,
+not conclusive attribution or proof that the actual request had no SQL failure.
+Failed source copies, source manifest and STOP evidence are retained. A narrow
+source-only correction/regression is prepared: only matching-table-qualified
+`updated_at` is accepted; owned IDs, fields, bindings, audit and status constraints
+remain enforced. This correction has NOT been retried against MariaDB.
+
+### Final independent preservation and evidence limits
+
+Final READ ONLY verification at02:00:31UTC is PRESERVATION_PASS, explicitly
+prior_failure_present=true and workflow_acceptance_claimed=false. Full protected
+`samassmarketdb` and development `samassmarket_dev_v2` receipts equal preflight;
+all19 test record/count/normalized-schema/metadata/ledger receipts equal the
+accepted post-migration baseline, both seller tables empty, only the four declared
+counter advances remain. Database, Security and QA independently accepted these
+sanitized comparisons. No backup restoration/recovery execution is claimed.
+
+Private evidence: `C:\Users\Nana Kwadwo\.codex\backups\samassmarket\stage18-native-20261027T012643Z-5a11e7b6`.
+Preflight SHA256 `ff30fccc25ce20be426b533934009280334cfda6425d83e3b280ba2e68f04cd9`;
+backup verification `f38a55d8534df8cb858aea49808119c2d6af5bb548daefc79e6af5adfaa87b58`;
+migration `7a0488ca41ffa110581c83b6a043f58628d224d036f099297a69aab43f7650b9`;
+final preservation `8eba6e76bb32c20466fb32803362a86c7b1e5311439024fc843dc8c7ca009668`.
+Original493-path execution-source manifest SHA256
+`156372762579d6ed7756c72ae225f28ae976b32facfd3df8f26bd290d5a4ca6a`
+pins the attempted version, not the later source-only correction. Do not overwrite
+it, repin/replay a consumed launcher or bypass its failure latch. Credentials,
+raw backup/record/session/HTTP evidence and runtime files remain outside Git.
+
+### Current source validation, publication and one exact next task
+
+Fresh safe regression suites PASS: Stage15Pure924/8,093; Stage16Pure175/2,179;
+Stage16CSource144/1,277; Stage17Source127/1,401. Corrected Stage18Source225/2,276
+PASS (including33/127 real-Eloquent guard regressions); aggregate1,595 tests/
+15,226 assertions PASS. The exact file manifest is recorded in
+[Stage18 foundation](STAGE18_SELLER_FOUNDATION.md). Source/pure
+results cannot certify the stopped native workflow. All252 UI files remain
+unchanged; no browser/server was started. Ordinary flags remain OFF, seller
+onboarding=false/activation=false/reviewers=[]; no application business logic,
+routes, views, locales, migration definitions, dependencies or agent config changed.
+
+Final filesystem preservation PASS:478 baseline source/local-config paths have
+only the five intended modified paths; seven new paths give the exact12-file
+manifest. All252 UI files and80 original runtime files/private copies match,
+with no runtime additions. `.env` matches; both auth environment flags are absent
+and retain their false config defaults, with no ambient override. Six new PHP
+files lint under8.4.27; both dedicated XMLs validate against installed PHPUnit
+XSD; whitespace and nonprinting credential-shape checks pass. Independent final
+QA repeats225/2,276 PASS; Security accepts the bounded correction/source diff.
+Port8048 has no listener; no owned server was started. Local main and cached
+origin/main both resolve d56d0fd (0 ahead/0 behind); no fresh remote fetch claimed.
+
+**One exact next task:** owner review/authorization of ONE fresh rollback-only
+diagnostic/native continuation on the retained19-table auth-test baseline after
+the narrow source correction, fresh read-only preflight and reviewed private
+exception capture. Preserve the successful migrations, original failure, archive
+and receipts; do NOT rerun migrations or clear/bypass the old STOP latch. If the
+same two-pair fixture plan is authorized, declare new counters client219→223,
+user37→38, application/profile3→5, ledger21 unchanged BEFORE execution. No committed
+shared fixture/reviewer assignment/cleanup is included; common-row multi-connection
+concurrency requiring such fixtures needs separate exact approval. Browser cases
+must remain local, fictional and without unapproved persistent fixtures.
+
+Current changes are unstaged/uncommitted against main/d56d0fd; no push/publication
+of Stage18B. Real reviewers, reapplication/appeal/reactivation, public store/KYC/
+retention, product/vendor ownership and financial capabilities remain separate
+business decisions. No Stage19 or production readiness is claimed.
+
+## Historical Stage18A seller foundation: source PASS; native Stage18B pending at that cutoff (2026-10-25 UTC)
 
 Owner request `a643cc3d-2c17-437d-ad30-8b2afb2083dc` authorizes this bounded
 source-only implementation and independent review. Canonical Marketplace/main
@@ -3725,7 +4404,7 @@ During Stage 14 browsing, Laravel GC deleted 38 expired sessions already tracked
 
 General marketplace, bilingual English/French, Laravel/Blade preservation, Windows/native PHP/XAMPP development are accepted. Still decide authoritative vendor ownership, category/product publication rules, stock/reservations, marketplace commission/tax/shipping models, settlement/ledger/payout rules, currency, provider support, returns/refunds and legal/geographic scope. Do not invent these business rules in migrations or payment code.
 
-## Exact next task and resuming work
+## Historical Stage16B next task and resuming work (superseded)
 
 Current handoff,2026-10-25: Stage16B acceptance and publication PASS;
 main12e15374d1ba97a49a91f64673b2fd7f1bf0aba7 matches remote. Seven closure/readiness

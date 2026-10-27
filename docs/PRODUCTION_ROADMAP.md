@@ -1,10 +1,197 @@
 # Samass Market production roadmap
 
-Last Updated: 2026-10-25 (UTC)
+Last Updated: 2026-10-27 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage18A source foundation PASS; Stage18B native approval pending (2026-10-25 UTC)
+## Current closure: Stage18B PASS; Stage18C proposal only (2026-10-27 UTC)
+
+- Objectiveb3bff306 authorizes reviewing/publishing exact13 Stage18B paths and a
+  verified-hash documentation follow-up, then stopping at Stage18C readiness.
+  Main/d56d0fd/13unstaged/indexempty is the initial pre-publication capture; current
+  Git and later publication record determine actual revision/status.
+- Security/QA independently accept retained94/618/186, approval/suspension/races,
+  exact7cleanup/final30/empty seller tables/protected-dev/UI252/runtime80 preservation.
+  Fresh safe source255/2,352, PHP7/XML2/whitespace PASS; no native rerun/SQL now.
+- Stage18C needs only two dev_v2 migrations000019→20 after fresh17-table28-row/
+  18-ledger backup/preflight; expected19/135/20ledger/30rows before fixtures. Adapt
+  existing development process/backup contracts minimally, not old launcher replay.
+  Runtime lacks seller-table grants; exact column-scoped two-GRANT proposal requires
+  new approval. Notifications OFF/faked, process-only flags/explicit reviewer IDs.
+- Recommend verified-active apply/manual approval/no implicit admin review authority/
+  no pending-rejected-suspended profile rights. Resubmission/reactivation/KYC deferred;
+  product/inventory Stage19 and payments/payouts excluded. Direct seller URLs/locked UI.
+- Next: owner decides exact Stage18C reviewer/process scope, twoDDL/grants, fixture
+  identities/counters/visibility/cleanup and backup/recovery protocol. No Stage18C
+  implementation, database/privilege changes or real assignment in this task.
+
+## Verified Stage18B execution before closure publication (2026-10-27 UTC)
+
+- Canonical main/d56d0fd, same13 unstaged paths/index empty. Actual six configured
+  specialists/max3/no descendants. Objective0209 authorized correction and one
+  continuation; no prior migrations/provisioning/completed scenarios replayed.
+- Corrected all18 existing runtime children in a fresh private context; restrictive
+  path/owner/ACL/reparse review and PHP69/Node18 writable probes PASS. Fresh scoped
+  preflight/independent private19-table37-row backup/schema PASS. Read-only live
+  Laravel/Chromium startup and missing/wrong-token419×2 PASS before workflow writes.
+- Actual current results:csrf2/25,approved52/364,inactive suspension rollback19
+  fingerprints, actual two-PDO profile/suspension race302/302, suspended40/229 PASS.
+  Browser aggregate94cases/618assertions/186requests; bilingual desktop/mobile,
+  strict sole PDO/record guards/zero JS/external/unexpected methods. No full-product
+  or browser cross-origin attack certification. Four profile forms/one SQL update.
+- Post-runtime regression255/2,352 PASS. Security/QA/Frontend accepted before exact
+  seven-row cleanup2/2/2/1. Final independent preservation PASS:original30/0fixtures,
+  both seller tables empty,19tables135columns4FK20ledger, counters225/39/7/7/21,
+  protected/dev/grants/global mode unchanged. Owned processes/8048 stopped.
+- Persistent flags OFF/reviewers empty. Source/evidence/old STOPs preserved; private
+  data/runtime outside Git. No automatic commit/push, Stage18C orStage19 work.
+- **Exact next task:** owner review of consolidated Stage18B handoff and the13-path
+  uncommitted checkpoint. Publication/next development requires separate authority;
+  real reviewer/resubmission/reactivation/KYC/ownership/financial decisions remain.
+
+## Historical controlled continuation bootstrap STOP before objective0209 correction
+
+- Canonical main/d56d0fd; six configured specialists/max3/no descendants; exact13
+  unstaged paths preserved, index empty. No commit/push authorized or executed.
+- Fresh read-only target/account/grants/strict/preservation checks, verified private
+  19-table37-row backup and schema PASS. B presentation privately captured.
+  Current Stage18Source255/2,352 PASS; CSRF58/pacing771/worker283/database112/args10
+  inert checks PASS. Live CSRF and remaining scenarios remain unverified.
+- ONE authorized continuation STOPPED at12:00:52 UTC, profile directory guard276
+  before application/PDO bootstrap. Coordinator omitted18 required child directories
+  across three private runtimes. Zero completed new browser cases, no workflow
+  writes/counter advances/retry/repair/cleanup. Owned processes/8048 stopped.
+- Security/QA independently accepted full post-failure preservation: test37 equals
+  preflight, protected/dev/original30 exact,7 retained/A&B approved/counters225/39/7/7/21.
+  UI252 unchanged; persistent flags OFF/reviewers empty. Actual hashes in State.
+- **One exact next task:** new owner decision for the same bounded sequence after
+  preparing/verifying existing3×6 runtime children and inert readiness/ACL checks
+  before freeze. Fresh37-row backup/preflight/B capture, approved52, inactive-owner
+  suspension rollback, final race, suspended40; no completed-work replay/newrows/
+  counters/DDL/grants. Conditional exact7 cleanup only after ALL acceptance/reviews/
+  preservation/shutdown. Preserve every STOP; Stage19 remains unstarted.
+
+## Historical pending40 PASS and approved302 expectation STOP before latest attempt
+
+- Canonical main/d56d0fd, six configured specialist roles/max3/no descendants.
+  Owner call5e's ONE retained-state continuation after429 ran and is now stopped.
+- Fresh qualified37-row/19-table135-column/four-FK/20-ledger preflight/schema and
+  independently verified private backup PASS. Pending EN/FR desktop/mobile
+  **40 cases/234 assertions/72 requests PASS**; inactive-owner rejection PASS with
+  outer rollback/all19 fingerprints restored. No new rows/counter consumption.
+- Approved browser STOP after6 cases/19 requests, including B approval. Same-origin
+  tokenless profile POST returned302 where the test incorrectly expected419.
+  Installed Laravel13 origin-first OR token protection explains the incorrect
+  test assumption; actual historical headers/profile values are unretained.
+  Security source review/QA12 inert middleware checks are not live cross-origin proof.
+- Fresh fenced READ ONLY failure preservation PASS, independently accepted by
+  Security and QA: protected/dev/original30/schema/objects/ledger/grants/global
+  mode exact;37 rows/7 retained,A&B approved,counters225/39/7/7/21. All19 request
+  guards strict/sole PDO; no SQL exception/500. No later test/retry/repair/cleanup.
+  Owned processes stopped/8048 absent. Earlier accepted subsets remain bounded.
+- Git main/d56d0fd,13 unstaged paths (8 new/5 modified), index empty/no commit/push.
+  Persistent flags OFF/reviewers empty; UI unchanged; no Stage19. Evidence hashes
+  and exact file manifest are in State/Foundation; all historical STOPs retained.
+- **One exact next task:** owner authorization of Foundation's minimal standard
+  Playwright request-context fallback-CSRF correction and remaining52 approved
+  cases, inactive suspension rollback, final race, suspended40. Fresh read-only
+  preservation/private37-row backup/actual B presentation verification first.
+  Reuse only existing7/A&B approved; skip B approval/pending/rejection/A races;
+  no new fixtures/counters/DDL/grants. Exact conditional cleanup2/2/2/1 only after
+  ALL acceptance/reviews/preservation/shutdown pass. STOP again on unexpected failure.
+
+## Historical shared races and429 STOP before the consumed retained continuation
+
+- Canonical main/d56d0fd; configured six specialists, maximum3 concurrent/no descendants.
+  Owner call917 approved seven shared fictional rows and conditional exact cleanup.
+- Fresh19-table/135-column/four-FK/20-ledger/30-record preflight, independent private
+  backup and schema checks PASS; no migration replay/restoration. Three identities
+  committed; normal workflows created both application/profile pairs. Submission and
+  decision races PASS302/409 with actual lock contention on separate scoped strict PDOs.
+- Pending authenticated browser STOP after22 completed cases/42 requests. The next
+  application GET returned429 after successful English mobile login. Private pacing
+  counted8 of11 application hits by omitting three redirect GETs; Laravel throttles
+  and the locked UI remain unchanged. Remaining mobile/approved/suspended cases,
+  inactive-owner subcases and suspension/edit race are unaccepted.
+- Final READ ONLY failure-preservation PASS: protected/dev and all30 original test
+  records/schema/objects/ledger preserved; seven approved fixtures retained/37 total,
+  A approved/B pending, counters225/39/7/7/21. No retry/cleanup/later execution;
+  owned processes stopped/8048 absent. Actual evidence/hash is in State/Foundation.
+- Earlier native1/491, anonymous48/80 and source1,625/15,302 retain their limits.
+  All252 UI files unchanged, persistent flags OFF/reviewers empty.13 unstaged paths,
+  index empty/no commit/push; all-acceptance publication condition unmet.
+- **Exact next task:** separately approve the reviewed retained-state continuation:
+  fresh37-row backup/preflight, pending40 without B resubmission, two rollback-only
+  inactive-owner subcases, approved53, final suspension/edit race and suspended40 last.
+  No new fixtures/counters/migrations/grants; no replay of A's completed races.
+  Exact conditional7-row cleanup only after ALL remaining acceptance/preservation
+  and independent reviews pass; another unexpected failure retains fixtures/STOP.
+
+## Historical accepted native and anonymous browser subsets (2026-10-27 UTC)
+
+- Canonical Marketplace/main remains published Stage18A d56d0fd. Actual six
+  configured specialist roles worked in bounded waves,max3/no descendants.
+- Two seller migrations installed ONCE;19 tables/135 columns/19 primary/35
+  secondary indexes/four RESTRICT FKs/20 ledger entries accepted. No replay.
+- Separately authorized corrected native PASS:1/491 assertions,105 Kernel requests,
+  one scoped strict PDO,19 record fingerprints restored by outer/savepoint rollback,
+  zero fixture COMMIT. Approved/rejected/suspended/ownership/revocation/guard cases
+  ran sequentially; suspended-owner approval403 passed. Races and specific
+  inactive-owner rejection/suspension remain unverified.
+- Anonymous guest browser48/48 PASS over80 verified READ ONLY GETs, English/French
+  desktop/mobile login forms/locale navigation/denials;0JS/external/non-GET/writes.
+  This does not prove authenticated seller/reviewer forms or catalogue/popups.
+  Owned server/browser stopped;8048 clear. Original native and guest assertion
+  stops remain preserved; original native exact error status was not retained.
+- Final full protected/dev/test preservation PASS:19 schemas/records/20 ledger
+  exact; new seller tables empty; counters223/38/5/5/21; global mode/logging unchanged.
+  Fresh19-table30-row private backup verified; restoration not executed. Existing
+  fenced privileged inspection was separately approved READ ONLY; writes remained
+  scoped. No grants/accounts/global changes/cleanup/production operation.
+- Source255/2,352 plus same-goal safe regressions1,370/12,950 =1,625/15,302 PASS.
+  UI252 unchanged; default flags OFF/reviewers empty.13 intended unstaged paths,
+  no commit/push; conditional all-acceptance publication remains unmet.
+- **One exact next task:** approve the concrete seven-row committed fictional
+  shared-fixture/conditional exact-cleanup protocol in
+  [Stage18 foundation](STAGE18_SELLER_FOUNDATION.md) for remaining authenticated
+  bilingual browser and common-row concurrency/inactive-owner cases. No execution
+  follows from this plan; no migration replay/protected writes/persistent reviewer
+  or activation/privilege change/destructive recovery/Stage19.
+
+## Historical first Stage18B attempt: schema/preservation PASS; native stopped (2026-10-27 UTC)
+
+- Canonical Marketplace/main began CLEAN at published Stage18A d56d0fd. Actual
+  configured Backend/Database/Security/QA/Frontend/Docs worked in bounded waves,
+  maximum3 concurrent/no descendants. Owner request98a679d1 authorized isolated
+  native acceptance; it did not authorize protected/dev_v2 writes or Stage19.
+- Fresh full read-only preflight and independently verified private17-table28-row
+  backup PASS. Exactly two approved migrations ran once under actual scoped strict
+  PDO via standard Laravel. Actual schema19 tables/135 columns/19 primary indexes/
+  35 secondary/four RESTRICT FKs/20 ledger entries PASS; old18 ledger unchanged,
+  new IDs19–20/batch2, next21. No grants/new accounts/databases or admin fallback.
+- Native1 test/164 assertions FAILED at first authorized approval POST with a
+  server-error response; original exact status unretained, previously reported500.
+  Outer rollback verified all19 baseline record hashes/no committed fictional rows.
+  Later approval/profile/rejection/suspension/revocation, concurrency and browser
+  acceptance remain unexecuted/unaccepted. No automatic retry, repair or cleanup.
+- Offline QA/Security confirmed native fixture incompatibility with Eloquent's
+  same-table-qualified updated_at. Narrow source-only correction/regression is
+  prepared, NOT natively retried; original Throwable was not retained, so actual
+  Original server-error causation remains unproven. Preserve failed source/manifest/STOP.
+- Final independent READ ONLY preservation PASS: protected+dev exact,19 test
+  records/normalized schemas/ledger exact, seller tables empty. Only declared
+  counters client215→219,user36→37,application/profile1→3 advanced; no reset.
+  No restore or browser/server run.252 UI files unchanged; all persistent flags
+  remain disabled. Fresh safe source suites and exact changed-file manifest:
+  [Stage18 foundation](STAGE18_SELLER_FOUNDATION.md).
+- **Stage18B PARTIAL; no commit/push:** all-acceptance publication condition unmet.
+  **One exact next task:** owner review/approval of one fresh rollback-only native
+  diagnostic/acceptance continuation after reviewed source correction, fresh
+  read-only19-table baseline and private sanitized exception capture. Preserve
+  installed migrations/evidence; no migration replay or old-latch bypass. Shared
+  committed concurrency fixtures/cleanup require separate exact approval.
+
+## Historical Stage18A source foundation PASS; Stage18B native approval pending at that cutoff (2026-10-25 UTC)
 
 - Canonical Marketplace/main began clean at published98656c2; the attachment's
   expected d19680e is the prior checkpoint. Actual configured Backend/Database/
@@ -1130,10 +1317,10 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 ## Stage 18: Seller registration and dashboard
 
 - Objective: Seller registration and dashboard.
-- Status: PARTIAL. Stage18A source foundation PASS,2026-10-25; native Stage18B and operational activation unaccepted. Both seller flags remain OFF and reviewer list empty.
+- Status: Stage18A source and Stage18B approved isolated onboarding acceptance PASS2026-10-27. Runtime preparation corrected; currentCSRF2/approved52/rollback/race/suspended40, post-runtime regression, independent reviews, exact cleanup/final preservation PASS. Persistent seller enablement and broader operational/dashboard scope remain separate; no production-completion claim.
 - Acceptance criteria: Verified individual onboarding, seller-only dashboard, scoped listings/orders and onboarding recovery tests.
-- Dependencies/blockers: Source customer/seller identity and explicit approval policy accepted. Separate Stage18B auth-test-only two-migration/fictional native acceptance approval is the exact next task. Real reviewers, resubmission/reactivation, public store/KYC/retention, product ownership and financial capabilities remain separate decisions; no Stage19.
-- Verification/commit reference: Clean published baseline98656c2; exact37-file source checkpoint uses its containing Git revision after independent review. Stage18 source137/2,005 plus regressions1,370/12,950 PASS; Security/QA/Frontend source review accepted. All246 existing UI files unchanged. Two additive migrations are unexecuted; no native/browser/DB fingerprint or production claim. See STAGE18_SELLER_FOUNDATION.md for exact manifest, schema and approval/recovery plan.
+- Dependencies/blockers: No essential blocker remains within completed isolated Stage18B. Current objectiveb3 authorizes exact13-path publication and documentation follow-up; Stage18C development/execution still requires separate owner decisions. Operational reviewer authority, reapplication/reactivation, KYC/privacy/public store, product ownership and finance remain decisions. No Stage18C/19 implementation authorized.
+- Verification/commit reference: INITIAL pre-publication capture main/d56d0fd,13 pending paths/index empty; objectiveb3 now authorizes publication, with actual verified revision to be recorded after push. Actual94browsercases/618assertions/186HTTP, native rollback5Kernelrequests and race5+5 distinctPDO/observedlockoverlap302302; source255/2,352 before/after runtime PASS. Exact7cleanup2/2/2/1 committed after allgates; final30original/0fixtures/empty seller tables/19tables135cols19primary35secondary4FK20ledger/counters225/39/7/7/21,protected/dev/grants/global preserved. SecurityQAfinalPASS/UI252 unchanged/ownedprocesses0. Evidence/hashes/limits and13-filemanifest in State/Foundation; no catalogue/pixel/production inference.
 
 ## Stage 19: Product and inventory management
 
@@ -1233,13 +1420,11 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Stage17 source/native/browser authorization acceptance is PASS within the isolated
-scope recorded above. The exact next candidate is separately approved Stage18 seller
-eligibility/approval, authoritative ownership/capability decisions and onboarding
-planning. Stage18 implementation remains unstarted. Persistent runtime switching,
-order-read grants and authentication enablement require separate exact authorization.
-No grants or SQL follow from this checkpoint. Preserve original/test/dev_v2 databases, fixtures,
-scoped accounts, old runners and all historical evidence. Do not replay consumed
-initialization/provisioning/migrations. Persistent foundation/notifications remain
-OFF; real mail/payment, production, destructive recovery and offre deletion remain
-excluded. Existing Stage16C execution evidence remains historical and bounded.
+Stage18B approved isolated acceptance is closed. Exact next development candidate:
+owner-approved Stage18C source preparation and dev_v2 integration protocol described
+in Foundation. Decide the twoDDL paths after fresh17-table backup/preflight, exact
+narrow runtime grants, temporary flags/fictional reviewer IDs and fixture/counter/
+visibility/cleanup disposition before execution. No Stage18C source/DB/privilege or
+identity change is authorized by this readiness plan. Preserve direct localized
+routes/lockedUI/defaultOFF state. Stage19/products/inventory and payments/payouts,
+real notifications/production/resubmission/reactivation/KYC remain separately scoped.
