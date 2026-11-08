@@ -1,6 +1,6 @@
 # Samass Market: ChatGPT project handoff
 
-Last reviewed: 2026-10-27 UTC. Canonical workspace:
+Last reviewed: 2026-11-08 UTC. Canonical workspace:
 `C:\Users\Nana Kwadwo\Documents\Marketplace`; branch `main`.
 
 This is a portable entry point for continuing the existing marketplace. Read the
@@ -11,7 +11,148 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current Stage18B closure and Stage18C readiness handoff
+## Current handoff: bounded mysql.proc recovery PASS (2026-11-08 UTC)
+
+**The approved targeted recovery goal passed. Stage18C requires separate approval.**
+Owner06376a40 authorized exactly one mysql.proc QUICK, fresh preflight and clean-only
+post-verification. No other repair/account/application work was authorized or run.
+main remains `c5498d4c23cee999ceb69796eb612265868ab20e`; exactly these three recovery
+documents remain unstaged/index empty. Earlier uncommitted content is preserved;
+no commit/push or current remote-publication check. Do not replay consumed helpers.
+
+QA freshly verified cold-backup226 files/99,418,023 bytes/hashes/private permissions
+and all proc files (1194 assertions). Backup restoration remains untested. Preflight
+c17 at12:08:20-21 UTC verified King/MariaDB10.4.32/TCP127.0.0.1:3306, existing DBA,
+Aria target, quiet maintenance, account7/scopes/settings and all43 base-table proofs.
+
+**2026-11-08 12:09:04 UTC**, c18: exactly one
+`REPAIR NO_WRITE_TO_BINLOG TABLE mysql.proc QUICK;` returned only statusOK with no
+warnings/errors. Post c19 at12:09:39-40 passed: mysql.proc is readable; COUNT and
+definition inventory0 agree with global information_schema.ROUTINES count/identity
+inventory0. Project routines0 match Oct27. Raw bodies were not retained. No complete
+historical global routine inventory exists in the identified evidence, so zero
+routine loss/historical survival is NOT proved by a readable empty catalog.
+
+Account COUNT/default/PRIMARY/table-scan remain7/exact accepted IDs. Current
+samass_dev_v2_setup, samass_dev_v2_app and samass_stage16_test remain present;
+historical Stage15 test/backup principals remain absent with residual scoped grants.
+No accounts were recreated or credentials tested; historical account loss remains
+unresolved.592 global settings/six stored grant tables/five scope projections match.
+
+All43 application tables now match the complete accepted logical baseline including
+routine-object checks: protected7tables/6ledger/13records, development17/18/28,
+test19/20/30; exact schema/columns/indexes/record hashes/counters and FK0/0/4.
+Error log unchanged at16,530 bytes; MariaDB11612 remains running without restart,
+development servers remain stopped. No physical CHECK TABLE/full incident-history
+or backup-restorability certification. Source/evidence reviewed by actual configured
+Database/Security/QA; private proof under Codex backups,
+`samassmarket/proc-quick-20261108T115912Z-e7f960a3`; State records exact hashes/limits.
+
+**One exact next task:** owner reviews recovery acceptance/limitations and approves
+the existing Stage18C SOURCE-PREPARATION plan. The observed proc/global_priv read
+faults are cleared within verified scope. This goal grants no Stage18C development,
+DDL/grants/fixtures, historical-account recreation, provider work or publication.
+Later SQL needs exact authorization, fresh backup/preservation and scoped-credential
+checks. Keep development servers stopped; leave MariaDB running. No auto fallback,
+upgrade/install, restore, migration, seeder, commit or push occurred.
+
+## Historical handoff: post-repair verification PARTIAL (2026-11-08 UTC)
+
+**Stage18C remains blocked; no further repair is authorized.** Owner objectiveaac6bb29
+authorized only bounded read-only verification and these three documentation
+updates. Preserve the prior warning and assessment evidence; do not replay consumed
+repair/native launchers. Current main/HEAD is
+`c5498d4c23cee999ceb69796eb612265868ab20e`. Exactly ENGINEERING_STATE.md,
+PRODUCTION_ROADMAP.md and this handoff remain unstaged; index empty, no application
+changes, commit/push or current remote-publication verification. Their existing
+uncommitted content was privately preserved before this update.
+
+Last native assessment: **2026-11-08 11:29:26-27 UTC**, connection16, authorized DBA,
+King/MariaDB10.4.32/TCP127.0.0.1:3306, strict read-only session. MariaDB11612 remains
+running; Marketplace development servers remain stopped. Aria/InnoDB available.
+
+Current account COUNT/default/forced PRIMARY/table-scan/finalCOUNT all agree at7,
+the same identifiers visible before repair. Exact known-account reads find
+samass_dev_v2_setup, samass_dev_v2_app and samass_stage16_test at127.0.0.1;
+samass_stage15_test and samass_stage15_backup are absent from all tested paths.
+Their old scoped grant entries remain; no login/credential validity is proved.
+Do not infer that QUICK deleted two records or automatically recreate accounts.
+All592 global setting fingerprints, six stored grant-table fingerprints and the
+five scoped privilege projections exactly match pre-repair evidence.
+
+All three application databases match the accepted Oct27 logical baseline:
+protected7tables/6migrationrows/13records, development17/18/28, test19/20/30;
+43 tables total with exact schema/columns/indexes/record hashes/ledgers/counters.
+Safe objects pass: no triggers/events/checks/partitions; FKs0/0/4, exact columns and
+RESTRICT rules. Full routine-object verification is NOT complete: final mysql.proc
+COUNT failed HY000/1035 and that inspection stopped. No further database operation.
+Error log unchanged at16,530 bytes. Existing private cold-copy proofs are retained;
+backup was not freshly rehashed here, and restoration remains untested.
+
+Configured Database/Security/QA independently reviewed the bounded work. Private
+assessment receipts are under the owner's Codex backups,
+`samassmarket/post-repair-assessment-20261108T112235Z-80499bfc`; state records hashes
+and coverage limits. No raw authentication/customer rows were exposed or retained
+in receipts, no repair/account/grant/flush/restart/restore/migration/application work.
+
+**One exact next task:** owner reviews/approves a separate bounded mysql.proc
+recovery plan after backup, engine and routine-preservation review. A single native
+QUICK repair is a proposed candidate only; state lists SQL and stop conditions.
+There is no complete historical server-wide routine inventory or zero-loss proof.
+Any shutdown/new cold copy/startup requires explicit scope. Historical Stage15
+account recreation is a separate necessity/credential decision. Keep Marketplace
+development servers stopped and MariaDB running; do not begin Stage18C.
+
+## Historical handoff: local MariaDB recovery warning STOP (2026-11-08 UTC)
+
+**Do not resume Stage18C or replay the repair.** The current next task is the
+read-only recovery assessment below; it supersedes older Stage18C next-task text.
+
+Observed Git: main at `c5498d4c23cee999ceb69796eb612265868ab20e`, initially clean.
+This recovery updates only ENGINEERING_STATE.md, PRODUCTION_ROADMAP.md and this
+handoff; changes are uncommitted/unpublished. No remote check, commit or push.
+Private native evidence and credentials do not transfer through Git access.
+
+The owner explicitly approved stopping verified Marketplace development-server
+processes19432/26180/3052, then fresh preflight and ONE account-index QUICK repair.
+Those processes stopped and loopback8000 ceased listening. MariaDB11612 remained
+running without restart. Fresh preflight verified King/MariaDB10.4.32 at
+127.0.0.1:3306, Aria mysql.global_priv, authorized DBA identity and no competing
+database operations. QA freshly verified cold-backup226 files/99,418,023 bytes,
+private ACLs/all retained manifests (1194 assertions); restoration is untested.
+
+Pre-repair preservation passed for protected7 tables/6 migration rows/13 records,
+development17/18/28 and test19/20/30, including all base-table schema/index/row/
+counter fingerprints against Oct27 evidence. Full routine/object checks were not
+performed because mysql.proc remains separately unresolved. COUNT9 versus seven
+enumerated account identities remained inconsistent before repair.
+
+At **10:30:48 UTC** exactly one authorized
+`REPAIR NO_WRITE_TO_BINLOG TABLE mysql.global_priv QUICK;` returned warning
+`Number of rows changed from 9 to 7`, then statusOK. Separate SHOW WARNINGS was
+empty, but the result-set warning correctly triggered `repair_not_clean_ok` STOP.
+**No post-repair SQL ran.** Post-repair account/privilege/application preservation
+is unverified; do not infer that the repair deleted two records or recovered all
+historic accounts. No mysql.global_priv Priv JSON/authentication hashes were
+queried; business snapshots processed rows in memory without exposing or retaining
+raw credentials/customer rows in receipts. No account was recreated and no
+privileges were flushed or changed by DCL.
+
+Configured Database/Security/QA reviewed the bounded work; complete response,
+one-shot receipts, preflight fingerprints, backup proofs and logs remain privately
+under `samassmarket/global-priv-quick-20261108T101032Z-cbf530f0` in the owner's Codex
+backup directory. ENGINEERING_STATE.md records response/failure hashes and limits.
+No retry/fallback/proc repair, restore, application writes, migrations or Stage18C.
+
+**One exact next task:** obtain specific owner approval for a READ-ONLY
+post-warning assessment: ordinary/indexed account counts and identities, known
+scoped principals, non-authentication privilege metadata, settings and fingerprints
+for samassmarketdb, samassmarket_dev_v2 and samass_stage16_auth_test. Keep Marketplace
+development servers stopped; leave MariaDB running and preserve the evidence.
+This does not authorize another repair, account reconstruction, grants/flush,
+restart or restoration. Reverify live state first.
+
+## Historical Stage18B closure and Stage18C readiness handoff
 
 Owner objectiveb3bff306 authorizes Stage18B checkpoint publication and Stage18C PLAN
 only. Canonical Marketplace/main began at d56d0fd,13 pending paths/index empty;

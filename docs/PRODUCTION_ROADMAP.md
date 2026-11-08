@@ -1,10 +1,83 @@
 # Samass Market production roadmap
 
-Last Updated: 2026-10-27 (UTC)
+Last Updated: 2026-11-08 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current closure: Stage18B PASS; Stage18C proposal only (2026-10-27 UTC)
+## Current recovery closeout: targeted mysql.proc goal PASS (2026-11-08 UTC)
+
+- Owner06376a40 authorized one exact mysql.proc QUICK after fresh gates, then
+  clean-only verification. Configured Database/Security/QA participated, max3.
+- Fresh cold-backup verification1194 assertions passed:226files/99,418,023bytes,
+  unchanged manifests/private permissions/procfiles. Restorability remains untested.
+- Preflight c17 at12:08:20-21 verified King/10.4.32/TCP/Aria/DBA/quiet maintenance,
+  account7, unchanged scopes/settings and all43 application baselines.
+- Exact `REPAIR NO_WRITE_TO_BINLOG TABLE mysql.proc QUICK;` ran ONCE at12:09:04 UTC,
+  c18: sole statusOK, no warnings/errors. Post c19 at12:09:39-40 PASS.
+- mysql.proc definitions/count and global I_S.ROUTINES now work and both have0
+  routines/identical identity sets. Project0 matches Oct27; no global historical
+  routine baseline/zero-loss proof. Account7 and its three present/two absent
+  Samass principals unchanged; no account recreation or credential testing.
+- All43 application tables/full relevant objects/records/indexes/counters/ledgers
+  match baseline;592 global settings, six stored grant tables and five scoped
+  privilege maps unchanged. Error log unchanged. No further SQL recovery required
+  by the currently observed read faults; no general physical-health certification.
+- **One next task:** owner accepts bounded recovery and approves the existing
+  Stage18C source-preparation scope. Stage18C is ready for separate approval;
+  database/grant/fixture execution still requires exact authority/fresh checks.
+- Same three docs unstaged at main/c5498d4, index empty/no code changes/commit/push.
+  No new accounts/grants, restart, fallback, upgrade/install, restore or Stage18C.
+
+## Historical recovery gate: read-only assessment PARTIAL (2026-11-08 UTC)
+
+- Objectiveaac6bb29 authorized read-only post-warning verification and three-document
+  updates only. Configured Database/Security/QA participated, max3/no descendants.
+- Native connection16 at11:29:26-27 UTC verified the same King/10.4.32/TCP server,
+  authorized inspector and strict read-only session. Development servers remain
+  stopped; MariaDB11612 remains running without restart.
+- Current mysql.global_priv COUNT/default/PRIMARY/table-scan/finalCOUNT agree at7;
+  IDs equal the previously observable seven. Three current Samass accounts are
+  present; the two historical Stage15 principals are absent, with residual scoped
+  grant entries. Historical account survival/credential validity remain unproven.
+- All43 application tables match accepted schema/index/count/record/ledger/counter
+  fingerprints: protected7/6ledger/13records, development17/18/28, test19/20/30.
+  Safe object checks pass, including exact four test FKs. All592 global settings,
+  six stored grant tables and five scoped privilege projections are unchanged.
+- LAST inspection of mysql.proc failed HY000/1035 and stopped; routine catalog
+  health remains unverified. No complete recovery PASS and no Stage18C execution.
+- **One next owner decision:** approve a separate mysql.proc recovery procedure
+  after backup/engine/routine-preservation review. Native QUICK is a candidate,
+  not authorized SQL or a guaranteed1035 fix. No global_priv retry/account
+  recreation/grants/flush/restart/restore follows automatically. Details in state.
+- Same three recovery documents remain unstaged on main/c5498d4; application code
+  unchanged, no commit/push. Existing private backups/evidence remain preserved.
+
+## Historical recovery gate: account-table warning STOP (2026-11-08 UTC)
+
+- Stage18B's historical acceptance remains recorded below. Stage18C is blocked by
+  unresolved local system-table recovery; no Stage18C implementation occurred.
+- Owner-approved Marketplace server shutdown established the maintenance window;
+  MariaDB remained process11612 without restart. King/10.4.32/TCP127.0.0.1:3306,
+  Aria target and authorized DBA identity passed fresh preflight.
+- Configured Database, Security and QA participated independently, max3/no nested
+  delegation. Cold-backup226-file/99,418,023-byte hashes/private permissions passed
+  fresh1194-assertion QA verification; restorability remains untested.
+- BEFORE repair, all43 application base-table/schema/index/ledger/row/counter
+  receipts matched the Oct27 baseline. Full routine/object health was not verified.
+- Exactly one authorized `REPAIR NO_WRITE_TO_BINLOG TABLE mysql.global_priv QUICK;`
+  ran at10:30:48 UTC. It returned warning `Number of rows changed from 9 to 7`,
+  then statusOK. Acceptance **STOPPED**; no post-repair SQL or retry followed.
+- Current indexed account consistency, permissions/authentication and post-repair
+  application fingerprints remain unverified. The warning does not prove this
+  repair deleted two accounts; only seven identities were enumerable beforehand.
+  `mysql.proc` remains independently unresolved and untouched.
+- **One next task:** owner-authorized READ-ONLY post-warning account/privilege/
+  settings/three-database preservation assessment. No further repair, account
+  recreation, grants, flush, restart, restore, migration or Stage18C is authorized.
+- Recovery documentation is local/uncommitted at observed main/c5498d4; no push.
+  Full result and private evidence references are in ENGINEERING_STATE.md.
+
+## Historical closure: Stage18B PASS; Stage18C proposal only (2026-10-27 UTC)
 
 - Objectiveb3bff306 authorizes reviewing/publishing exact13 Stage18B paths and a
   verified-hash documentation follow-up, then stopping at Stage18C readiness.

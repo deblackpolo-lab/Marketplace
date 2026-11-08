@@ -1,8 +1,234 @@
 # Samass Market engineering state
 
-Last Updated: 2026-10-27 (UTC)
+Last Updated: 2026-11-08 (UTC)
 
-## Current Stage18B closure and Stage18C planning (2026-10-27 UTC)
+## Current targeted mysql.proc recovery: bounded goal PASS (2026-11-08 UTC)
+
+Owner objective06376a40 authorized ONE mysql.proc QUICK repair after fresh safety
+gates and clean-only read-only verification. Canonical Marketplace/main remains
+`c5498d4c23cee999ceb69796eb612265868ab20e`. The same three uncommitted recovery
+documents were privately preserved before these additions; application code/UI
+and earlier evidence were not changed. No commit, push or remote-publication check.
+Configured Database/Security/QA reviewed the exact source and bounded operations,
+max3/no descendants; only the coordinator executed native SQL.
+
+Fresh QA verification at12:01:37-39 UTC passed1194 assertions: all226 cold-backup
+files/7 directories/99,418,023 bytes independently rehashed against all three
+retained manifests, private ACLs/reparse checks and mysql.proc.frm/MAI/MAD presence.
+The cold copy and older backups were not altered. Restoration remains untested;
+the backup is not proof of healthy pre-incident system tables or complete routines.
+
+Preflight at **12:08:20-21 UTC**, connection17, verified King/10.4.32/TCP127.0.0.1:3306,
+the authorized existing DBA identity, Aria mysql.proc, normal recovery settings,
+no competing database workflow, seven consistent account identifiers and unchanged
+scoped privileges/settings. All43 application base-table and safe-object receipts
+matched the accepted Oct27 baseline. No failing proc/routine probe was repeated
+before repair. Marketplace development servers remained stopped; MariaDB process
+11612 was never stopped/restarted.
+
+At **2026-11-08 12:09:04 UTC**, connection18, exactly one statement executed:
+
+```sql
+REPAIR NO_WRITE_TO_BINLOG TABLE mysql.proc QUICK;
+```
+
+Complete result: one row `mysql.proc | repair | status | OK`; separate SHOW WARNINGS
+returned an empty array. No warning/error or non-OK result occurred, so authorized
+post-verification proceeded once at **12:09:39-40 UTC**, connection19.
+
+**Current read-error recovery and preservation PASS:** mysql.proc COUNT and full
+definition read succeeded with0 rows. Global information_schema.ROUTINES returned0
+rows, with count and normalized schema/name/type identities matching mysql.proc;
+definition/metadata digests were retained, never raw routine bodies. Project routine
+counts0 match the historical Oct27 empty-project baseline. No complete pre-incident
+SERVER-WIDE routine inventory was identified, so historical routine survival and
+zero routine loss are NOT proved merely by current readable empty catalogs.
+
+mysql.global_priv COUNT/default/PRIMARY/table-scan remain7, the exact accepted
+identifier set. The three current Samass principals remain present; the two old
+Stage15 principals remain absent with unchanged residual grants. No recreation,
+credential reset/login test, privilege change, FLUSH or other repair occurred.
+All592 global-setting fingerprints, six non-auth grant-table fingerprints and
+five scoped privilege projections exactly match accepted pre-repair evidence.
+
+All three databases match accepted schema/column/index/record/ledger/counter
+fingerprints BEFORE and AFTER repair: protected7 tables/6 ledger rows/13 records,
+development17/18/28 and test19/20/30. All three post-repair database receipts covering
+43 tables now have full_objects_verified TRUE: routine catalogs are readable,
+no project routines/triggers/events/checks/
+partitions appeared, and FK0/0/4 columns/RESTRICT rules match. This is scoped logical
+verification, not a physical CHECK TABLE or general server/production certification.
+Error log remained byte-identical at16,530 bytes/SHA110847167642ddc5b4fb6ee3738cd9dc85a74eaa55ef9b93b0e5514c2409bdc2.
+
+Private proof directory under the owner's Codex backups:
+`samassmarket/proc-quick-20261108T115912Z-e7f960a3`.
+Repair-response SHA256: `44ce5fb5ae8e5b8eae7a9dc4787ba6017740f2791fd47fdf74ce70be2c672468`.
+Post SHA256: `b46ceb3847f11bbdd4e1da3382b3c89185b7da7759b0c1b405d0519af7a8fc13`.
+PHP8.4 lint and independent29 inert guard assertions passed. No fallback, install,
+upgrade, restoration, application writes, migrations, seeders, providers or Stage18C.
+
+**One exact next milestone:** owner accepts this bounded recovery evidence/limits
+and reviews/approves the existing concrete Stage18C source-preparation plan.
+The previously observed global_priv/proc read-error gates are clear within tested
+scope. Stage18C is ready for separate approval, not automatically authorized or
+executed: any development database/grant/fixture work still needs its exact scope,
+fresh preservation/backup and scoped-credential checks. Historical Stage15 account
+necessity/recreation is a separate decision, not an automatic recovery action.
+Keep development servers stopped and MariaDB running until the next approved task.
+
+## Historical post-repair read-only assessment: PARTIAL (2026-11-08 UTC)
+
+Owner objectiveaac6bb29 authorized this bounded assessment and three-document
+update, not further recovery writes. Canonical main remains
+`c5498d4c23cee999ceb69796eb612265868ab20e`; the three existing uncommitted recovery
+documents were privately copied before these additions. Application code is
+unchanged. Configured Database/Security/QA independently reviewed source/evidence,
+max3/no nested delegation. No commit, push or remote-publication check.
+
+At **2026-11-08 11:29:26-27 UTC**, read-only connection16 verified King/10.4.32/
+TCP127.0.0.1:3306 and the existing authorized DBA identity. MariaDB process11612
+remained running, Marketplace development servers stayed stopped. Aria available,
+InnoDB default, forced recovery0, event schedulerOFF; strict session SQL mode and
+tx_read_only1 verified. All592 global-setting fingerprints, six stored non-auth
+grant-table fingerprints and five scoped privilege projections exactly matched
+the pre-repair10:28 evidence. Global SQL mode was not changed.
+
+**Account access consistency PASS:** COUNT and final COUNT7; ordinary, forced
+PRIMARY and IGNORE PRIMARY table-scan enumerations each returned the same seven
+identifiers, equal to the previously visible seven. PRIMARY(Host,User) metadata
+was verified; no index corruption error recurred. Exact User/Host point reads
+found samass_dev_v2_setup, samass_dev_v2_app and samass_stage16_test at127.0.0.1.
+samass_stage15_test and samass_stage15_backup were absent from all tested paths.
+Their historical scoped grant entries remain: test SELECT/INSERT/CREATE/ALTER/DROP
+on only the two literal Stage15 disposable names; backup SELECT on seven protected
+tables. These residual entries do not establish a usable login. Do not recreate
+the principals automatically: an approved recreation could reactivate existing
+grants. The three present Samass principals retain their reviewed pre-repair scopes;
+no real global privilege or GRANT OPTION appeared in the five-account projections.
+
+This establishes a consistent CURRENT seven-account SQL inventory, not survival
+of all nine historical records, valid credentials or a cause/time of account loss.
+No complete pre-shutdown nine-identity inventory was identified in retained evidence.
+No mysql.global_priv Priv/authentication hashes, SHOW GRANTS or scoped logins were
+used. Business rows were hashed in memory; only metadata/digests were retained.
+
+**Application preservation PASS within the inspected scope:** independent reversed
+column/row-order snapshots normalized to the exact accepted Oct27 baseline for:
+
+| Database | Tables | Columns | Primary/secondary indexes | Migration rows | Total records |
+| --- | --- | --- | --- | --- | --- |
+| samassmarketdb | 7 | 55 | 7/13 | 6 | 13 |
+| samassmarket_dev_v2 | 17 | 118 | 17/30 | 18 | 28 |
+| samass_stage16_auth_test | 19 | 135 | 19/35 | 20 | 30 |
+
+All table inventories, DDL/column/index definitions, row counts/typed fingerprints,
+migration entries and next identifiers matched. No triggers, events, check
+constraints or partitions were found; foreign keys were0/0/4 with exact expected
+columns and RESTRICT rules. This is read-only logical verification, not a physical
+CHECK TABLE or complete stored-routine/catalog certification.
+
+**Remaining fault:** the final, separate `SELECT COUNT(*) FROM mysql.proc` failed
+with HY000/1035 (ER_OLD_KEYFILE). That inspection stopped immediately; the planned
+routine projection did not execute. Full routine/object health remains unverified.
+No complete pre-incident server-wide routine inventory is established; zero routine
+loss cannot be claimed even if a later repair makes the catalog readable.
+The error log stayed byte-identical at16,530 bytes across this assessment. No
+further repair, database/account/grant changes, flush, restart, restoration,
+migration, seeder, application work or Stage18C execution occurred.
+
+Private receipts/source/logs are retained outside Git under the owner's Codex
+backup directory, `samassmarket/post-repair-assessment-20261108T112235Z-80499bfc`.
+Result SHA256: `ec3647fd8dcbd9a12d503f2ebd36bffc2ad9de27f74d1d9144c2cec3a736c59c`.
+Original backups/repair warnings/failed launchers are intact. The prior cold-copy
+226-file/99,418,023-byte verification remains retained; it was not rehashed in this
+assessment, and restoration/system-table health are still untested.
+
+**Exact next decision requiring owner approval:** a separate bounded mysql.proc
+recovery proposal, after backup/engine/routine-preservation review. A native
+index-only candidate is `REPAIR NO_WRITE_TO_BINLOG TABLE mysql.proc QUICK;`, once
+only with a clean-result gate and no automatic fallback; it is NOT authorized or
+executed here. Any required shutdown/new cold copy/startup needs explicit scope.
+MariaDB documents QUICK as index-only, not a guarantee that1035 is repairable:
+[REPAIR TABLE](https://mariadb.com/docs/server/reference/sql-statements/table-statements/repair-table).
+Do not repeat global_priv repair or infer that the two historical Stage15 accounts
+must be recreated for Stage18C; their future need/credentials are a separate owner
+decision. Stage18C remains blocked pending system-table recovery and fresh review.
+
+## Historical local MariaDB recovery: QUICK warning STOP (2026-11-08 UTC)
+
+This supersedes older next-task wording below. Stage18C remains blocked. The
+owner authorized one `mysql.global_priv` QUICK repair, then explicitly authorized
+stopping only verified Marketplace development-server processes to establish the
+maintenance window. Canonical Marketplace/main was clean at
+`c5498d4c23cee999ceb69796eb612265868ab20e` before these documentation updates.
+No commit/push or remote publication check occurred in this recovery attempt.
+
+The verified local server chain (Artisan19432 -> cmd26180 -> PHP3052, loopback8000)
+was stopped; its unrelated PowerShell ancestor was untouched. MariaDB process11612
+remained running without restart. Fresh TCP preflight at 10:28:09-10 UTC verified
+King/10.4.32/127.0.0.1:3306, the existing authorized DBA identity, normal recovery
+settings, no other database clients/active transactions, and Aria `mysql.global_priv`.
+Prior diagnosis confirmed global_priv PRIMARY-index error1034/server error126 at
+09:57:44. The separate mysql.proc Aria1035 fault was last confirmed before the
+09:35 restart, not freshly queried here. The physical cause remains unproven.
+
+Independent configured QA freshly rehashed the retained cold backup:226 files,
+7 directories,99,418,023 bytes; all three manifests and private ACLs passed1194
+assertions. Backup restoration and the health of the backed-up system tables remain
+untested. Original backups and prior STOP evidence were preserved.
+
+Before repair, all three base-table receipts matched the verified2026-10-27
+baseline: protected7 tables/6 ledger rows/13 total records; development17/18/28;
+test19/20/30. This covered43 tables,308 columns,43 primary and78 secondary indexes,
+44 migration rows,71 total records, schema/row fingerprints and next identifiers.
+Routine/object completeness was deliberately NOT claimed (`mysql.proc` unresolved).
+All592 global-setting fingerprints and six non-authentication grant-table
+fingerprints were captured and unchanged immediately before dispatch.
+
+Pre-repair account evidence still showed COUNT9 versus seven enumerated identities.
+Three known scoped accounts were returned: samass_dev_v2_setup,
+samass_dev_v2_app and samass_stage16_test (all@127.0.0.1). Historically verified
+samass_stage15_test and samass_stage15_backup were not returned; their schema/table
+grant metadata remained visible. This is not proof that physical records were
+deleted. No mysql.global_priv Priv JSON/authentication hashes were queried and no
+scoped login was attempted. Business snapshot hashing processed rows in memory;
+no raw credentials or customer rows were exposed or retained in receipts.
+
+Database and Security approved the exact source/SQL before execution; independent
+QA also reviewed backup and source guards. The one approved statement was issued
+at **2026-11-08 10:30:48 UTC**, connection15, exactly once:
+
+```sql
+REPAIR NO_WRITE_TO_BINLOG TABLE mysql.global_priv QUICK;
+```
+
+The complete result set contained a **warning** `Number of rows changed from 9 to 7`
+followed by status `OK`; separate `SHOW WARNINGS` returned an empty array. The
+result-set warning fails the clean-OK acceptance gate. The helper stopped with
+`repair_not_clean_ok`; **no post-repair SQL ran**. Do not interpret statusOK or an
+empty warning array as recovery acceptance, or infer that this repair deleted two
+accounts: seven were already enumerable before it. Current indexed/ordinary
+consistency, account/credential survival, effective permissions and post-repair
+application preservation remain unverified. `mysql.proc` is separately unresolved
+and was neither queried nor repaired by this attempt.
+
+Private evidence is retained under the owner's Codex backup directory,
+`samassmarket/global-priv-quick-20261108T101032Z-cbf530f0`, outside Git. Response
+SHA256: `17d05883226f7302df51556723e56d4904395978ba0af7ba111b50540dec84fd`;
+failure SHA256: `841d0436083332b54cd6ab5c3af6ae756eca95b3e28240ab3aa402b970337810`.
+The error log was captured before/after through read-only file access; its86-byte
+append was a Note reporting seven of nine rows found when repairing global_priv,
+not a new ERROR. This corroborates the response without proving deletion or
+post-repair integrity. No retry, other repair, account recreation, grants/flush,
+application writes, migrations, seeders, restoration or Stage18C operation occurred.
+
+**Exact next task:** obtain owner approval for a bounded READ-ONLY post-warning
+assessment of ordinary/indexed account identifiers/counts, known scoped principals,
+non-authentication privilege metadata/settings and all three database fingerprints.
+No second repair or account/credential reconstruction is authorized. Preserve the
+maintenance window and all evidence until that decision; do not replay this helper.
+
+## Historical Stage18B closure and Stage18C planning (2026-10-27 UTC)
 
 Owner objectiveb3bff306 authorizes closure review/publication of the exact13 Stage18B
 paths and a documentation follow-up, plus Stage18C readiness planning ONLY. Canonical
