@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage18-bootstrap.php" cacheResult="false"
+         failOnWarning="true" failOnRisky="true" colors="false">
+    <testsuites>
+        <testsuite name="Stage18CSource">
+            <file>tests/Unit/Stage18DevelopmentProfileTest.php</file>
+            <file>tests/Unit/Stage18DevelopmentBackupTest.php</file>
+            <file>tests/Feature/Stage18DevelopmentRenderingTest.php</file>
+            <file>tests/Unit/Stage16DevelopmentCommandTest.php</file>
+            <file>tests/Unit/Stage16DevelopmentProfileTest.php</file>
+            <file>tests/Unit/Stage16DevelopmentBackupTest.php</file>
+            <file>tests/Unit/Stage16DevelopmentNativeSourceTest.php</file>
+            <file>tests/Feature/Stage16DevelopmentRenderingTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

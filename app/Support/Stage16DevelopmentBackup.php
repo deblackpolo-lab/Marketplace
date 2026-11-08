@@ -8,7 +8,7 @@ use PDO;
 use RuntimeException;
 use Throwable;
 
-/** Future, explicitly approved pre-auth backup only. Importing this class performs no IO. */
+/** Fixed development backups: legacy pre-auth by default, current pre-seller by explicit opt-in. No import IO. */
 final class Stage16DevelopmentBackup
 {
     public const DATABASE = 'samassmarket_dev_v2';
@@ -27,9 +27,27 @@ final class Stage16DevelopmentBackup
         '2026_10_23_000013_create_transaction_table', '2026_10_23_000014_create_permission_table',
         '2026_10_23_000015_create_ligne_permission_table',
     ];
+    public const SELLER_FORMAT = 'samass-stage18c-preseller-v1';
+
+    /** Explicit fixed current development baseline; legacy callers remain pre-auth. */
+    public static function tables(bool $sellerIntegration = false): array
+    {
+        $tables = self::TABLES;
+        if ($sellerIntegration) { $tables[] = 'client_password_reset_tokens'; sort($tables, SORT_STRING); }
+        return $tables;
+    }
+
+    public static function migrations(bool $sellerIntegration = false): array
+    {
+        return $sellerIntegration ? [...self::MIGRATIONS,
+            '2026_10_24_000016_add_client_authentication_fields',
+            '2026_10_24_000017_add_administrator_authentication_fields',
+            '2026_10_24_000018_create_client_password_reset_tokens_table',
+        ] : self::MIGRATIONS;
+    }
 
     /** Inject an already approved PDO; never constructs a connector or reads credentials. */
-    public static function capture(PDO $pdo): array
+    public static function capture(PDO $pdo, bool $sellerIntegration = false): array
     {
         $started = false;
         try {
@@ -41,15 +59,17 @@ final class Stage16DevelopmentBackup
             $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
             $started = true;
             if (!$pdo->inTransaction()) { self::deny(); }
-            $inventory = self::inventory($pdo);
+            $inventory = self::inventory($pdo, $sellerIntegration);
+            $objects = $sellerIntegration ? self::visibleObjects($pdo) : null;
             $tables = [];
-            foreach (self::TABLES as $table) {
+            foreach (self::tables($sellerIntegration) as $table) {
                 $columns = self::metadata($pdo, 'COLUMNS', self::COLUMN_FIELDS, $table, 'ORDINAL_POSITION');
                 $indexes = self::metadata($pdo, 'STATISTICS', self::INDEX_FIELDS, $table, 'INDEX_NAME, SEQ_IN_INDEX');
                 usort($indexes, self::indexOrder(...));
                 $names = array_column($columns, 'COLUMN_NAME');
                 foreach ($names as $name) { if (!is_string($name) || !preg_match('/\A[a-z_][a-z0-9_]{0,63}\z/D', $name)) { self::deny(); } }
-                $rows = self::query($pdo, 'SELECT * FROM `'.self::DATABASE.'`.`'.$table.'` ORDER BY `id` ASC LIMIT 1001');
+                $key = $table === 'client_password_reset_tokens' ? 'email' : 'id';
+                $rows = self::query($pdo, 'SELECT * FROM `'.self::DATABASE.'`.`'.$table.'` ORDER BY `'.$key.'` ASC LIMIT 1001');
                 $tables[$table] = ['ddl' => self::ddl($pdo, $table), 'columns' => $columns, 'indexes' => $indexes,
                     'engine' => $inventory[$table]['ENGINE'], 'collation' => $inventory[$table]['TABLE_COLLATION'],
                     'next_id' => $inventory[$table]['AUTO_INCREMENT'], 'count' => count($rows),
@@ -59,12 +79,14 @@ final class Stage16DevelopmentBackup
                     }, $rows)];
             }
             // Metadata and AUTO_INCREMENT are not MVCC: reject concurrent changes.
-            if (self::inventory($pdo) !== $inventory || self::assertConnection($pdo) !== $before) { self::deny(); }
+            if (self::inventory($pdo, $sellerIntegration) !== $inventory || self::assertConnection($pdo) !== $before
+                || ($sellerIntegration && self::visibleObjects($pdo) !== $objects)) { self::deny(); }
             self::assertReadOnly($pdo);
-            foreach (self::TABLES as $table) {
+            foreach (self::tables($sellerIntegration) as $table) {
                 if (self::ddl($pdo, $table) !== $tables[$table]['ddl']) { self::deny(); }
             }
-            $snapshot = ['format' => 'samass-stage16-preauth-v1', 'database' => self::DATABASE, 'tables' => $tables];
+            $snapshot = ['format' => $sellerIntegration ? self::SELLER_FORMAT : 'samass-stage16-preauth-v1', 'database' => self::DATABASE, 'tables' => $tables];
+            if ($sellerIntegration) { $snapshot['objects'] = $objects; }
             Stage16BackupVerifier::assertSnapshot($snapshot);
             $pdo->commit();
             $started = false;
@@ -139,7 +161,7 @@ final class Stage16DevelopmentBackup
             self::publish($directory, 'backup.json', $payload);
             $manifest = self::manifest($snapshot, $payload);
             self::publish($directory, 'manifest.json', self::json($manifest));
-            return ['status' => 'PRIVATE_ARCHIVE_WRITTEN', 'tables' => 16, 'rows' => 22, 'sha256' => $manifest['sha256'],
+            return ['status' => 'PRIVATE_ARCHIVE_WRITTEN', 'tables' => count($snapshot['tables']), 'rows' => array_sum(array_column($snapshot['tables'], 'count')), 'sha256' => $manifest['sha256'],
                 'independently_verified' => false, 'restoration_tested' => false];
         } catch (Throwable) { self::deny(); }
     }
@@ -148,7 +170,7 @@ final class Stage16DevelopmentBackup
     {
         $hashes = [];
         foreach ($snapshot['tables'] as $table => $entry) { $hashes[$table] = hash('sha256', self::json($entry)); }
-        return ['format' => 'samass-stage16-manifest-v1', 'database' => self::DATABASE, 'bytes' => strlen($payload),
+        return ['format' => ($snapshot['format'] ?? null) === self::SELLER_FORMAT ? 'samass-stage18c-manifest-v1' : 'samass-stage16-manifest-v1', 'database' => self::DATABASE, 'bytes' => strlen($payload),
             'sha256' => hash('sha256', $payload), 'table_sha256' => $hashes];
     }
 
@@ -169,18 +191,33 @@ final class Stage16DevelopmentBackup
             || ($rows[0]['isolation_level'] ?? null) !== 'REPEATABLE-READ') { self::deny(); }
     }
 
-    private static function inventory(PDO $pdo): array
+    private static function inventory(PDO $pdo, bool $sellerIntegration): array
     {
         $rows = self::query($pdo, "SELECT TABLE_NAME, TABLE_TYPE, ENGINE, TABLE_COLLATION, AUTO_INCREMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA = '".self::DATABASE."' ORDER BY TABLE_NAME");
         $result = [];
         foreach ($rows as $row) {
             if (($row['TABLE_TYPE'] ?? null) !== 'BASE TABLE' || ($row['ENGINE'] ?? null) !== 'InnoDB'
                 || ($row['TABLE_COLLATION'] ?? null) !== 'utf8mb4_unicode_ci') { self::deny(); }
-            $result[$row['TABLE_NAME']] = ['ENGINE' => $row['ENGINE'], 'TABLE_COLLATION' => $row['TABLE_COLLATION'], 'AUTO_INCREMENT' => (string) $row['AUTO_INCREMENT']];
+            $result[$row['TABLE_NAME']] = ['ENGINE' => $row['ENGINE'], 'TABLE_COLLATION' => $row['TABLE_COLLATION'],
+                'AUTO_INCREMENT' => $sellerIntegration && $row['TABLE_NAME'] === 'client_password_reset_tokens' && $row['AUTO_INCREMENT'] === null ? null : (string) $row['AUTO_INCREMENT']];
         }
         ksort($result);
-        if (array_keys($result) !== self::TABLES || count($rows) !== 16) { self::deny(); }
+        if (array_keys($result) !== self::tables($sellerIntegration) || count($rows) !== count(self::tables($sellerIntegration))) { self::deny(); }
         return $result;
+    }
+
+    /** Visible object absence only: a separate authorized metadata inspector must establish completeness. */
+    public static function visibleObjects(PDO $pdo): array
+    {
+        $objects = [];
+        foreach (['triggers' => ['TRIGGERS', 'TRIGGER_SCHEMA'], 'events' => ['EVENTS', 'EVENT_SCHEMA'],
+            'routines' => ['ROUTINES', 'ROUTINE_SCHEMA'], 'checks' => ['CHECK_CONSTRAINTS', 'CONSTRAINT_SCHEMA'],
+            'foreign_keys' => ['REFERENTIAL_CONSTRAINTS', 'CONSTRAINT_SCHEMA'], 'partitions' => ['PARTITIONS', 'TABLE_SCHEMA']] as $name => [$view, $field]) {
+            $rows = self::query($pdo, 'SELECT COUNT(*) AS n FROM information_schema.'.$view." WHERE BINARY ".$field." = '".self::DATABASE."'".($name === 'partitions' ? ' AND PARTITION_NAME IS NOT NULL' : ''));
+            if (count($rows) !== 1 || !isset($rows[0]['n']) || (string) $rows[0]['n'] !== '0') { self::deny(); }
+            $objects[$name] = 0;
+        }
+        return $objects;
     }
 
     private static function metadata(PDO $pdo, string $view, array $fields, string $table, string $order): array

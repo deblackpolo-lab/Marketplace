@@ -4,7 +4,35 @@ Last Updated: 2026-11-08 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current recovery closeout: targeted mysql.proc goal PASS (2026-11-08 UTC)
+## Current Stage18C source preparation PASS; database execution gated (2026-11-08 UTC)
+
+- Owner54e2fd31 authorized recovery-doc publication and source preparation only.
+  Recovery checkpoint354348df04113a3cfe69e45fcea7ce6ca68b543c was pushed normally;
+  local/remote main matched. New Stage18C source/docs remain uncommitted/unpublished.
+- Six actual configured roles in bounded waves/max3/no descendants. Minimal edits
+  adapt optional devprofile, fixed authenticated17-table backup/verifier, sourceCLI
+  and tests. No seller business logic, routes, UI or persistent flags changed.
+- Process seller opt-in is explicit/defaultOFF; reviewers are canonical explicit
+  IDs, setup/runtime stay separate, notificationsOFF/faked, strict scoped PDOs and
+  outbound denial preserved. Old auth16-18 paths/defaults and16-table backup remain.
+- Dedicated Stage18CSource215/1,967 and fresh Stage18Source255/2,352 PASS; Kernel
+  EN/FR rendering6/246 included. CLI exact019/020hashes/XML-XSD/whitespace pass.
+  Security source GO; Frontend252 trackedUI files unchanged/34 locale keys parity.
+- No Stage18C SQL, backup capture, migrations, grants, seeders, real fixtures,
+  browser/server/provider work or recovery rerun. Latest live preservation proof
+  remains accepted recovery evidence; current source tests cannot certify native
+  credentials, hidden objects, restoration or new database integration.
+- **Exact next owner task:** approve the packet in STAGE18_SELLER_FOUNDATION.md:
+  dev_v2 only019→020 after fresh17-table backup/qualified preflight; two exact
+  column-grant deltas; explicit fictional reviewer/process flags; proposed12 shared
+  rows/counter/visibility/native/browser/retention protocol or named scoped cleanup.
+  Expected schema19/135/35secondary/4FK/20ledger/30records before fixtures. No
+  account recreation, broader cleanup/grants or automatic retries. Policy decisions
+  and fixture insert budgets remain explicit owner choices; no Stage19/production.
+- Permanent State/Handoff/Foundation detail files, source evidence, historical
+  recovery uncertainties, publication status and one next task for a new session.
+
+## Historical recovery closeout: targeted mysql.proc goal PASS (2026-11-08 UTC)
 
 - Owner06376a40 authorized one exact mysql.proc QUICK after fresh gates, then
   clean-only verification. Configured Database/Security/QA participated, max3.

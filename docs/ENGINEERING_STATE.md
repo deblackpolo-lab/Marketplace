@@ -2,7 +2,111 @@
 
 Last Updated: 2026-11-08 (UTC)
 
-## Current targeted mysql.proc recovery: bounded goal PASS (2026-11-08 UTC)
+## Current Stage18C source preparation: PASS; execution approval required (2026-11-08 UTC)
+
+Owner objective54e2fd31 authorized publishing the accepted recovery documentation,
+then minimal development-only seller source preparation, tests and review. The
+recovery checkpoint **354348df04113a3cfe69e45fcea7ce6ca68b543c** was committed and
+pushed normally to origin/main; direct local/remote main reads matched. Exactly
+the three accepted recovery documents were published after Security/sensitive-data/
+staged-content/whitespace checks. No private diagnostics, credentials or exports
+were staged. That commit is current HEAD; the new Stage18C changes remain
+uncommitted/unpublished. Existing source and recovery evidence are preserved.
+
+All six configured specialists participated in bounded waves, max3/no descendants:
+Backend implemented the optional process profile; Database adapted the fixed
+authenticated backup and verifier; QA independently tested new Kernel integration;
+Frontend verified locked UI/locales; Security independently reviewed actual source,
+grants and safety boundaries; Documentation drafted the exact execution packet.
+The coordinator integrated shared CLI/XML and permanent records. No business
+controller/model/service/policy, persistent flags, routes or UI change was needed.
+
+### Prepared implementation and exact changed files
+
+- `app/Support/Stage16DevelopmentProfile.php`: strict process-only
+  seller_integration=false, seller_activation_enabled=false and seller_reviewer_ids[]
+  inputs; canonical distinct signed-INT reviewer IDs, no implicit admin authority.
+  Seller runtime uses notificationsOFF/fakes/outbound denial and exact two-table
+  column grants; setup remains separate/flagsOFF. Historical authentication paths
+  16-18 and defaults are preserved. New seller selector returns ONLY019 then020.
+- `app/Support/Stage16DevelopmentBackup.php` and `Stage16BackupVerifier.php`:
+  explicit capture(PDO,true)/sourceSnapshot(PDO,true) fixed17-table pre-seller
+  format,118columns/18ledger/28records; email primary key/null token counter,
+  auth uniqueness/tinyint/typed money and exact current counters. Independent
+  reverse source reads/private archive reread are preserved. Legacy16 default
+  unchanged. hidden_objects_verified/native_provenance_asserted/restoration_tested
+  remain false: future authoritative object preflight is still necessary.
+- `tools/stage16c-dev.php`, `tests/Unit/Stage16DevelopmentCommandTest.php`:
+  --check-seller reports exactly the two approved hashes, without application,
+  credentials, PDO, migrations or execution authority; old --check remains auth.
+- New `phpunit.stage18c.xml` reuses immutable source-only bootstrap. New tests:
+  `tests/Unit/Stage18DevelopmentProfileTest.php`,
+  `tests/Unit/Stage18DevelopmentBackupTest.php`,
+  `tests/Feature/Stage18DevelopmentRenderingTest.php`.
+  Existing `tests/Unit/Stage16DevelopmentBackupTest.php` only extends synthetic
+  PDO support; historical assertions remain intact.
+- Four permanent records: this file, PRODUCTION_ROADMAP.md,
+  CHATGPT_PROJECT_HANDOFF.md and STAGE18_SELLER_FOUNDATION.md.
+
+### Verified source evidence and limits
+
+Independent QA ran **Stage18CSource215 tests/1,967 assertions PASS** under PHP8.4.27.
+It includes new profile44/196, new backup17/229 and new Kernel rendering6/246;
+historical backup50/269 also passes. The coordinator freshly ran **Stage18Source255
+tests/2,352 assertions PASS**, including existing seller policies, migration grammar,
+CSRF/ownership/state and compiled bilingual Blade regression. New Kernel tests
+inherit process flags without manual config mutation and prove guest/default-OFF/
+tokenless denial, localized escaped forms and unopened native connections.
+CLI seller hashes match the approved019/020 sources; XML-XSD/whitespace checks pass.
+Security source review reports no new blocking finding. Frontend compared all252
+tracked resources/public Git blobs with the checkpoint (plus166 narrower files),
+zero changes;34 EN/FR seller keys match/nonempty. No new visual/browser claim.
+
+All tests use source guards, constructor-free PDO doubles/synthetic rows or local
+Kernel runtime directories; no real database connection, actual backup, migration,
+grant, seeder, fixture write, browser/server/provider or recovery investigation ran.
+Temporary test directories were removed. Database preservation here means no new
+database operations; the latest accepted live proof remains recovery post.json
+b46ceb3847f11bbdd4e1da3382b3c89185b7da7759b0c1b405d0519af7a8fc13.
+Dev remains17tables/18ledger/28records per that retained proof, not a fresh source-
+preparation SQL inspection. No Stage18C database integration success is claimed.
+Historical account/routine survival and backup restoration remain unproven.
+
+### Exact next milestone and owner execution decision
+
+Review/approve the concrete packet at the top of STAGE18_SELLER_FOUNDATION.md:
+ONLY dev_v2 migrations2026_10_25_000019 then000020, hashes pinned there; expected
+19tables/135columns/35secondary/4RESTRICTFK/20ledger/30records, batch3 IDs19/20.
+Fresh scoped setup/runtime identity/configuration/strict-PDO checks and independent
+complete17-table backup/object/three-database preservation checks must precede DDL.
+Approve exactly the two seller-column GRANT deltas and name their authorized grant
+operator. No protected/test writes, global privileges, runtime identity UPDATE,
+primary-ID INSERT, DELETE/DDL or account recreation by implication.
+
+Candidate reviewer is existing fictional administrator1 for a temporary named
+process only; no reviewer is assigned now. Proposed shared fixture protocol uses
+new fictional clients3-6, application/profile pairs1-4 for the four states:12 rows,
+42 total after migrations, fixture-boundary next IDs client7/user2/app5/profile5/
+ledger21. Use runtime service/reviewer transitions; native read/update branches
+roll back without further inserts. Additional insert/counter/race budgets require
+explicit approval. Recommended retention leaves exactly those fictional rows and
+process flags OFF after shutdown; cleanup is an alternative requiring a named
+capable principal and exact child-first4/4/4 deletion authority, never an automatic
+DELETE grant or administrator fallback. Existing clients/admin remain unchanged.
+
+Native and EN/FR desktop1366x900/mobile390x844 acceptance, visibility/pacing,
+retention, failure evidence and no-retry/partial-DDL handling are specified there.
+Reuse Stage18B94/618 historical evidence for unchanged behavior; do not replay it
+or consumed launchers. Owner must choose reviewer/process lifetime, fixture/retention
+scope and remaining policy decisions before execution. Stage19, real sellers,
+payments/notifications, production, redesign and new source publication are excluded.
+
+**One exact next task:** owner approves that bounded Stage18C dev_v2 execution
+packet (or selects its explicit alternatives). Source preparation is complete;
+database/grant/fixture/runtime execution has NOT begun. Preserve uncommitted work
+and require fresh qualified preflight before any newly approved database operation.
+
+## Historical targeted mysql.proc recovery: bounded goal PASS (2026-11-08 UTC)
 
 Owner objective06376a40 authorized ONE mysql.proc QUICK repair after fresh safety
 gates and clean-only read-only verification. Canonical Marketplace/main remains

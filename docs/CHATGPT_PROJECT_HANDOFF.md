@@ -11,7 +11,63 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current handoff: bounded mysql.proc recovery PASS (2026-11-08 UTC)
+## Current handoff: Stage18C source preparation PASS (2026-11-08 UTC)
+
+**Stop before database execution.** Owner54e2fd31 approved publishing accepted
+recovery docs and minimal source preparation, not migrations/grants/fixtures or
+persistent activation. Recovery-doc commit354348df04113a3cfe69e45fcea7ce6ca68b543c
+was normally pushed; local and remote main matched. HEAD remains that commit.
+New Stage18C source and four docs remain uncommitted/unpublished, index empty.
+Inspect current Git for the exact14 paths; this document cannot name its future
+commit. Earlier source/history/private recovery evidence is preserved.
+
+Six configured specialists participated (Backend/Database/Security/QA/Frontend/
+Documentation), max3/no nested delegation. No new seller controller/model/service/
+policy/routes/UI edit was justified. Process profile adds explicit seller_integration
+defaultfalse, seller_activation_enabled=false and seller_reviewer_ids[]; no implied
+reviewer from login. Seller runtime keeps notificationsOFF/fakes/blocked outbound;
+setup has flagsOFF and selects only019/020. Historical auth16-18/defaults remain.
+Exact seller column grants are required only for explicit future seller runtime.
+
+Backup capture(PDO,true)/sourceSnapshot(PDO,true) covers fixed authenticated
+17-table/118-column/18-ledger/28-record pre-seller baseline with token emailPK/null
+counter, auth unique indices/tinyint/typed money and private independent verification.
+Historical16 default stays supported. hidden_objects_verified/native_provenance_asserted/
+restoration flags remainfalse; qualified authoritative preflight is still required.
+Source-only tools/stage16c-dev.php --check-seller reports exact two migration hashes
+without bootstrapping, connecting or executing. Immutable source bootstrap reused.
+
+Actual PHP8.4.27 source validation: independent Stage18CSource215tests/1,967assertions
+PASS; fresh Stage18Source255/2,352 PASS; new Kernel EN/FR6/246 is included. Security
+source review GO, Frontend252UI blobs unchanged/34matchingnonemptylocale keys.
+No new browser, nativeSQL, backup capture, migration, grants, fixtures, servers or
+providers ran. Temporary synthetic source-test runtime/archive files were removed.
+Do not present historical Stage18B94/618 browser evidence as dev_v2 acceptance.
+
+Current DB observations are retained recovery proof, not new source-prep SQL:
+proc/global_priv reads recovered; current seven IDs/three present Samass/two absent
+oldStage15 principals; all three DB baselines preserved. Dev remains17tables/
+18ledger/28records/clientnext3/user2/ledger19 by accepted postb46ceb proof. Historical
+account/routine survival, credential validity and backup restoration remain unproven.
+Do not recreate accounts or rerun repair/old consumed native launchers.
+
+**One exact next task:** owner reviews and approves the current execution packet
+at the top of STAGE18_SELLER_FOUNDATION.md. It proposes dev_v2-only019→020 (expected
+19tables/135cols/4FK/20ledger/30records), fresh verified17-table backup/complete
+metadata/strict scoped-credential preservation preflight, exactly two column GRANTs,
+candidate fictional reviewer1 for a named temporary process and12 new shared
+synthetic rows (clients3-6/apps-profiles1-4;42total; next7/2/5/5/21). Approve bounded
+native/browser/pacing/counter scope and retention, or explicitly choose named
+capable cleanup authority/exact4/4/4 deletes. Existing setup/runtime lack that DELETE.
+No additional insert/race/counter budget, real reviewer, lifecycle rule, cleanup,
+restore or privilege widening is implied. Persistent seller flags remain OFF;
+Stage19/finance/providers/production/UI redesign/publication are excluded.
+
+Read actual source and the packet before execution; credentials/private native
+receipts do not transfer through Git or another ChatGPT account. A new session
+must verify its configured roles, permissions, canonical main and fresh DB state.
+
+## Historical handoff: bounded mysql.proc recovery PASS (2026-11-08 UTC)
 
 **The approved targeted recovery goal passed. Stage18C requires separate approval.**
 Owner06376a40 authorized exactly one mysql.proc QUICK, fresh preflight and clean-only

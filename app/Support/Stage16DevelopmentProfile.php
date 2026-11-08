@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Policies\ClientPolicy;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Database\Connectors\ConnectionFactory;
@@ -41,21 +42,39 @@ final class Stage16DevelopmentProfile
     private readonly string $purpose;
     private readonly bool $databaseAccess;
     private readonly string $globalMode;
+    private readonly bool $sellerIntegration;
+    private readonly bool $sellerActivationEnabled;
+    private readonly array $sellerReviewerIds;
     private ?Application $application = null;
     private array $environment = [];
     public int $connectionsVerified = 0;
 
     public function __construct(#[\SensitiveParameter] array $settings)
     {
-        if (array_diff(array_keys($settings), ['runtime_directory', 'password', 'application_key', 'purpose', 'database_access', 'global_sql_mode']) !== []
+        $sellerIntegration = array_key_exists('seller_integration', $settings) ? $settings['seller_integration'] : false;
+        $sellerActivation = array_key_exists('seller_activation_enabled', $settings) ? $settings['seller_activation_enabled'] : false;
+        $sellerReviewers = array_key_exists('seller_reviewer_ids', $settings) ? $settings['seller_reviewer_ids'] : [];
+        if (array_diff(array_keys($settings), ['runtime_directory', 'password', 'application_key', 'purpose', 'database_access', 'global_sql_mode',
+                'seller_integration', 'seller_activation_enabled', 'seller_reviewer_ids']) !== []
             || !is_string($settings['runtime_directory'] ?? null) || !is_string($settings['password'] ?? null)
             || strlen($settings['password']) < 32 || strlen($settings['password']) > 256
             || !is_string($settings['application_key'] ?? null)
             || !preg_match('/\Abase64:[A-Za-z0-9+\/]{43}=\z/D', $settings['application_key'])
             || !in_array($settings['purpose'] ?? 'runtime', ['runtime', 'setup'], true)
             || !is_bool($settings['database_access'] ?? false)
+            || !is_bool($sellerIntegration) || !is_bool($sellerActivation)
+            || !is_array($sellerReviewers) || !array_is_list($sellerReviewers)
+            || ((!$sellerIntegration || ($settings['purpose'] ?? 'runtime') === 'setup') && ($sellerActivation || $sellerReviewers !== []))
             || (defined('STAGE16C_SOURCE_ONLY') && STAGE16C_SOURCE_ONLY !== false && ($settings['database_access'] ?? false))) {
             throw new LogicException('Explicit private development settings required.');
+        }
+        $reviewerIds = [];
+        foreach ($sellerReviewers as $value) {
+            $id = ClientPolicy::identifier($value);
+            if ($id === null || in_array($id, $reviewerIds, true)) {
+                throw new LogicException('Explicit distinct development reviewer identifiers required.');
+            }
+            $reviewerIds[] = $id;
         }
         $runtime = self::normalized($settings['runtime_directory']);
         $root = self::normalized(dirname(__DIR__, 2));
@@ -74,6 +93,9 @@ final class Stage16DevelopmentProfile
         $this->key = $settings['application_key'];
         $this->purpose = $settings['purpose'] ?? 'runtime';
         $this->databaseAccess = $settings['database_access'] ?? false;
+        $this->sellerIntegration = $sellerIntegration;
+        $this->sellerActivationEnabled = $sellerActivation;
+        $this->sellerReviewerIds = $reviewerIds;
         $globalMode = $settings['global_sql_mode'] ?? 'NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION';
         if (!is_string($globalMode) || !preg_match('/\A[A-Z_]+(?:,[A-Z_]+)*\z/D', $globalMode)) {
             throw new LogicException('Expected global mode from preflight required.');
@@ -95,6 +117,14 @@ final class Stage16DevelopmentProfile
         ];
     }
 
+    public static function sellerMigrationPaths(): array
+    {
+        return [
+            'database/migrations/2026_10_25_000019_create_seller_application_table.php',
+            'database/migrations/2026_10_25_000020_create_seller_store_profile_table.php',
+        ];
+    }
+
     /** Arguments only; this class never calls Artisan or a migration. */
     public function migrationArguments(): array
     {
@@ -102,7 +132,7 @@ final class Stage16DevelopmentProfile
             throw new LogicException('Migration configuration requires the non-web setup profile.');
         }
 
-        return ['--database' => 'mysql', '--path' => self::migrationPaths(), '--no-interaction' => true];
+        return ['--database' => 'mysql', '--path' => $this->sellerIntegration ? self::sellerMigrationPaths() : self::migrationPaths(), '--no-interaction' => true];
     }
 
     public function config(): array
@@ -110,7 +140,10 @@ final class Stage16DevelopmentProfile
         return [
             'app.env' => 'local', 'app.debug' => false, 'app.url' => self::URL, 'app.key' => $this->key,
             'auth.foundation_enabled' => $this->purpose === 'runtime',
-            'auth.notifications_enabled' => $this->purpose === 'runtime',
+            'auth.notifications_enabled' => $this->purpose === 'runtime' && !$this->sellerIntegration,
+            'seller.onboarding_enabled' => $this->purpose === 'runtime' && $this->sellerIntegration,
+            'seller.activation_enabled' => $this->purpose === 'runtime' && $this->sellerActivationEnabled,
+            'seller.reviewer_ids' => $this->sellerReviewerIds,
             'database.default' => 'mysql',
             'database.connections' => ['mysql' => $this->connectionConfig()],
             'session.driver' => 'file', 'session.files' => $this->runtime.'/sessions',
@@ -344,6 +377,20 @@ final class Stage16DevelopmentProfile
             $expected['`'.self::DATABASE.'`.`client`'] = ['SELECT' => [], 'INSERT' => [], 'UPDATE' => ['auth_status', 'email_verified_at', 'password']];
             $expected['`'.self::DATABASE.'`.`user`'] = ['SELECT' => [], 'UPDATE' => ['password']];
             $expected['`'.self::DATABASE.'`.`client_password_reset_tokens`'] = ['SELECT' => [], 'INSERT' => [], 'DELETE' => []];
+            if ($this->sellerIntegration) {
+                $expected['`'.self::DATABASE.'`.`seller_application`'] = [
+                    'SELECT' => [],
+                    'INSERT' => ['client_id', 'created_at', 'rejection_reason', 'reviewed_at', 'reviewed_by', 'status',
+                        'suspended_at', 'suspended_by', 'suspension_reason', 'updated_at'],
+                    'UPDATE' => ['rejection_reason', 'reviewed_at', 'reviewed_by', 'status',
+                        'suspended_at', 'suspended_by', 'suspension_reason', 'updated_at'],
+                ];
+                $expected['`'.self::DATABASE.'`.`seller_store_profile`'] = [
+                    'SELECT' => [],
+                    'INSERT' => ['created_at', 'description', 'seller_application_id', 'store_name', 'updated_at'],
+                    'UPDATE' => ['description', 'store_name', 'updated_at'],
+                ];
+            }
         }
         foreach ([&$expected, &$actual] as &$map) {
             ksort($map);

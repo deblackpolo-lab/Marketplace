@@ -1,6 +1,272 @@
 # Stage18A seller-onboarding foundation and Stage18B acceptance plan
 
-## Current closure: Stage18B PASS; Stage18C readiness proposal only (2026-10-27 UTC)
+## Current Stage18C source preparation and execution gate (2026-11-08 UTC)
+
+The owner authorized Stage18C **SOURCE PREPARATION**, safe source tests and
+independent reviews after the bounded MariaDB recovery. Database migrations,
+grants/accounts, seller fixtures, native/browser execution and persistent seller
+activation remain outside this authorization. This record supersedes the older
+Stage18C next-task wording below; all historical results and consumed approvals
+remain preserved.
+
+Canonical workspace: `C:\Users\Nana Kwadwo\Documents\Marketplace`, branch `main`.
+Observed source-preparation HEAD:
+`354348df04113a3cfe69e45fcea7ce6ca68b543c`. This three-document recovery checkpoint
+was committed and pushed normally; local and remote main were independently read
+and matched on2026-11-08 UTC. Stage18C source preparation is complete in the working
+tree and remains uncommitted/unpublished. Its final containing revision must be inspected in Git;
+do not invent a future commit hash.
+
+### Recovery baseline and verification limits
+
+The accepted November8 recovery evidence in [State](ENGINEERING_STATE.md) records
+one `mysql.proc` QUICK repair returning statusOK without warnings, then readable
+matching empty routine inventories and seven consistent observable accounts.
+All three marketplace databases matched their accepted logical schema, index,
+record, ledger, counter and relevant object baselines. Existing private backups
+and evidence remain preserved. Historical account/routine survival, full physical
+health and backup restorability are not established by that result. No recovery
+repair or database inspection was repeated for this documentation assignment.
+
+The retained development baseline is `samassmarket_dev_v2` on
+King/MariaDB10.4.32/TCP127.0.0.1:3306:17 tables,118 columns,17 primary and30 secondary
+indexes,18 migration entries and28 total records. These comprise seven fictional
+storefront records, two fictional clients, one fictional administrator and18
+ledger rows. Client/user next counters are3/2; migrations next19. Both seller tables
+are absent. Protected `samassmarketdb` and retained `samass_stage16_auth_test`
+remain preservation targets, never substitute execution targets. These are
+accepted retained observations, not a fresh Stage18C database preflight.
+
+### Prepared source contract and source map
+
+| Source | Current preparation responsibility and limits |
+| --- | --- |
+| `app/Support/Stage16DevelopmentProfile.php` | Optional explicit `seller_integration` boolean, defaultfalse; separate `seller_activation_enabled=false` and `seller_reviewer_ids=[]`. Reviewer IDs require a distinct canonical positive signed-INT list. Setup rejects activation/reviewer assignment. Seller-mode runtime enables onboarding only inside that process, keeps notifications OFF, and retains mail/notification fakes and outbound HTTP denial. No persistent config edit or database execution. |
+| Same profile, `sellerMigrationPaths()` / `migrationArguments()` | Seller setup selects only000019 then000020. Historical authentication defaults and16–18 selector remain available; no automatic execution/replay. |
+| Same profile, exact grant verifier | Explicit seller runtime mode requires the existing narrow auth/storefront map plus exactly the two seller-table column-scoped deltas below. Missing/broad/ownership/id/DELETE/DDL/extra-table grants deny. Setup retains its separate four database privileges. The runtime principal must not be reused as setup. |
+| `app/Support/Stage16DevelopmentBackup.php` | Explicit `capture($pdo, true)` selects fixed authenticated pre-seller format `samass-stage18c-preseller-v1`:17 tables/118 columns/18 ledger entries/28 records, auth uniqueness and preserved counters. Token table uses email primary ordering and a null auto-increment counter. Historical default remains the16-table pre-auth contract. Reads use an already supplied approved PDO; no connection/SQL authority is created. |
+| `app/Support/Stage16BackupVerifier.php` | Explicit `sourceSnapshot($pdo, true)` independently reads reversed rows/columns and metadata through a different inventory path, compares typed full content, and rereads the private archive/manifest. Receipt retains `hidden_objects_verified=false`, `native_provenance_asserted=false`, `restoration_tested=false`; visible metadata absence is not qualified DBA completeness or restoration proof. |
+| `tools/stage16c-dev.php` | Existing `--check` plus explicit seller `--check-seller`; source hashes/readiness only. Neither CLI option connects, migrates, grants or authorizes execution. |
+| `phpunit.stage18c.xml`, `tests/Unit/Stage18Development{Profile,Backup}Test.php`, explicit historical development tests | Dedicated source-only profile/privilege/backup/CLI regression coverage using connection refusal and constructor-free PDO doubles, including token email/null counter, auth unique indexes, typed tinyint, fixed ledger, archive tampering and unsafe settings. Verified results are recorded below. |
+| `tests/Feature/Stage18DevelopmentRenderingTest.php` | QA-owned real Laravel Kernel configuration/rendering checks with synthetic identities/data and denied database connections. Bilingual forms, guest/reviewer boundaries and disabled-mode refusal are source-process evidence; no native PDO, actual browser or database acceptance is implied. |
+| Existing seller policies/service/controllers, `config/seller.php`, views/locales/routes | Preserved Stage18A/B application contracts. Committed seller defaults remain false/false/[]; the existing customer identity, direct localized routes, native policies and locked visual design remain the integration surface. No new business capability, navigation link, UI redesign or Stage19 implementation. |
+
+**Source preparation PASS (2026-11-08 UTC):** independent QA ran the dedicated
+`Stage18CSource` suite under PHP8.4.27: **215 tests/1,967 assertions PASS**. This includes
+new profile44/196, new backup17/229 and new process/Kernel rendering6/246 coverage;
+the historical backup50/269 also passes. The coordinator freshly ran unchanged
+`Stage18Source`: **255 tests/2,352 assertions PASS**, including compiled Blade
+rendering and existing lifecycle/authorization regressions. The source-only CLI
+returned the two exact migration hashes without app bootstrap/DB connections;
+PHPUnit XML-XSD and whitespace checks passed. Security independently accepted the
+actual implementation/proposal with no new blocking finding. Frontend verified
+all252 tracked resources/public files byte-identical to the checkpoint (plus166
+narrow frontend files),34 EN/FR seller keys matching/nonempty, no redesign needed.
+All six configured specialists participated in bounded waves/max3/no descendants.
+Stage18B's94 browser cases/618 assertions/186 requests remain historical evidence;
+they were NOT rerun or relabelled as dev_v2 acceptance. No database connection,
+actual backup capture, migration, grant, fixture write, server or browser was run
+for this source preparation. Private runtime/archives in tests contained synthetic
+data and were removed. Future live runtime readiness and restoration are untested.
+
+### Exact proposed dev_v2 migration and permission delta — NOT executed
+
+Future execution requires separate target/operation approval and fresh gates.
+Reverify these unchanged source SHA256 values immediately before any invocation:
+
+| Order / exact migration | SHA256 |
+| --- | --- |
+| `database/migrations/2026_10_25_000019_create_seller_application_table.php` | `874796420b6a1345f369264be6bbfee4b95b754779ffae708ccc5615ddd936f9` |
+| `database/migrations/2026_10_25_000020_create_seller_store_profile_table.php` | `bc30bf33579a3e40034c354b32a75e29c7306b8b07d99b2128f13ff6143cbde6` |
+
+Use the separately approved private setup process, actual scoped setup identity
+and verified strict writing PDO; only the standard Laravel arguments below:
+
+```text
+php artisan migrate --database=mysql --path=database/migrations/2026_10_25_000019_create_seller_application_table.php --path=database/migrations/2026_10_25_000020_create_seller_store_profile_table.php --no-interaction
+```
+
+Retain setup `samass_dev_v2_setup@127.0.0.1` with only its existing exact-schema
+SELECT/INSERT/CREATE/ALTER. No added INDEX/REFERENCES is presumed necessary: inspect
+the installed Laravel-generated SQL and actual current authority before execution.
+A missing grant stops the workflow; it does not authorize a privileged fallback.
+
+Only the following proposed runtime deltas to
+`samass_dev_v2_app@127.0.0.1` require separate grant approval/execution by an
+authorized grant administrator; no new principal or automatic grant operation:
+
+```sql
+GRANT SELECT,
+ INSERT (`client_id`, `status`, `reviewed_by`, `reviewed_at`, `rejection_reason`,
+         `suspended_by`, `suspended_at`, `suspension_reason`, `created_at`, `updated_at`),
+ UPDATE (`status`, `reviewed_by`, `reviewed_at`, `rejection_reason`,
+         `suspended_by`, `suspended_at`, `suspension_reason`, `updated_at`)
+ON `samassmarket_dev_v2`.`seller_application`
+TO 'samass_dev_v2_app'@'127.0.0.1';
+
+GRANT SELECT,
+ INSERT (`seller_application_id`, `store_name`, `description`, `created_at`, `updated_at`),
+ UPDATE (`store_name`, `description`, `updated_at`)
+ON `samassmarket_dev_v2`.`seller_store_profile`
+TO 'samass_dev_v2_app'@'127.0.0.1';
+```
+
+Keep existing auth/storefront grants unchanged. Do not grant seller/client/user
+DELETE, seller primary-key INSERT, ownership UPDATE, schema/global rights, roles
+or GRANT OPTION to runtime. Existing password-reset-token DELETE is historical
+token-repository scope, not authority to clean seller/client fixtures. Confirm
+effective privileges are not widened by inherited database/global grants or roles.
+
+Expected after one successful two-path invocation, if the fresh baseline matches:
+19 tables/135 columns/19 primary/35 secondary indexes, four exact RESTRICT FKs,
+ledger IDs19–20/batch3/next21. Preserve original18 ledger rows and all28 original
+records; two ledger additions produce30 total records. Client/user counters stay3/2;
+application/profile start1/1. Verify actual DDL, nullability/defaults/types/signs/
+indexes/foreign keys and ledger independently; a ledger entry alone proves none of
+the other acceptance conditions. No default migration discovery,16–18 replay,
+seed/reset/fresh/refresh/wipe/down/force/step or automatic retry.
+
+### Concrete fictional fixture candidate — owner choice still required
+
+The existing enabled fictional administrator1 is a **candidate only** for trusted
+reviewer list `[1]` during a named temporary acceptance process. It is not assigned
+by this source work or inferred from administrator login. The alternative is no
+reviewer authority until the owner explicitly chooses a different exact fictional
+identity/protocol. Do not create an additional administrator or select a real one
+without approval. Retain both original clients1/2 and their statuses/records.
+
+Proposed shared visible fixture set, subject to fresh counter checks and explicit
+owner approval of exactly12 committed synthetic rows on dev_v2:
+
+| Fictional client | Application / profile | Initial state and coherent metadata |
+| --- | --- | --- |
+| 3, newly verified-active | 1 / 1 | pending; review/suspension metadata null |
+| 4, newly verified-active | 2 / 2 | approved; explicit fictional reviewer/time; rejection/suspension metadata null |
+| 5, newly verified-active | 3 / 3 | rejected; explicit fictional reviewer/time and non-secret synthetic rejection reason; suspension metadata null |
+| 6, newly verified-active | 4 / 4 | suspended; preserved approval reviewer/time plus explicit suspension reviewer/time/reason; rejection reason null |
+
+Each new client has a unique fictional identity and privately supplied Laravel
+hash; each application has one synthetic store profile. No passwords, actual email
+delivery, customer records or secret values belong in this document/evidence.
+Use the existing scoped setup authority only to insert the four approved fictional
+clients, outside the web process. Then use the scoped runtime/application service
+to create their four pending application/profile pairs and the explicitly chosen
+reviewer process to approve/reject/suspend into the table's final states. This
+tests the runtime INSERT/UPDATE grants through the existing business service.
+Runtime inserts omit primary IDs and verify actual allocated IDs; source grants
+do not permit explicit seller primary-key INSERT. Do not alter an existing identity
+to manufacture a scenario. These transitions retain the same12 fixture rows and
+allocate no additional auto-increment IDs.
+
+At the committed fixture boundary:30 original/post-migration records +12 fixtures
+=42 total; next client/user/application/profile/ledger are **7/2/5/5/21**. These are
+fixture-phase targets, not permission for later unlimited counter advancement.
+Any additional valid or failed INSERT, native uniqueness/submission race or rolled
+back insert needs its exact per-case row/ID/counter budget approved before execution.
+InnoDB rollback does not restore AUTO_INCREMENT. Prefer update/read-only rollback
+branches for already-covered transitions, and reuse Stage18B submission/constraint/
+race evidence unless a confirmed integration gap justifies a separately bounded
+new case. No counter reset or scenario recreation by implication.
+
+Committed shared fixtures make states visible to independent HTTP/browser/PDO
+processes. Native update/decision/suspension branches may run inside a verified
+outer Laravel transaction and roll back to the42-record fixture baseline; prove fingerprints
+and counters before/after every branch. Never assume another PDO/browser can read
+uncommitted fixture or state changes. Any concurrent native test requires distinct
+verified connections, a reviewed lock/barrier/visibility protocol and an explicit
+approved final-state/retention plan. Expected denial responses are assertions;
+an unexpected failure retains actual state/evidence and stops without retry.
+
+**Recommended retention choice:** retain exactly these12 synthetic rows after
+acceptance, with the42-record/declared-counter final baseline and private fixture
+manifest. Existing setup/runtime accounts have no seller/client cleanup DELETE.
+Cleanup is a separate owner alternative: identify the exact authorized cleanup
+principal and approve deleting only profiles1–4, then applications1–4, then
+clients3–6 (4/4/4), inside one verified child-first transaction. Verify original
+records/protected/test targets before COMMIT; expected final count30, counters
+remain advanced. Do not add DELETE automatically, use an administrator fallback,
+drop tables, delete administrator1 or assume Stage18B cleanup authority transfers.
+
+### Future preservation, native/browser acceptance and stop protocol
+
+1. **Fresh qualification before writes:** confirm canonical HEAD/diff/migration
+   hashes; exact King/TCP/server/target/accounts/privileges and quiescence; strict
+   actual session modes; schemas/typed records/objects/ledgers/counters for all
+   three databases; unchanged global modes/logging and persistent defaults. A
+   separately authorized qualified DBA metadata inspection must prove object
+   visibility/completeness, including routines/triggers/events/views/checks/FKs/
+   partitions. Restricted archive metadata cannot substitute for it. Do not replay
+   recovery repairs, old Stage16/17/18B launchers or consumed database approvals.
+2. **Fresh complete private backup:** capture all17 development tables, exact DDL,
+   typed rows, indexes/counters/18-entry ledger, and independently compare a second
+   approved read-only source capture. Verify owner/ACL/no-reparse/private paths,
+   archive/manifest reread and hashes. Preserve existing backups. Record qualified
+   object proof separately and restoration as untested unless separately executed
+   under its own target/operation authorization. Backup verification alone does
+   not authorize restoring or certify recoverability.
+3. **Migrations, acceptance, grants, fixtures:** apply only the approved two-path
+   sequence once, independently accept the19-table/30-record delta, then execute
+   only the separately approved grant and fixture steps in the reviewed order.
+   Recheck actual runtime PDO/grants before using any seller process. No fixture
+   insertion before schema acceptance, no setup credential in the runtime.
+4. **Temporary process settings/readiness:** approve `seller_integration=true`,
+   activationtrue only for own-profile acceptance, and the exact fictional reviewer
+   IDs/lifetime. Notifications remain OFF; fake mail/notifications, blocked outbound
+   HTTP, private sessions/file cache/views/runtime/key and strict sole runtime PDO
+   are mandatory. Verify all required private runtime children and actual local
+   startup before mutations. Changes to `.env`, committed defaults or persistent
+   seller operation are excluded. Ordinary flags-off process must still deny.
+5. **Native integration delta:** test current PDO target/strict/grant enforcement,
+   auth-to-onboarding process configuration, default-OFF and empty reviewer denial,
+   explicit reviewer authority/revocation, inactive client checks, all four states,
+   approved owner presentation read/edit and foreign/forged ownership refusal.
+   Preserve Stage17 denials. Scope any new transaction/lock/submission test to the
+   exact reviewed fixture/counter protocol; historical evidence is not dev_v2 proof.
+6. **Browser acceptance:** use existing direct EN/FR localized application/status,
+   approved own-profile and reviewer list/detail forms on desktop/mobile. Cover
+   guest redirects; ordinary-admin403 in a separate reviewer-empty process;
+   pending/rejected/suspended profile denial; approved owner edit; forged fields/
+   foreign IDs; required review/suspension reasons; CSRF and locale/canonical
+   redirects. Predeclare safe per-identity pacing and expected responses. Reuse
+   Stage18B94/618 evidence for covered UI/behavior and add actual dev_v2 integration
+   coverage only after separate authorization. Source Kernel rendering is not a
+   browser result. Preserve unchanged account/navigation/layout/assets; any future
+   entry link requires its own functional approval and Frontend/QA review.
+7. **Final acceptance/preservation:** collect actual Security/QA/Frontend results;
+   verify exact approved retained-fixture or cleanup baseline, schema/ledger/
+   objects/counters, original record fingerprints, protected/test databases,
+   grants/global settings, runtime/source and persistent configuration. Stop owned
+   loopback servers/browsers and retain private safe receipts. No provider/financial/
+   production work, Stage19 or source publication follows from local acceptance.
+
+Before the first write, any mismatch stops without writes. After DDL begins,
+MariaDB may retain completed schema statements before ledger insertion. On the
+first unexpected DDL/data/security/native/browser failure, preserve actual schema,
+ledger prefix, rows, counters, grants, archive and diagnostics; stop the affected
+workflow. No down/drop/recreate/reset/ledger repair, privilege widening, automatic
+retry or restore. Any forward repair, changed fixture protocol or restoration
+needs a concrete new target/operation approval based on the retained state.
+
+### Exact remaining owner decisions and next task
+
+The next approval must select: dev_v2-only000019→20 execution after fresh backup/
+qualification; the exact two scoped grant deltas and authorized grant operator;
+fictional reviewer1 (or another explicitly approved protocol) and temporary process
+lifetime; the12-row fixture/state/visibility plan and exact native insert/counter
+budget; retention (recommended) or separately authorized exact4/4/4 cleanup with
+its named capable principal; and the bounded native/browser acceptance protocol.
+These are proposed choices, not executed facts or a blanket database approval.
+
+Real reviewer assignment, seller eligibility beyond the accepted verified-active
+rule, reapplication/reactivation/appeals, KYC/privacy/retention for real identities,
+public stores, authoritative product ownership and financial operations remain
+separate business decisions. Do not invent them to make fixtures convenient.
+
+**One exact next task:** obtain owner approval of this concrete dev_v2 execution/fixture/retention
+protocol. Preserve the prepared uncommitted source and all history; perform no
+Stage18C database, grant, fixture or persistent activation operation before it.
+
+## Historical closure: Stage18B PASS; Stage18C readiness proposal only (2026-10-27 UTC)
 
 Owner objectiveb3bff306 authorizes independent closure review, publication of the
 exact13 reviewed Stage18B paths and documentation follow-up, and the proposal below.

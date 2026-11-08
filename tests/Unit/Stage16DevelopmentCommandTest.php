@@ -20,6 +20,7 @@ final class Stage16DevelopmentCommandTest extends TestCase
         $receipt = json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
         self::assertSame('SOURCE_READINESS_CHECK', $receipt['status']);
         self::assertSame('samassmarket_dev_v2', $receipt['database']);
+        self::assertSame('authentication', $receipt['source_mode']);
         self::assertTrue($receipt['source_only']);
         foreach (['execution_authorized', 'connection_attempted', 'application_bootstrapped'] as $field) {
             self::assertFalse($receipt[$field]);
@@ -43,6 +44,9 @@ final class Stage16DevelopmentCommandTest extends TestCase
         yield 'extra force flag' => [['--check', '--force']];
         yield 'unrelated protected target' => [['--database=samassmarketdb']];
         yield 'argv metacharacters remain a literal rejected argument' => [['--check; exit 0']];
+        yield 'seller and authentication checks cannot be combined' => [['--check-seller', '--check']];
+        yield 'seller check cannot migrate' => [['--check-seller', 'migrate']];
+        yield 'seller check cannot enable fixtures' => [['--check-seller', '--seed']];
     }
 
     #[DataProvider('refusedArguments')]
@@ -51,7 +55,28 @@ final class Stage16DevelopmentCommandTest extends TestCase
         [$exit, $stdout, $stderr] = $this->command($arguments);
         self::assertSame(2, $exit);
         self::assertSame('', $stdout);
-        self::assertSame("SOURCE_ONLY: only --check is supported; no database operation is authorized.\n", str_replace("\r\n", "\n", $stderr));
+        self::assertSame("SOURCE_ONLY: only --check or --check-seller is supported; no database operation is authorized.\n", str_replace("\r\n", "\n", $stderr));
+    }
+
+    public function testSellerCheckReportsOnlyTheTwoApprovedSourcesWithoutBootstrapping(): void
+    {
+        [$exit, $stdout, $stderr] = $this->command(['--check-seller'], [
+            'DB_DATABASE' => 'samassmarketdb', 'DATABASE_URL' => 'mysql://synthetic.invalid/forbidden',
+            'AUTH_FOUNDATION_ENABLED' => 'true', 'SELLER_ONBOARDING_ENABLED' => 'true',
+        ]);
+        self::assertSame(0, $exit);
+        self::assertSame('', $stderr);
+        $receipt = json_decode($stdout, true, 16, JSON_THROW_ON_ERROR);
+        self::assertSame('seller', $receipt['source_mode']);
+        self::assertSame(Stage16DevelopmentProfile::DATABASE, $receipt['database']);
+        self::assertTrue($receipt['source_only']);
+        foreach (['execution_authorized', 'connection_attempted', 'application_bootstrapped'] as $field) {
+            self::assertFalse($receipt[$field]);
+        }
+        self::assertSame([
+            'database/migrations/2026_10_25_000019_create_seller_application_table.php' => '874796420b6a1345f369264be6bbfee4b95b754779ffae708ccc5615ddd936f9',
+            'database/migrations/2026_10_25_000020_create_seller_store_profile_table.php' => 'bc30bf33579a3e40034c354b32a75e29c7306b8b07d99b2128f13ff6143cbde6',
+        ], $receipt['migration_source_sha256']);
     }
 
     public function testEnvironmentOptInsCannotInventAnExecutionAction(): void

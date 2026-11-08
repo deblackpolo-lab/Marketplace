@@ -6,14 +6,16 @@ declare(strict_types=1);
 ini_set('zend.exception_ignore_args', '1');
 ini_set('display_errors', '0');
 ini_set('log_errors', '0');
-if (PHP_SAPI !== 'cli' || count($argv) !== 2 || $argv[1] !== '--check') {
-    fwrite(STDERR, "SOURCE_ONLY: only --check is supported; no database operation is authorized.\n");
+if (PHP_SAPI !== 'cli' || count($argv) !== 2 || !in_array($argv[1], ['--check', '--check-seller'], true)) {
+    fwrite(STDERR, "SOURCE_ONLY: only --check or --check-seller is supported; no database operation is authorized.\n");
     exit(2);
 }
 
 try {
     require dirname(__DIR__).'/vendor/autoload.php';
-    $paths = App\Support\Stage16DevelopmentProfile::migrationPaths();
+    $seller = $argv[1] === '--check-seller';
+    $paths = $seller ? App\Support\Stage16DevelopmentProfile::sellerMigrationPaths()
+        : App\Support\Stage16DevelopmentProfile::migrationPaths();
     $hashes = [];
     foreach ($paths as $path) {
         $file = dirname(__DIR__).'/'.$path;
@@ -25,6 +27,7 @@ try {
     echo json_encode([
         'status' => 'SOURCE_READINESS_CHECK',
         'database' => App\Support\Stage16DevelopmentProfile::DATABASE,
+        'source_mode' => $seller ? 'seller' : 'authentication',
         'source_only' => true,
         'execution_authorized' => false,
         'connection_attempted' => false,

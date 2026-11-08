@@ -276,6 +276,7 @@ final class Stage16BackupFakePdo extends PDO
     public bool $committed = false;
     public bool $rolledBack = false;
     public ?string $failureOn = null;
+    public array $visibleObjectCounts = [];
     private bool $readOnly = false;
     public array $attributes = [PDO::ATTR_DRIVER_NAME => 'mysql', PDO::ATTR_CONNECTION_STATUS => '127.0.0.1 via TCP/IP',
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false, PDO::ATTR_PERSISTENT => false];
@@ -304,6 +305,9 @@ final class Stage16BackupFakePdo extends PDO
         if (str_starts_with($query, 'SELECT DATABASE()')) { return new Stage16BackupFakeStatement([$this->identity]); }
         if ($query === 'SHOW GRANTS') { return new Stage16BackupFakeStatement(array_map(static fn (string $grant): array => ['Grants' => $grant], $this->grants)); }
         if (str_starts_with($query, 'SELECT @@SESSION.tx_read_only')) { return new Stage16BackupFakeStatement([['read_only' => (int) $this->readOnly, 'isolation_level' => 'REPEATABLE-READ']]); }
+        if (preg_match('/\ASELECT COUNT\(\*\) AS n FROM information_schema\.([A-Z_]+)/', $query, $match)) {
+            return new Stage16BackupFakeStatement([['n' => $this->visibleObjectCounts[$match[1]] ?? 0]]);
+        }
         $rows = [];
         foreach ($this->snapshot['tables'] as $table => $entry) {
             if (str_contains($query, 'FROM information_schema.TABLES')) {
@@ -318,16 +322,16 @@ final class Stage16BackupFakePdo extends PDO
                 }
             } elseif ($query === 'SHOW CREATE TABLE `samassmarket_dev_v2`.`'.$table.'`') {
                 return new Stage16BackupFakeStatement([['Table' => $table, 'Create Table' => $entry['ddl']]]);
-            } elseif (str_contains($query, 'FROM `samassmarket_dev_v2`.`'.$table.'` ORDER BY `id`')) {
+            } elseif (str_contains($query, 'FROM `samassmarket_dev_v2`.`'.$table.'` ORDER BY `'.($table === 'client_password_reset_tokens' ? 'email' : 'id').'`')) {
                 $names = array_column($entry['columns'], 'COLUMN_NAME');
                 foreach ($entry['rows'] as $encoded) {
                     $values = array_map(static fn (array $cell): int|string|null => match ($cell['type']) {
                         'null' => null, 'integer' => (int) $cell['value'], 'bytes' => base64_decode($cell['value']),
                     }, $encoded);
                     $row = array_combine($names, $values);
-                    $rows[] = str_contains($query, 'ORDER BY `id` DESC') ? array_reverse($row, true) : $row;
+                    $rows[] = str_contains($query, ' DESC LIMIT 1001') ? array_reverse($row, true) : $row;
                 }
-                if (str_contains($query, 'ORDER BY `id` DESC')) { $rows = array_reverse($rows); }
+                if (str_contains($query, ' DESC LIMIT 1001')) { $rows = array_reverse($rows); }
                 return new Stage16BackupFakeStatement($rows);
             }
         }
