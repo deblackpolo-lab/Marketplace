@@ -2,7 +2,90 @@
 
 Last Updated: 2026-11-09 (UTC)
 
-## Current Stage18C: development acceptance PASS; 99/99 unique cases (2026-11-09 UTC)
+## Current Stage19: ownership and inventory planning (2026-11-09 UTC)
+
+Owner authorization 8a8f03fb-b594-4919-95f8-265ce27b54cf covers architecture and
+implementation planning only. Canonical Marketplace/main and freshly queried
+remote main match fc8050a7b8ae56720da2ceb2417f75982d5f3556; the initial working
+tree and index were clean. No application/test/configuration implementation,
+SQL/PDO connection, server/browser request, database operation or Git publication
+was performed for this goal. Documentation is prepared locally only.
+
+**Planning PASS; implementation remains unapproved.** Independent Security and QA
+accepted the complete packet after migration/runtime-purpose, schema/grant,
+backup-state, fixture-account and counter-budget clarifications. See
+[Stage19 product/inventory plan](STAGE19_PRODUCT_INVENTORY_PLAN.md) for the
+source evidence, exact proposed schemas/files/routes, acceptance matrix, recovery
+protocol, owner decisions and three practical future checkpoints. Configured
+Backend, Database, Frontend, Security, QA and Documentation specialists took part,
+maximum three concurrently, no descendants. The coordinator integrates shared
+records; all specialist source/security/QA inspections are read-only except the
+Documentation specialist's explicitly assigned new planning file.
+
+Verified architecture: produit.fou_id is a legacy selected client reference using
+profil=Vendeur; client_id is separately queried for my-publications and is not
+written by product create/update. Neither proves approved-store ownership. The
+existing seller table is sales counters; no numeric stock or SKU is implemented.
+The offre deletion probe has no approved table/lifecycle and remains deferred.
+The legacy product-list Blade writes during rendering and must not be reopened;
+new screens may reuse its visual markup only. Existing direct-public uploads
+cannot enforce draft/suspension privacy. Historical order reads remain distinct
+from public catalogue visibility; do not erase/hide authorized order history.
+
+Recommended, NOT implemented: two additive tables, seller_product and
+product_stock_movement. Sidecar ownership follows store profile -> application ->
+active verified client; missing/unproved ownership denies management. No ALTER or
+backfill of existing products, no owner inference/transfer and no hard deletion.
+Use product ID instead of an invented SKU; a whole-unit manual balance and an
+append-only delta/reason/idempotency audit replace no historical sales data.
+Fresh transaction locks follow client -> application -> profile -> product ->
+sidecar, compatible with suspension. Publication remains produit.etat_pub, with
+new products unpublished. Proposed21 tables/149 columns/22 migrations are future
+conditional expectations, not initialized results.
+
+Public managed visibility must cover all audited catalogue/home/bestseller and
+nested reads before managed writes. Verified process-only product integration
+(read-schema mode) is separate from mutation enablement; disabling mutations must
+not restore unfiltered reads. Legacy public visibility, publication/moderation,
+price/currency/category rules, stock-zero behavior and media limits are owner
+business decisions, not silently approved defaults. Admin overrides remain denied.
+The UI remains locked; use existing styles and dedicated localized functional
+forms. No navigation/dashboard/layout redesign is proposed.
+
+Retained Stage18C evidence independently reconciles 78+21=99 unique PASS cases,
+five supplements/two observations and receipt hashes. Final native database
+postflight remains the retained 2026-11-09 10:29:07 UTC result (development19
+tables/135 columns/20 migrations/42 records); this task provides NO fresh database
+health, integrity, privilege or runtime acceptance. Stage18C acceptance5fdb25b and
+publication/handoff fc8050a remain published. Original recovery notes, private
+receipts/backups and prior failed-run evidence remain preserved.
+
+Future execution must requalify scoped accounts and exact schema/grants, back up
+and independently verify the current19-table state, and obtain target-specific
+write approval. Historical17-table backup contracts, Stage18 fixtures with id-only
+keys/outer rollback and the six-URL CSRF transport cannot be blindly widened to21
+or treated as Stage19 proof. Test/setup accounts lack DROP; partial MariaDB DDL
+must STOP with tables/ledger/evidence retained, no replay/drop/automatic restore or
+administrator fallback. New native concurrency needs separately verified worker
+connections and an approved shared-fictional-fixture protocol where necessary.
+
+Current-source accuracy: legacy reset entry points now abort403; the historical
+MD5 reset finding is not a current reachable handler. Actual legacy payment/TLS
+security defects remain behind denied routes. This planning exercise accepts no
+real authentication transition, payment, seller activation or production behavior.
+
+Actual planning validation at 2026-11-09 11:21 UTC: all12 packet sections present;
+493 non-document tracked files,83 canonical runtime files, .env and four retained
+Stage18 evidence pins unchanged. Proposed migration files do not exist. Markdown
+links/whitespace checks passed; no application/native/browser tests were run.
+
+Git status at plan preparation: published main remains fc8050a; three shared
+records plus one new planning document are the only intended local changes,
+index empty. No commit/push is authorized or performed for this planning packet.
+
+**Exact next task:** Review the Stage19 decision table and approve the selected business defaults, then separately authorize Stage19A source-only ownership/inventory foundation. No database connection, migration, grant, fixture, upload, publication, administrator override or integration execution follows from this planning approval.
+
+## Last completed Stage18C: development acceptance PASS; 99/99 unique cases (2026-11-09 UTC)
 
 Owner authorization e94de84d-aa6e-4307-bb61-9c8de3fb8d7f permitted one exact
 remaining-21 French-mobile continuation and publication only after full acceptance.

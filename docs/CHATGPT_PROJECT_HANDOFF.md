@@ -11,7 +11,90 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current Stage18C: development acceptance PASS; 99/99 unique cases (2026-11-09 UTC)
+## Current Stage19: ownership and inventory planning (2026-11-09 UTC)
+
+Owner authorization 8a8f03fb-b594-4919-95f8-265ce27b54cf covers architecture and
+implementation planning only. Canonical Marketplace/main and freshly queried
+remote main match fc8050a7b8ae56720da2ceb2417f75982d5f3556; the initial working
+tree and index were clean. No application/test/configuration implementation,
+SQL/PDO connection, server/browser request, database operation or Git publication
+was performed for this goal. Documentation is prepared locally only.
+
+**Planning PASS; implementation remains unapproved.** Independent Security and QA
+accepted the complete packet after migration/runtime-purpose, schema/grant,
+backup-state, fixture-account and counter-budget clarifications. See
+[Stage19 product/inventory plan](STAGE19_PRODUCT_INVENTORY_PLAN.md) for the
+source evidence, exact proposed schemas/files/routes, acceptance matrix, recovery
+protocol, owner decisions and three practical future checkpoints. Configured
+Backend, Database, Frontend, Security, QA and Documentation specialists took part,
+maximum three concurrently, no descendants. The coordinator integrates shared
+records; all specialist source/security/QA inspections are read-only except the
+Documentation specialist's explicitly assigned new planning file.
+
+Verified architecture: produit.fou_id is a legacy selected client reference using
+profil=Vendeur; client_id is separately queried for my-publications and is not
+written by product create/update. Neither proves approved-store ownership. The
+existing seller table is sales counters; no numeric stock or SKU is implemented.
+The offre deletion probe has no approved table/lifecycle and remains deferred.
+The legacy product-list Blade writes during rendering and must not be reopened;
+new screens may reuse its visual markup only. Existing direct-public uploads
+cannot enforce draft/suspension privacy. Historical order reads remain distinct
+from public catalogue visibility; do not erase/hide authorized order history.
+
+Recommended, NOT implemented: two additive tables, seller_product and
+product_stock_movement. Sidecar ownership follows store profile -> application ->
+active verified client; missing/unproved ownership denies management. No ALTER or
+backfill of existing products, no owner inference/transfer and no hard deletion.
+Use product ID instead of an invented SKU; a whole-unit manual balance and an
+append-only delta/reason/idempotency audit replace no historical sales data.
+Fresh transaction locks follow client -> application -> profile -> product ->
+sidecar, compatible with suspension. Publication remains produit.etat_pub, with
+new products unpublished. Proposed21 tables/149 columns/22 migrations are future
+conditional expectations, not initialized results.
+
+Public managed visibility must cover all audited catalogue/home/bestseller and
+nested reads before managed writes. Verified process-only product integration
+(read-schema mode) is separate from mutation enablement; disabling mutations must
+not restore unfiltered reads. Legacy public visibility, publication/moderation,
+price/currency/category rules, stock-zero behavior and media limits are owner
+business decisions, not silently approved defaults. Admin overrides remain denied.
+The UI remains locked; use existing styles and dedicated localized functional
+forms. No navigation/dashboard/layout redesign is proposed.
+
+Retained Stage18C evidence independently reconciles 78+21=99 unique PASS cases,
+five supplements/two observations and receipt hashes. Final native database
+postflight remains the retained 2026-11-09 10:29:07 UTC result (development19
+tables/135 columns/20 migrations/42 records); this task provides NO fresh database
+health, integrity, privilege or runtime acceptance. Stage18C acceptance5fdb25b and
+publication/handoff fc8050a remain published. Original recovery notes, private
+receipts/backups and prior failed-run evidence remain preserved.
+
+Future execution must requalify scoped accounts and exact schema/grants, back up
+and independently verify the current19-table state, and obtain target-specific
+write approval. Historical17-table backup contracts, Stage18 fixtures with id-only
+keys/outer rollback and the six-URL CSRF transport cannot be blindly widened to21
+or treated as Stage19 proof. Test/setup accounts lack DROP; partial MariaDB DDL
+must STOP with tables/ledger/evidence retained, no replay/drop/automatic restore or
+administrator fallback. New native concurrency needs separately verified worker
+connections and an approved shared-fictional-fixture protocol where necessary.
+
+Current-source accuracy: legacy reset entry points now abort403; the historical
+MD5 reset finding is not a current reachable handler. Actual legacy payment/TLS
+security defects remain behind denied routes. This planning exercise accepts no
+real authentication transition, payment, seller activation or production behavior.
+
+Actual planning validation at 2026-11-09 11:21 UTC: all12 packet sections present;
+493 non-document tracked files,83 canonical runtime files, .env and four retained
+Stage18 evidence pins unchanged. Proposed migration files do not exist. Markdown
+links/whitespace checks passed; no application/native/browser tests were run.
+
+Git status at plan preparation: published main remains fc8050a; three shared
+records plus one new planning document are the only intended local changes,
+index empty. No commit/push is authorized or performed for this planning packet.
+
+**Exact next task:** Review the Stage19 decision table and approve the selected business defaults, then separately authorize Stage19A source-only ownership/inventory foundation. No database connection, migration, grant, fixture, upload, publication, administrator override or integration execution follows from this planning approval.
+
+## Last completed Stage18C: development acceptance PASS; 99/99 unique cases (2026-11-09 UTC)
 
 Owner authorization e94de84d-aa6e-4307-bb61-9c8de3fb8d7f permitted one exact
 remaining-21 French-mobile continuation and publication only after full acceptance.
@@ -1960,8 +2043,8 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16B | PASS for isolated fictional native/browser acceptance; retained test database/account and preserved original/development databases. |
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
 | 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Published native closeout98656c2; current Stage18A source extension is separately documented above. |
-| 18 | PASS for bounded Stage18A/B/C development source/native/browser scope. Stage18C99unique=78retained+21new; new123case+6setup+17audit assertions;43HTTP/DML[];native/network/preservation and independent reviews PASS. Persistent enablement/production excluded. See current closeout and publication addendum; Stage19 unstarted. |
-| 19 | Planned, not implemented/accepted: authorized products/media/inventory/reservations and safe deletion. |
+| 18 | PASS for bounded Stage18A/B/C development source/native/browser scope. Stage18C99unique=78retained+21new; new123case+6setup+17audit assertions;43HTTP/DML[];native/network/preservation and independent reviews PASS. Persistent enablement/production excluded. See last-completed closeout/publication record; Stage19 implementation unstarted. |
+| 19 | Ownership/inventory foundation planning PASS; independently reviewed. Implementation and DB execution unapproved. Two additive tables, explicit store ownership/manual audited stock; see dedicated plan. Reservations/checkout deferred to20+. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
 | 21 | Planned, not implemented/accepted: verified sandbox payments, trusted currency, TLS, signed callbacks and idempotency. |
 | 22 | Planned, not implemented/accepted: commissions, immutable ledger, reconciliation and seller payouts. |
@@ -1980,17 +2063,17 @@ financial, production and publication operations retain their separate gates.
 
 ## Continue from another ChatGPT account
 
-Stage18C bounded development acceptance is PASS99/99. Review the current closeout
-and publication addendum, then verify actual local/remote main and pending work.
-Published acceptance checkpoint 5fdb25b8372ce49931431113ffbd7a24ad00d976; no credentials or private native evidence
-transfer with Git. Earlier stage records retain their original limits.
+Published source main is fc8050a7b8ae56720da2ceb2417f75982d5f3556. Stage18C
+remains PASS99/99. Current Stage19 planning documents are local and uncommitted;
+read the current planning packet and decision table, then verify actual Git. No
+credentials, private evidence or database execution authority transfer with Git.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and
    select or clone its current `main`. Keep `marketsamassgroup` as a preserved
    backup; do not work there or import its Git objects. Verify actual workspace,
    branch, HEAD, upstream and both staged/unstaged/untracked changes first.
 2. Read the source-of-truth documents linked at the top and the current
-   Stage18 seller foundation/Stage18B acceptance plan. A chat summary or old supplied handoff cannot replace newer
+   Stage19 product/inventory plan and preserved Stage18 seller foundation. A chat summary or old supplied handoff cannot replace newer
    repository evidence. No earlier external owner handoff was supplied in this
    closure; do not invent one or replace newer facts with older reports.
 3. Verify the new session's project trust, effective sandbox/approval controls,
@@ -2014,4 +2097,4 @@ transfer with Git. Earlier stage records retain their original limits.
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The exact next task is: Owner review and separate approval of Stage 19 product and inventory foundation planning: authorized product/media changes, category publication, inventory/reservation concurrency and safe file lifecycle. Stage 19 implementation has not begun. Persistent seller enablement, real financial/provider operations and production access remain excluded.
+The exact next task is: Review the Stage19 decision table and approve the selected business defaults, then separately authorize Stage19A source-only ownership/inventory foundation. No database connection, migration, grant, fixture, upload, publication, administrator override or integration execution follows from this planning approval.
