@@ -83,10 +83,13 @@ logs, backups and private raw evidence remain outside Git. Existing legacy payme
 reset and financial security blockers remain production blockers; this is bounded
 development acceptance, not production readiness or broad seller/order acceptance.
 
-Publication review cutoff: local/remote main was 3e0f387; the same 19 paths are
-reviewable, with no commit/push yet at this documentation cutoff. Owner approval
-covers the accepted checkpoint and normal private-main push after exact staged
-review. The publication verification addendum will record the actual checkpoint.
+Publication verified 2026-11-09 UTC: acceptance checkpoint 5fdb25b8372ce49931431113ffbd7a24ad00d976
+was committed and pushed to private main. Local HEAD and freshly queried remote
+matched; the working tree was clean at that verification. The checkpoint contains
+exactly the 19 reviewed source/test/documentation paths; sensitive-data, syntax/XML
+and staged whitespace checks passed. This subsequent documentation-only record
+captures that observed publication, not its own future commit hash; inspect actual
+Git for the current containing revision. No private evidence/runtime was committed.
 
 **Exact next milestone:** Owner review and separate approval of Stage 19 product and inventory foundation planning: authorized product/media changes, category publication, inventory/reservation concurrency and safe file lifecycle. Stage 19 implementation has not begun. Persistent seller enablement, real financial/provider operations and production access remain excluded.
 
@@ -1979,7 +1982,7 @@ financial, production and publication operations retain their separate gates.
 
 Stage18C bounded development acceptance is PASS99/99. Review the current closeout
 and publication addendum, then verify actual local/remote main and pending work.
-The pre-checkpoint baseline was3e0f387; no credentials or private native evidence
+Published acceptance checkpoint 5fdb25b8372ce49931431113ffbd7a24ad00d976; no credentials or private native evidence
 transfer with Git. Earlier stage records retain their original limits.
 
 1. Obtain authorized access to the **private canonical GitHub repository** and

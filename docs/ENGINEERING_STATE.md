@@ -74,10 +74,13 @@ logs, backups and private raw evidence remain outside Git. Existing legacy payme
 reset and financial security blockers remain production blockers; this is bounded
 development acceptance, not production readiness or broad seller/order acceptance.
 
-Publication review cutoff: local/remote main was 3e0f387; the same 19 paths are
-reviewable, with no commit/push yet at this documentation cutoff. Owner approval
-covers the accepted checkpoint and normal private-main push after exact staged
-review. The publication verification addendum will record the actual checkpoint.
+Publication verified 2026-11-09 UTC: acceptance checkpoint 5fdb25b8372ce49931431113ffbd7a24ad00d976
+was committed and pushed to private main. Local HEAD and freshly queried remote
+matched; the working tree was clean at that verification. The checkpoint contains
+exactly the 19 reviewed source/test/documentation paths; sensitive-data, syntax/XML
+and staged whitespace checks passed. This subsequent documentation-only record
+captures that observed publication, not its own future commit hash; inspect actual
+Git for the current containing revision. No private evidence/runtime was committed.
 
 Publication sanitation: one private fictional administrator login was redacted
 from an older entry before staging. Security confirmed the identifier was already

@@ -76,10 +76,13 @@ logs, backups and private raw evidence remain outside Git. Existing legacy payme
 reset and financial security blockers remain production blockers; this is bounded
 development acceptance, not production readiness or broad seller/order acceptance.
 
-Publication review cutoff: local/remote main was 3e0f387; the same 19 paths are
-reviewable, with no commit/push yet at this documentation cutoff. Owner approval
-covers the accepted checkpoint and normal private-main push after exact staged
-review. The publication verification addendum will record the actual checkpoint.
+Publication verified 2026-11-09 UTC: acceptance checkpoint 5fdb25b8372ce49931431113ffbd7a24ad00d976
+was committed and pushed to private main. Local HEAD and freshly queried remote
+matched; the working tree was clean at that verification. The checkpoint contains
+exactly the 19 reviewed source/test/documentation paths; sensitive-data, syntax/XML
+and staged whitespace checks passed. This subsequent documentation-only record
+captures that observed publication, not its own future commit hash; inspect actual
+Git for the current containing revision. No private evidence/runtime was committed.
 
 **Exact next milestone:** Owner review and separate approval of Stage 19 product and inventory foundation planning: authorized product/media changes, category publication, inventory/reservation concurrency and safe file lifecycle. Stage 19 implementation has not begun. Persistent seller enablement, real financial/provider operations and production access remain excluded.
 
@@ -2039,8 +2042,8 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
   preservation PASS; independent Database/Frontend/Security/QA acceptance.
 - Limits: Process-only reviewer scope; persistent defaults OFF. Real onboarding,
   payments, product/order management and production remain separately gated.
-- Checkpoint: pre-publication baseline3e0f387; see current closeout/publication
-  addendum and actual Git. Detailed historical source/native evidence retained.
+- Checkpoint: published 5fdb25b8372ce49931431113ffbd7a24ad00d976 on private main;
+  see current publication record and actual Git. Historical evidence retained.
 
 ## Stage 19: Product and inventory management
 
