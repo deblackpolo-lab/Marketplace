@@ -78,9 +78,12 @@ be blindly widened. Test/setup accounts lack DROP; preserve partial DDL/ledger o
 failure, no replay/admin fallback/automatic recovery. Any shared fixture commit or
 cleanup needs a concrete separately authorized protocol. No19B/19C execution yet.
 
-Publication cutoff: main5e523f70 is the verified published planning checkpoint;
-accepted source/test/documentation changes remain local pending final review.
-The later publication record will use an actually observed source commit hash.
+Publication VERIFIED 2026-11-09 12:01 UTC: source checkpoint 44856ab3e75966fb3187a3943d54873f38ce8359
+was committed and pushed to private main after all independent reviews and exact22
+staged checks. Local HEAD and fresh remote matched; working tree was clean at
+verification. Planning checkpoint5e523f70 was published first. This subsequent
+documentation-only record captures observed publication, not its own future
+containing hash; verify actual Git for the latest handoff revision.
 
 **Exact next task:** Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.
 
