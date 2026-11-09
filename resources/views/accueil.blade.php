@@ -53,9 +53,9 @@
 							<div class="hero-slider-item slider-bg-2">
 								<div class="slider-content">
 
-									<p><img src="assets/images/icon-slider.png" alt=""><span ><font color="#fff"  style="font-weight:550; size:20px">{{ __('messages.vp') }} </font></span></p>
+									<p><img src="{{ asset('assets/images/icon-slider.png') }}" alt=""><span ><font color="#fff"  style="font-weight:550; size:20px">{{ __('messages.vp') }} </font></span></p>
 
-									<p><img src="assets/images/icon-slider.png" alt=""> <span><font color="#fff">{{ __('messages.comm') }}</font></span></p>
+									<p><img src="{{ asset('assets/images/icon-slider.png') }}" alt=""> <span><font color="#fff">{{ __('messages.comm') }}</font></span></p>
 
 								 @if( session('client') ==  null )
 
@@ -69,9 +69,9 @@
 							<div class="hero-slider-item slider-bg-1">
 								<div class="slider-content">
 
-									<p><img src="assets/images/icon-slider.png" alt=""><span ><font color="#fff"  style="font-weight:550; size:20px">{{ __('messages.vp') }} </font></span></p>
+									<p><img src="{{ asset('assets/images/icon-slider.png') }}" alt=""><span ><font color="#fff"  style="font-weight:550; size:20px">{{ __('messages.vp') }} </font></span></p>
 
-									<p><img src="assets/images/icon-slider.png" alt=""> <span><font color="#fff">{{ __('messages.comm') }}</font></span></p>
+									<p><img src="{{ asset('assets/images/icon-slider.png') }}" alt=""> <span><font color="#fff">{{ __('messages.comm') }}</font></span></p>
 
 								 @if( session('client') ==  null )
 

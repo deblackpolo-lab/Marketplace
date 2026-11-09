@@ -7,6 +7,7 @@
         <testsuite name="Stage18CSource">
             <file>tests/Unit/Stage18DevelopmentProfileTest.php</file>
             <file>tests/Unit/Stage18DevelopmentBackupTest.php</file>
+            <file>tests/Unit/Stage18IconAssetTest.php</file>
             <file>tests/Feature/Stage18DevelopmentRenderingTest.php</file>
             <file>tests/Unit/Stage16DevelopmentCommandTest.php</file>
             <file>tests/Unit/Stage16DevelopmentProfileTest.php</file>
