@@ -11,7 +11,83 @@ current repository before acting: [permanent instructions](../AGENTS.md),
 supersede older next-task and uncommitted-work wording; historical records remain
 evidence of their original scope. A roadmap entry is not operation approval.
 
-## Current Stage19A: default-off source foundation (2026-11-09 UTC)
+## Current Stage19B: native readiness preparation (2026-11-09 UTC)
+
+**Stage19B READINESS PASS. Native acceptance has NOT run.**
+Owner51f8f0b7-3233-478f-99e7-a75c8f13c338 authorized preparation,
+read-only assessment and reviewed safe publication only. Started clean canonical
+Marketplace/main at published handoff dbe3d7dc9b8eedb7db72d687eae9676393685f20,
+matching fresh remote. Stage19A source44856ab remains unchanged. Actual Backend,
+Database, Frontend, Security, QA and Documentation roles participated, at most
+three concurrent, no children. Read the new [Stage19B execution packet](STAGE19B_NATIVE_EXECUTION_PACKET.md)
+before any proposed native operation; it replaces older readiness next-task wording.
+
+Latest ACTUAL database evidence: **2026-11-09 12:35:46 UTC**, fresh fenced
+READ-ONLY King/MariaDB10.4.32/TCP127.0.0.1:3306. All seven preservation sections
+match retained final Stage18C: schemas/records/counters, logging/global settings,
+accounts/stored/effective grants and routines. Original samassmarketdb7 tables/
+55 columns/6 ledger/13 records; development samassmarket_dev_v2 19/135/20/42;
+test samass_stage16_auth_test19/135/20/30. Development retains12 fictional
+onboarding rows. Test has seven clients, one administrator, two roles,20 ledger
+rows and empty product/onboarding tables. Engines, objects, exact TCP identities,
+scoped grants and strict actual READ-ONLY sessions verified; global mode unchanged.
+Credentials, private native inputs/evidence and local DB access do not transfer
+with Git or this document. Fresh preflight/backup is mandatory before future writes.
+
+Recommend EXISTING test target samass_stage16_auth_test with samass_stage16_test
+@127.0.0.1; exact-schema SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX, global
+USAGE only, no GRANT OPTION/DROP. No provisioning/new DB/grant needed. Original
+and development targets receive no19B writes. Future privileged observer may
+only perform expressly approved fenced read-only preservation/lock-wait inspection.
+
+Proposed two unchanged migration paths000021 seller_product and000022
+product_stock_movement in ONE Laravel invocation yield21/149/22 ledger,21 PKs/
+39 secondary indexes/8 RESTRICT FKs, new ledger IDs21/22 batch3. Require fresh
+verified19 pre-DDL and21 post-DDL backups; no partial20 acceptance. New inert
+Stage19DatabaseManifest/Stage19BackupPlan provide explicit keys/columns/hash and
+typed archive/independent-receipt comparison plus fixed secondary dump argv.
+They do not connect/export/restore or prove caller provenance/ACL/whole objects.
+Existing hard-pinned old tools remain untouched. A thin future reviewed post21
+capture adapter must handle sidecar produit_id and lossless BIGINT counters.
+No current backup/export or restore test was performed.
+
+Exact future fixtures: clients225-229; reviewer39; apps/profiles7-11; products3-5;
+sidecars3/4,21 new rows total. Eight stock movements give61 total records,
+stock A4/B23; next counters230/40/6/12/12/9/23 for client/user/product/app/profile/
+movement/ledger. Controlled real-lock/observer races, rollback failure and SQL
+constraint tests are specified in the packet. Only after every acceptance and
+independent preservation/review gate and explicit cleanup approval may29 exact
+fixture rows be deleted child-first; retain21 tables/22 ledger/32 records and
+consumed counters. First unexpected failure STOPs: retain committed fixtures,
+partial schema/ledger and evidence. No auto-retry/replay/repair/cleanup/admin fallback.
+
+Actual safe tests: PHP8.4.27/PHPUnit12.5.40 readiness97/494 plus current Stage19
+regression146/1203 =243 tests/1697 assertions. Database classes/native networking
+disabled before autoload; no dotenv/application bootstrap or real HTTP/browser.
+Historical Stage18 suite255/2352 and99-case browser results are not current reruns.
+Private evidence: stage19b-readiness-20261109T122535Z outside Git. No SQL writes,
+DDL, migrations/grants, fixtures/stock, server control, provider operation or19C.
+Permanent product gates remain OFF/OFF/[]/null, design and existing source preserved.
+
+Independent Security and QA accept readiness/publication; Documentation accepts
+all five current records. Syntax4 PHP/XML XSD/whitespace PASS; machine JUnit confirms
+errors/failures0. Preservation:516 other prior tracked files,166 UI files,
+83 canonical runtime files and .env unchanged. No test server started or owner
+port8000 server contacted/controlled. Only ten readiness support/document paths
+changed; exact inventory in State. Publication is authorized by this Goal and
+will be recorded after actual private-main synchronization, not presumed.
+
+**One exact next task:** Owner reviews and separately approves the bounded
+Stage19B native execution packet on the existing test target, including accepted
+integer storage/no backfill, test-only whole units and process-only adjusters225/
+226/reviewer39, fresh19/21 verified backups, reviewed native adapter, exact two
+migrations,21 fictional fixtures/eight movements/counter limits, real-worker
+concurrency, fenced read-only observer and conditional29-row cleanup. Business
+publication/legacy visibility/pricing/category/media/admin policy remains denied
+until separately decided for19C. Do not start19C or infer SQL approval from this
+readiness publication. Verify actual Git/publication status below before resuming.
+
+## Historical Stage19A: default-off source foundation (2026-11-09 UTC)
 
 **Stage19A source acceptance PASS.** Final Security, QA, Frontend and
 Documentation reviews accepted the bounded source, tests and current records.
@@ -2084,7 +2160,7 @@ state for exact evidence and commits. No completion percentages are assigned.
 | 16C | PASS for controlled dev_v2 integration: verified pre-auth backup, exact3 migrations/9 provisioning statements, one fictional administrator/two clients, native1/177/browser29 and final preservation. Process-only; persistent defaults OFF. |
 | 17 | PASS within approved isolated source/native/browser scope: source127/1,389, native1/271 over114 Kernel requests, browser25/25 over137 rollback-verified responses; Security/QA accepted preservation. Persistent enablement excluded. Published native closeout98656c2; current Stage18A source extension is separately documented above. |
 | 18 | PASS for bounded Stage18A/B/C development source/native/browser scope. Stage18C99unique=78retained+21new; new123case+6setup+17audit assertions;43HTTP/DML[];native/network/preservation and independent reviews PASS. Persistent enablement/production excluded. See last-completed closeout/publication record; Stage19A source foundation is separately accepted;19B/19C execution unstarted. |
-| 19 |19A default-off source/mock acceptance PASS:146/1203 +Stage18reg255/2352. Two migration definitions only; noDB/routes/UI/CRUD/catalog changes. Published source44856ab;19B readiness/owner decisions/execution separately gated. |
+| 19 |19A default-off source PASS, source44856ab.19B readiness: fresh READ-ONLY preservation PASS, pure support/proposal97/494 and current source regression146/1203. No migration/fixture/stock/native execution. Exact Stage19B packet needs separate owner approval;19C unstarted. |
 | 20 | Planned, not implemented/accepted: owned carts/orders, positive quantities, server totals and atomic checkout. |
 | 21 | Planned, not implemented/accepted: verified sandbox payments, trusted currency, TLS, signed callbacks and idempotency. |
 | 22 | Planned, not implemented/accepted: commissions, immutable ledger, reconciliation and seller payouts. |
@@ -2113,7 +2189,7 @@ or authority to connect to databases or run migrations.
    backup; do not work there or import its Git objects. Verify actual workspace,
    branch, HEAD, upstream and both staged/unstaged/untracked changes first.
 2. Read the source-of-truth documents linked at the top and the current
-   Stage19 product/inventory plan and preserved Stage18 seller foundation. A chat summary or old supplied handoff cannot replace newer
+   Stage19 product/inventory plan, STAGE19B_NATIVE_EXECUTION_PACKET.md and preserved Stage18 seller foundation. A chat summary or old supplied handoff cannot replace newer
    repository evidence. No earlier external owner handoff was supplied in this
    closure; do not invent one or replace newer facts with older reports.
 3. Verify the new session's project trust, effective sandbox/approval controls,
@@ -2137,18 +2213,21 @@ or authority to connect to databases or run migrations.
    workspace/date/HEAD, exact files, tests and limits, Git publication state,
    blockers and one precise next task. Stop owned loopback servers after tests.
 
-The exact next task is: Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.
+The exact next task is: Review docs/STAGE19B_NATIVE_EXECUTION_PACKET.md and separately authorize bounded Stage19B native execution on samass_stage16_auth_test, including fresh preflight/verified19-and21 backups, reviewed private entry/adapter, two pinned migrations, explicit test-only units/authorities, exact21 fictional fixtures/eight movements/counter budget, actual-worker concurrency and conditional29-row cleanup/read-only observer. No database writes or19C follow from readiness acceptance/publication.
 
 ## Ready-to-copy new-chat startup instruction
 
 ```text
 Open C:\Users\Nana Kwadwo\Documents\Marketplace. Read AGENTS.md,
 docs/AGENT_TEAM.md, docs/ENGINEERING_STATE.md, docs/PRODUCTION_ROADMAP.md,
-docs/CHATGPT_PROJECT_HANDOFF.md and docs/STAGE19_PRODUCT_INVENTORY_PLAN.md.
+docs/CHATGPT_PROJECT_HANDOFF.md, docs/STAGE19_PRODUCT_INVENTORY_PLAN.md and
+docs/STAGE19B_NATIVE_EXECUTION_PACKET.md.
 Verify actual branch, HEAD, remote and pending changes before acting. Newer
-repository facts supersede old chat reports. Stage19A is a default-off source
-foundation only:146 source tests/1203 assertions and Stage18 regressions255/2352.
-No native Stage19 database, locking or concurrency acceptance exists. Preserve
+repository facts supersede old chat reports. Stage19A remains default-off.
+Stage19B readiness includes fresh read-only preservation and pure support/packet:
+97 tests/494 assertions plus current Stage19 regression146/1203. Historical
+Stage18 source255/2352 was not rerun. No native Stage19 migration, locking,
+backup/restoration or concurrency acceptance exists. Preserve
 Stage18C99 evidence, UI, all user work and runtime. Do not connect to MariaDB,
 migrate, grant, seed, insert fixtures, activate products or begin19B/19C without
 new operation-specific owner approval. Prepare only the exact next approved task;

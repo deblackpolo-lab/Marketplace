@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/stage19-bootstrap.php" cacheResult="false"
+         failOnWarning="true" failOnRisky="true" colors="false">
+    <testsuites>
+        <testsuite name="Stage19ReadinessSource">
+            <file>tests/Unit/Stage19ReadinessPlanTest.php</file>
+            <file>tests/Unit/Stage19BackupPlanTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

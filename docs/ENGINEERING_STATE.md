@@ -2,7 +2,144 @@
 
 Last Updated: 2026-11-09 (UTC)
 
-## Current Stage19A: default-off source foundation (2026-11-09 UTC)
+## Current Stage19B: native readiness preparation (2026-11-09 UTC)
+
+Owner attachment51f8f0b7-3233-478f-99e7-a75c8f13c338 authorizes read-only native
+assessment, database-disabled readiness support, a complete execution proposal,
+and publication after independent acceptance. It does NOT authorize database
+writes. Canonical Marketplace/main began clean at published handoff
+dbe3d7dc9b8eedb7db72d687eae9676393685f20, matching a fresh remote query. Published
+Stage19A source44856ab3e75966fb3187a3943d54873f38ce8359 remains unchanged.
+
+**Stage19B READINESS PASS; native execution unperformed.** Actual configured
+Backend, Database, Frontend, Security, QA and Documentation roles participated;
+at most three subagents concurrently, no descendants. Backend owns the two new
+pure helpers; QA the two new tests and isolated PHPUnit XML; Documentation the
+new [native execution packet](STAGE19B_NATIVE_EXECUTION_PACKET.md); the coordinator
+integrates these four permanent records. No application/domain/route/UI change.
+
+Fresh authorized READ-ONLY assessment at **2026-11-09 12:35:46 UTC** confirmed
+King/MariaDB10.4.32/TCP127.0.0.1:3306, InnoDB DEFAULT and Aria YES. New private,
+current-authorization wrappers reused unchanged declaration-only snapshot
+libraries; no old consumed operator or privileged write runner was invoked.
+The privileged inspector was fenced to SELECT/SHOW and exact read-only/session
+operations, with authoritative grants checked privately in memory. Scoped test,
+development setup and development runtime TCP identities/grants were separately
+verified using private credential transport. Security reviewed wrappers/pins/ACLs
+before SQL. Independent Database review found all seven preservation sections
+equal to the retained final Stage18C receipt: database schemas/records/counters,
+logging, global variables, stored grants, effective privileges, accounts, routines.
+
+| Current database | Tables / columns | Primary / secondary indexes | FKs | Ledger / records |
+| --- | --- | --- | --- | --- |
+| samassmarketdb |7 /55 |7 /13 |0 |6 /13 |
+| samassmarket_dev_v2 |19 /135 |19 /35 |4 |20 /42 |
+| samass_stage16_auth_test |19 /135 |19 /35 |4 |20 /30 |
+
+The original and development databases are preserved. Development retains its
+12 fictional onboarding rows (four clients/applications/profiles). Test baseline
+contains seven clients, one administrator, two roles and20 migration rows;
+product/category/application/profile tables are empty. No unexpected triggers,
+events, routines or CHECK constraints were found; four existing RESTRICT FKs are
+accounted for. All seven preservation sections match; this is a fresh snapshot,
+not a guarantee against later concurrent changes. Global SQL mode remains
+NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION. Actual scoped read-only
+sessions verified ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,
+NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION. Every future
+actual worker PDO must explicitly set and verify its own strict session mode.
+
+Recommend the EXISTING isolated samass_stage16_auth_test database with existing
+samass_stage16_test@127.0.0.1. Exact-schema SELECT,INSERT,UPDATE,DELETE,CREATE,
+ALTER,INDEX; global USAGE only, no active role, GRANT OPTION or DROP. No new
+database/account/grant is needed. The future qualified privileged inspector is
+read-only preservation/lock-wait observation only; never migration/fixture fallback.
+Development setup/runtime privileges remain unchanged; no19C runtime grants.
+
+The packet proposes ONE normal Laravel invocation restricted to the two unchanged
+000021 seller_product /000022 product_stock_movement paths. Expected post-DDL:
+21 tables,149 columns,21 PKs,39 secondary indexes,8 RESTRICT FKs and22 ledger rows;
+new ledger IDs21/22 batch3, next23. The intermediate20-table/21-ledger state is
+diagnostic only. No partial state is accepted as a baseline. Old19 schemas/records
+and original20 ledger rows must be preserved. MariaDB partial DDL/failure STOPs;
+no retry, replay, hasTable skip, fabricated ledger, down, reset or administrator repair.
+
+Future fixture proposal is EXACTLY21 new fictional rows: clients225-229,
+reviewer39, applications/profiles7-11, products3-5, sidecars3/4. Product5 alone
+demonstrates that legacy owner fields confer no ownership. Products are unpublished,
+unavailable, unpriced and without media/categories. No old product is altered.
+Eight committed movements produce final A stock4/B stock23 and61 total records.
+Next counters: client230/user40/product6/application12/profile12/movement9/ledger23.
+Sidecar has no auto-increment. Tests include genuine independent-worker increments,
+duplicate-key/overdraw races, failure before movement INSERT, real acquired-lock
+barriers, observed lock waits and both suspension orderings; timing is insufficient.
+Rollback negative constraints avoid failed auto-ID INSERT consumption. Conditional
+cleanup, if separately authorized and ALL gates pass, deletes exactly29 synthetic
+rows child-first and retains21 tables/22 ledger rows/32 records and consumed counters.
+Any unexpected failure retains committed fixtures/schema/ledger/evidence; no cleanup.
+
+New Stage19DatabaseManifest declares19/21 inventories,135/149 physical columns,
+per-table primary keys,20/22 migration hashes and aggregate expectations.
+Stage19BackupPlan only composes inert fixed-target mysqldump argv and compares a
+typed JSON archive/full DDL against a separately captured independent receipt.
+It performs no IO, connection, process, backup, import or restore. Caller ACL/path,
+fresh-destination, provenance, quiescence, FK and whole-object attestation remain
+mandatory; a boolean or matching file hash does not prove them. Existing17-table
+backup and old19 snapshot contracts remain untouched. Future post21 capture needs
+a thin reviewed adapter for produit_id sidecar PK and lossless unsigned BIGINTs.
+Require independently verified19 pre-DDL and21 post-DDL backups before fixtures.
+Installed mysqldump10.4.32 version/help/flag parsing were checked without a DB
+connection. Its SQL dump is a secondary portability artifact, NOT independently
+content-verified/restoration-tested by these helpers and not proof of tx_read_only.
+No current backup/export or restoration was performed.
+
+Actual guarded PHP8.4.27/PHPUnit12.5.40: new readiness97 tests/494 assertions;
+existing Stage19 regression146/1203, total243/1697 distinct coverage. Backend25/100
+and earlier readiness93/480 are subsets, not extra credit. PDO/mysqli/SQLite3,
+native connectors/socket/cURL functions and remote streams were disabled before
+autoload; no dotenv/app bootstrap, native fixture, migration or HTTP/browser.
+The retained Stage19A Stage18 suite255/2352 is historical and was not rerun here.
+Fresh private evidence is outside Git in stage19b-readiness-20261109T122535Z,
+including assessment.json and machine JUnit receipts. Credentials/private rows,
+dumps/session artifacts and old evidence remain excluded from publication.
+
+Permanent product flags remain false/false/empty authority/null units. Whole-unit
+native tests and process-only adjusters225/226/reviewer39 need explicit test-only
+owner approval; no business unit/publishing/admin policy is silently selected.
+Publication/moderation, legacy catalogue visibility, prices/currency/categories,
+media and suspended-owner/admin exceptions can wait for their separate19C scope;
+the owner must accept integer storage/no backfill before these DDL definitions run.
+No database DDL/DML, migration, grant/account change, fixture/stock operation,
+backup/restore/cleanup, provider operation, server/browser or Stage19C ran.
+
+Final independent Security and QA readiness/publication GO; Documentation accepts
+portable consistency across all five current records. QA corrections added a
+rollback-only service-cap probe before suspension, explicit duplicate product→
+second-store constraint, raw-DDL counter accounting and current startup/next-task
+instructions. These are proposed native assertions, not executed SQL. Syntax4 PHP
+files, isolated XML/XSD and whitespace PASS. Machine JUnit confirms243/1697 with
+errors/failures0. All516 other prior tracked files (including505 non-Markdown files),
+166 UI files,83 canonical runtime
+files and .env remain unchanged. No owned test server was started; the intentional
+user-owned port8000 server was untouched.
+
+Exact readiness changes: app/Support/Stage19DatabaseManifest.php,
+app/Support/Stage19BackupPlan.php, tests/Unit/Stage19ReadinessPlanTest.php,
+tests/Unit/Stage19BackupPlanTest.php, phpunit.stage19-readiness.xml,
+docs/STAGE19B_NATIVE_EXECUTION_PACKET.md and the four permanent State/Roadmap/
+Handoff/Stage19-plan records. No protected runner, old evidence or existing source
+was overwritten. Reviewed publication is explicitly authorized by this owner Goal;
+actual checkpoint/remote synchronization will be recorded after verification.
+
+**Exact next task:** Owner reviews the execution packet and separately authorizes
+bounded Stage19B native acceptance on samass_stage16_auth_test: fresh read-only
+preflight/independently verified19/21 backups, exactly two migrations, reviewed
+private native adapter, explicit test-only units/authorities, exact21 fixtures,
+eight movements/counter budget, independent-worker tests and conditional29-row
+cleanup. Authorize any read-only privileged preservation/lock-wait observer
+explicitly. No execution follows from readiness publication. Stage19B native
+acceptance and Stage19C remain unexecuted.
+
+## Historical Stage19A: default-off source foundation (2026-11-09 UTC)
 
 Owner d051ce27-477e-4c30-bc88-4b15dafc0421 authorized the default-off source
 foundation and conditional publication. The accepted four planning documents were

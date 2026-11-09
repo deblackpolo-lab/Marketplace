@@ -4,7 +4,59 @@ Last Updated: 2026-11-09 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage19A: default-off source foundation (2026-11-09 UTC)
+## Current Stage19B: native readiness preparation (2026-11-09 UTC)
+
+**Stage19B READINESS PASS; native execution unperformed.** Owner51f8f0b7
+authorized read-only assessment, pure readiness support and reviewed publication,
+not native execution. Started clean main/localremote dbe3d7d; Stage19A source
+44856ab is unchanged. Configured Backend, Database, Frontend, Security, QA and
+Documentation participated, maximum three concurrent, no nested delegation.
+The [execution packet](STAGE19B_NATIVE_EXECUTION_PACKET.md) is the exact proposed
+next operation; State records evidence and limits.
+
+Fresh READ-ONLY King/MariaDB10.4.32/TCP127.0.0.1:3306 assessment12:35:46 UTC
+matches retained final Stage18C across all seven preservation sections. Original:
+7 tables/55 columns/6 ledger/13 records. Development:19/135/20/42 with12 retained
+fictional onboarding rows. Test:19/135/20/30, empty products/onboarding. Engines,
+grants/accounts, global mode and strict actual read-only sessions verified; no
+unexpected relevant objects or schema/data mismatch. This is not a write test.
+
+Recommend existing samass_stage16_auth_test /samass_stage16_test with exact-schema
+SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX; no DROP/global authority/GRANT OPTION.
+No new database/account/grants. Future two-path migration000021 then000022 yields
+21 tables/149 columns/21 PKs/39 secondary indexes/8 FKs/22 ledger rows (IDs21/22,
+batch3). Existing19/20 prefix preserved. Require fresh verified19 pre-DDL and21
+post-DDL backups; old17/19 tooling cannot be blindly widened. New pure manifest
+and archive/dump-plan helpers do no backup, connection, process, import or restore.
+Native SQL dump remains secondary/unexecuted; actual independent provenance,
+whole-object/FK checks and filesystem/quiet-source safety are external gates.
+
+Exact future fictional protocol:21 rows (clients225-229, reviewer39, apps/profiles
+7-11, products3-5, sidecars3/4) and8 movements,61 total records; stock A4/B23.
+Next client230/user40/product6/apps12/profiles12/movement9/ledger23. Genuine
+lock/barrier/observer evidence, idempotency/overdraw/failure/suspension races and
+native constraint probes are specified, not executed. Conditional authorized
+child-first29-row cleanup only after every gate passes, leaving32 records and
+consumed counters. Unexpected failure STOPs with committed state/evidence retained;
+no retry/replay/DDL repair/reset/DROP/privilege widening/administrator fallback.
+
+Guarded PHP8.4.27/PHPUnit12.5.40 actual source tests: readiness97/494 plus current
+Stage19 regression146/1203 =243/1697. Historical Stage18 source255/2352 and99-case
+browser acceptance are retained, not rerun. No native/browser/restore acceptance.
+Permanent product gates remain false/false/[]/null; UI locked/unchanged. No SQL
+writes, backup/export, fixtures, stock operations, runtime grants or19C work.
+
+**Exact next task:** Review the complete packet and separately approve bounded
+Stage19B execution, integer storage/no-backfill acceptance, test-only whole units/
+adjusters/reviewer, private adapter review, verified19/21 backups, exact migration/
+fixture/counter/concurrency protocol and conditional cleanup/read-only observer.
+No Stage19B native completion or19C authorization is claimed. Final independent
+Security/QA publication GO and Documentation consistency review PASS. Syntax4 PHP,
+XML/XSD, whitespace and machine JUnit checks pass. All516 other prior tracked
+files,166 UI files,83 canonical runtime files and .env remain unchanged; intentional
+port8000 server untouched. Actual publication will be recorded after verification.
+
+## Historical Stage19A: default-off source foundation (2026-11-09 UTC)
 
 **Stage19A source acceptance PASS.** Final Security, QA, Frontend and
 Documentation reviews accepted the bounded source, tests and current records.
@@ -2170,13 +2222,16 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Stage 19: Product and inventory management
 
-- Status:19A default-off source/mock acceptance PASS after independent final review.19B/19C unexecuted; broad product management incomplete.
+- Status:19A default-off source PASS.19B readiness source/read-only/proposal preparation accepted after independent final review; native execution and19C unexecuted, broad product management incomplete.
 - Source: Explicit store sidecar, immutable-owner policy, audited stock/idempotency
   service and two additive migration definitions. No new routes/UI/CRUD/visibility.
-- Tests:146/1203 new source +255/2352 Stage18 source regressions; no native proof.
-- Gates: stock units/authority and other owner decisions; native/profile/19→21
-  manifest, verified backup, precise fixture/counter/concurrency execution proposal.
-- Reference: [Stage19 packet](STAGE19_PRODUCT_INVENTORY_PLAN.md), current State.
+- Tests: current readiness97/494 +Stage19 regression146/1203; historical Stage18
+  source255/2352 not rerun here. Fresh read-only assessment is not native write proof.
+- Gates: separate bounded execution approval, test-only units/authority, fresh
+  verified19/21 backups and reviewed private native entry/capture adapter; exact
+  fixtures/counters/concurrency/cleanup and remaining19C business decisions.
+- Reference: [Stage19B execution packet](STAGE19B_NATIVE_EXECUTION_PACKET.md),
+  [Stage19 plan](STAGE19_PRODUCT_INVENTORY_PLAN.md), current State.
   Planning5e523f70 and source44856ab published; see current State for verification.
 
 ## Stage 20: Cart and checkout
@@ -2269,4 +2324,9 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.
+Review and separately authorize the bounded Stage19B native execution packet on
+samass_stage16_auth_test: fresh preflight/verified19-and21 backups, reviewed private
+entry/adapter, exactly two pinned migrations, explicit test-only units/authorities,
+21 fictional fixtures/eight movements/counter limits, actual-worker concurrency
+and conditional29-row cleanup/read-only observer. Readiness acceptance/publication
+permits no database writes or Stage19C.
