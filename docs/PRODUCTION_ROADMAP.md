@@ -4,7 +4,42 @@ Last Updated: 2026-11-09 (UTC)
 
 Read ENGINEERING_STATE.md and AGENTS.md first. No percentages are assigned. This preserves the approved stage numbering; ordering may evolve when implementation reveals dependencies. Test and document continuously rather than waiting until Stage 27. No planned milestone authorizes its own implementation or production access.
 
-## Current Stage19: ownership and inventory planning (2026-11-09 UTC)
+## Current Stage19A: default-off source foundation (2026-11-09 UTC)
+
+**Stage19A source acceptance PASS.** Final Security, QA, Frontend and
+Documentation reviews accepted the bounded source, tests and current records.
+The planning checkpoint was published first:5e523f70a73b2cf5667b4f4ce31ecf5557af05b4.
+Owner d051ce27 authorized source-only implementation and reviewed publication.
+Actual results:146 tests/1203 assertions Stage19 +255/2352 Stage18 regressions;
+401/3555 total distinct suite coverage; Backend62/342 is included in146. Syntax17
+PHP files/XML XSD/whitespace checks pass. Independent source Security/QA accepted;
+Frontend confirms166 unchanged UI files. See State and the [Stage19 packet](STAGE19_PRODUCT_INVENTORY_PLAN.md)
+for exact files, first recording-test correction, safeguards and evidence limits.
+
+New config/seller_products.php remains false/false/empty authority/null units.
+Fresh approved-store ownership, guarded models, stock validation and atomic
+idempotency/rollback source are implemented. Two migration definitions exist;
+neither ran. No routes, UI, CRUD/claim/create/transfer/delete, public visibility,
+prices/categories/media, profile/backup manifest or grants were activated/changed.
+Model hooks do not replace runtime grants. Native FK/locking/concurrency are unproved.
+No MariaDB/PDO, executed SQL, migrator or database fixture insertion; no real
+server/browser/provider request.
+Stage18 regressions use an in-process database-disabled Kernel and private TEMP
+runtime; new Stage19 tests need no application bootstrap. Prior legacy source492,
+UI166, canonical runtime83 and .env are unchanged. The policy map is the only
+existing application source edit.
+Stage18C99 and historical recovery evidence remain retained, not rerun acceptance.
+
+Stock units/precision, explicit adjusters, publishing, legacy visibility, price/
+category and media/admin rules remain unapproved. Missing19/21 manifests/profiles,
+current backup verification and a bounded fixture/counter/concurrency protocol must
+be prepared/reviewed before any Stage19B database execution proposal. No reset,
+DROP, automatic replay/recovery, administrator fallback or19B/19C authority.
+Planning main5e523f70 is published; source checkpoint is authorized after final staged checks here.
+
+**Exact next task:** Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.
+
+## Historical Stage19: ownership and inventory planning (2026-11-09 UTC)
 
 Owner authorization 8a8f03fb-b594-4919-95f8-265ce27b54cf covers architecture and
 implementation planning only. Canonical Marketplace/main and freshly queried
@@ -2130,20 +2165,14 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Stage 19: Product and inventory management
 
-- Status: Foundation planning PASS after independent Security/QA review.
-  Implementation, migrations and native/browser acceptance are not authorized.
-- Plan: [Product ownership/inventory packet](STAGE19_PRODUCT_INVENTORY_PLAN.md).
-  Two additive ownership/balance and stock-history tables; no legacy reassignment.
-- Acceptance: Default-deny approved-store ownership, scoped draft product changes,
-  atomic audited stock adjustments/concurrency, safe conditional media and managed
-  visibility, unchanged EN/FR desktop/mobile UI, legacy data/files preserved.
-- Decisions: Publication/legacy catalogue policy, price units/category access,
-  whole-unit stock/zero-stock visibility, media limits and any administrative scope.
-- Sequence:19A source-only foundation;19B separately authorized isolated native
-  migration/concurrency acceptance;19C separately authorized development/browser
-  integration. Reservations/checkout/settlement remain Stage20+; no warehouse/SKU
-  or variants are justified now. Stage18C99/99 remains accepted, not Stage19 proof.
-- Baseline/publication: main fc8050a; planning documents local/uncommitted only.
+- Status:19A default-off source/mock acceptance PASS after independent final review.19B/19C unexecuted; broad product management incomplete.
+- Source: Explicit store sidecar, immutable-owner policy, audited stock/idempotency
+  service and two additive migration definitions. No new routes/UI/CRUD/visibility.
+- Tests:146/1203 new source +255/2352 Stage18 source regressions; no native proof.
+- Gates: stock units/authority and other owner decisions; native/profile/19→21
+  manifest, verified backup, precise fixture/counter/concurrency execution proposal.
+- Reference: [Stage19 packet](STAGE19_PRODUCT_INVENTORY_PLAN.md), current State.
+  Planning published5e523f70; source publication record follows actual review.
 
 ## Stage 20: Cart and checkout
 
@@ -2235,4 +2264,4 @@ fresh dev_v2 plan above supersedes the previous next protected-route proposal.
 
 ## Exact next approved-scope candidate
 
-Review the Stage19 decision table and approve the selected business defaults, then separately authorize Stage19A source-only ownership/inventory foundation. No database connection, migration, grant, fixture, upload, publication, administrator override or integration execution follows from this planning approval.
+Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.

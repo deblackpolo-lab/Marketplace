@@ -24,6 +24,7 @@ class AuthServiceProvider extends ServiceProvider
         \App\Models\Order::class => \App\Policies\OrderPolicy::class,
         \App\Models\SellerApplication::class => \App\Policies\SellerApplicationPolicy::class,
         \App\Models\SellerStoreProfile::class => \App\Policies\SellerStoreProfilePolicy::class,
+        \App\Models\Product::class => \App\Policies\ProductPolicy::class,
     ];
 
     public function register()

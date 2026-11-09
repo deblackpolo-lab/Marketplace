@@ -2,7 +2,89 @@
 
 Last Updated: 2026-11-09 (UTC)
 
-## Current Stage19: ownership and inventory planning (2026-11-09 UTC)
+## Current Stage19A: default-off source foundation (2026-11-09 UTC)
+
+Owner d051ce27-477e-4c30-bc88-4b15dafc0421 authorized the default-off source
+foundation and conditional publication. The accepted four planning documents were
+reviewed by Security/Documentation, committed and pushed FIRST as
+5e523f70a73b2cf5667b4f4ce31ecf5557af05b4; private local/remote main matched and
+Git was clean before implementation. Initial baseline was fc8050a.
+
+**Stage19A source acceptance PASS.** Final Security, QA, Frontend and
+Documentation reviews accepted the bounded source, tests and current records.
+Implemented: Product/SellerProduct/ProductStockMovement models, ProductPolicy,
+ownership-only SellerProducts, ProductInventory transaction/idempotency service,
+pure ProductStockAdjustment validation, two additive migration DEFINITIONS, a
+separate default-off configuration and one Product policy mapping. See the exact
+inventory and future packet in [Stage19 plan](STAGE19_PRODUCT_INVENTORY_PLAN.md).
+No routes/controllers/UI, CRUD/create/claim/backfill APIs, catalogue filtering,
+price/category/media/deletion changes, runtime profile/backup manifest or grants
+were added. The narrower current owner restrictions supersede the earlier plan's
+broader prospective19A file list; those integration components remain deferred.
+
+Permanent config/seller_products.php: enabled=false, stock_adjustments_enabled=false,
+stock_adjuster_client_ids=[], stock_unit=null. Existing config/seller.php remains
+unchanged. All feature/authority/unit gates deny before queries/transactions. The
+whole_units algorithm is hypothetical test-only configuration, not an approved
+business-unit decision. Policy creation/content/publication/transfer/deletion and
+administrator/reviewer override remain denied. Ownership follows freshly read
+active verified client -> approved application -> store -> matching sidecar;
+legacy fou_id/client_id and labels never grant authority.
+
+Inventory source validates canonical nonzero signed delta, reason and UUID;
+locks client -> application -> profile -> product -> sidecar -> movement; rechecks
+ownership/authority, compares replay payload, and uses one transaction attempt for
+conditional balance UPDATE plus movement INSERT. Injected failures roll back the
+synthetic rows. Model event hooks protect ordinary ownership/history mutations;
+Query Builder/bulk SQL can bypass hooks and still needs later runtime column grants.
+No native locking, concurrency, FK/unique enforcement or database rollback proof
+is claimed. Duplicate ownership is a recorded primary-key/relationship contract,
+not a native insertion test. No real stock transaction or product record was written.
+
+Actual guarded PHP8.4.27/PHPUnit12.5.40 results: Stage19 source146 tests/1203
+assertions; existing Stage18 source regressions255/2352. Total401/3555, excluding
+repeated runs; Backend62/342 is a subset of146, not additional credit. The first
+Stage19 run had two recording-test expectation failures (Fluent FK references are
+scalar); four assertions corrected, actual compiled SQL/application source unchanged,
+then full suite passed. Final machine JUnit receipts confirm errors/failures0.
+Syntax17 PHP files PASS; new PHPUnit XML validates against installed XSD; whitespace
+and sensitive-data review required before publication. New tests bootstrap no app;
+Stage18 regressions use database-disabled in-process Kernel/private TEMP runtimes.
+CLI disables PDO/mysqli/SQLite3, native connector/socket/cURL functions and remote
+file streams. No MariaDB/PDO connection, executed SQL, migrator, seeder, database fixture insertion,
+real server/browser request or provider operation occurred. Blueprint callbacks
+were recorded/compiled only. No fresh database health/fingerprint/grant claim.
+
+Preservation check:492 prior non-document source files unchanged; the only existing
+application source edit is AuthServiceProvider's Product policy mapping. All166 UI
+files,83 canonical runtime files and .env remain byte-identical. Routes, existing
+controllers/middleware/helpers/onboarding, product behaviour and filesystem settings
+are untouched. User-owned port8000 was not contacted or controlled. Stage18C99
+acceptance/recovery history remains preserved; no new browser acceptance is claimed.
+
+Private machine-generated receipts: stage19a-source-20261109T115312Z outside Git,
+stage19-junit.xml, stage18-junit.xml and validation.json. Credentials, logs, sessions,
+uploads, raw database evidence and backups remain excluded from publication.
+Stock units/precision, adjuster assignment, publication/moderation, unknown legacy
+visibility, pricing/currency/categories, media limits and admin scope remain owner
+decisions. Existing financial/TLS production blockers stay behind denied routes.
+
+Stage19B is NOT execution-ready merely because source passes. It needs reviewed
+migration-purpose19/runtime-purpose21 manifests/profiles, current19 pre-DDL and21
+post-DDL backup verification, fresh authorized read-only server/identity/grants/
+preservation checks, and exact fictional IDs/counter budgets/concurrency fixtures.
+Existing17-table backup and Stage18 hard-pinned fixture/profile/CSRF contracts cannot
+be blindly widened. Test/setup accounts lack DROP; preserve partial DDL/ledger on
+failure, no replay/admin fallback/automatic recovery. Any shared fixture commit or
+cleanup needs a concrete separately authorized protocol. No19B/19C execution yet.
+
+Publication cutoff: main5e523f70 is the verified published planning checkpoint;
+accepted source/test/documentation changes remain local pending final review.
+The later publication record will use an actually observed source commit hash.
+
+**Exact next task:** Review and separately authorize Stage19B readiness preparation: resolve stock units and explicit adjustment authority, prepare the fixed-target native profile/19-to-21 manifest, current backup verification and bounded fictional fixture/counter/concurrency protocol. Do not connect to MariaDB or execute either migration until an exact target/operation proposal has separate owner approval.
+
+## Historical Stage19: ownership and inventory planning (2026-11-09 UTC)
 
 Owner authorization 8a8f03fb-b594-4919-95f8-265ce27b54cf covers architecture and
 implementation planning only. Canonical Marketplace/main and freshly queried
