@@ -23,6 +23,19 @@ use Tests\Support\Stage18SellerFixtures as Fixtures;
 /** Ordinary in-process Kernel plus synthetic row endpoints. No native SQL/browser evidence. */
 final class Stage18SellerBoundaryTest extends TestCase
 {
+    /** Nine approved presentation declarations added after the 134-route baseline. */
+    private const PRESENTATION_ROUTES = [
+        'storefront.shops' => ['shops', 'shops'],
+        'storefront.cart' => ['shopping-cart', 'cart'],
+        'storefront.checkout' => ['checkout-preview', 'checkout'],
+        'storefront.confirmation' => ['order-confirmation-preview', 'confirmation'],
+        'auth.customer.wishlist' => ['account/wishlist', 'wishlist'],
+        'auth.customer.addresses' => ['account/addresses', 'addresses'],
+        'auth.customer.password' => ['account/password', 'password'],
+        'auth.customer.notifications' => ['account/notifications', 'notifications'],
+        'auth.customer.support' => ['account/support', 'support'],
+    ];
+
     private ?Stage16DevelopmentProfile $profile = null;
     private ?Fixtures $fixture = null;
     private $app = null;
@@ -91,7 +104,8 @@ final class Stage18SellerBoundaryTest extends TestCase
         $this->startApp();
         $names = ['seller.application.show', 'seller.application.store', 'seller.profile.show', 'seller.profile.update',
             'admin.seller-applications.index', 'admin.seller-applications.show', 'admin.seller-applications.decision', 'admin.seller-applications.suspend'];
-        self::assertCount(132, $this->app['router']->getRoutes());
+        self::assertCount(134 + count(self::PRESENTATION_ROUTES), $this->app['router']->getRoutes(),
+            '134 accepted routes plus the nine explicitly audited read/presentation declarations.');
         foreach ($names as $name) {
             $route = $this->app['router']->getRoutes()->getByName($name);
             self::assertNotNull($route);
@@ -122,6 +136,56 @@ final class Stage18SellerBoundaryTest extends TestCase
             $request->setRouteResolver(static fn () => $wrong);
             try { $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($wrong, $request)); self::fail('Wrong seller action method accepted.'); }
             catch (HttpException $error) { self::assertSame(403, $error->getStatusCode()); }
+        }
+        self::assertSame([], $this->fixture->queries);
+    }
+
+    public function testNineAdditionalPresentationRoutesKeepExactReadOnlyBoundaries(): void
+    {
+        $this->startApp();
+        self::assertCount(9, self::PRESENTATION_ROUTES);
+        foreach (self::PRESENTATION_ROUTES as $name => [$uri, $page]) {
+            $route = $this->app['router']->getRoutes()->getByName($name);
+            self::assertNotNull($route, $name);
+            self::assertTrue(str_ends_with('/'.$route->uri(), '/'.$uri), $name);
+            self::assertSame(['GET', 'HEAD'], $route->methods(), $name);
+            $customer = str_starts_with($name, 'auth.customer.');
+            self::assertSame($customer
+                ? 'App\\Http\\Controllers\\Auth\\ClientRecordController@page'
+                : 'App\\Http\\Controllers\\AuthentificationController@accueil', $route->getActionName());
+            self::assertSame($page, $route->defaults[$customer ? 'account_page' : 'storefront_page']);
+            $required = $customer
+                ? ['auth.headers', 'auth.foundation', 'auth:client', 'auth.session', 'client.active']
+                : ['legacy.blocked'];
+            foreach ($required as $middleware) {
+                self::assertContains($middleware, $route->gatherMiddleware());
+            }
+            foreach (['GET', 'HEAD'] as $method) {
+                $request = Request::create(Stage16DevelopmentProfile::URL.'/'.$uri, $method);
+                $request->setRouteResolver(static fn () => $route);
+                $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($route, $request));
+            }
+            foreach ([...$required, \App\Http\Middleware\VerifyCsrfToken::class,
+                \Illuminate\Session\Middleware\StartSession::class, \App\Http\Middleware\ForgetLegacyAuthentication::class] as $middleware) {
+                $excluded = clone $route;
+                $excluded->withoutMiddleware($middleware);
+                $request = Request::create(Stage16DevelopmentProfile::URL.'/'.$uri, 'GET');
+                $request->setRouteResolver(static fn () => $excluded);
+                try {
+                    $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($excluded, $request));
+                    self::fail('Presentation protection exclusion accepted: '.$name.' '.$middleware);
+                } catch (HttpException $error) {
+                    self::assertSame(403, $error->getStatusCode());
+                }
+            }
+            $request = Request::create(Stage16DevelopmentProfile::URL.'/'.$uri, 'POST');
+            $request->setRouteResolver(static fn () => $route);
+            try {
+                $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($route, $request));
+                self::fail('Presentation route accepted a mutation method: '.$name);
+            } catch (HttpException $error) {
+                self::assertSame(403, $error->getStatusCode());
+            }
         }
         self::assertSame([], $this->fixture->queries);
     }

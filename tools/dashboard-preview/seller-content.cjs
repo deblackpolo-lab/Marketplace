@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('node:fs'),{sellerFragment,out}=require('./render.cjs'),{pages}=require('./seller-data.cjs'),model=require('./seller-reference-data.cjs');
+const content={};for(const lang of ['en','fr'])for(const page of pages){let fragment;if(['dashboard','products','orders'].includes(page)){fragment=sellerFragment('seller-'+page,lang);fragment.content=fragment.content.replaceAll('<div class="ds-table-scroll">','<div class="ds-table-scroll" tabindex="0" role="region" aria-label="'+(lang==='fr'?'Tableau de données fictives':'Sample data table')+'">');}else fragment={model:model(lang)};content['seller-'+page+'-'+lang]=fragment;}
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/seller-content.json',JSON.stringify(content));console.log(JSON.stringify({seller_content_cases:Object.keys(content).length,database_connections:0}));

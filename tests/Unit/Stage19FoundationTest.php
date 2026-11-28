@@ -34,9 +34,10 @@ final class Stage19FoundationTest extends TestCase
         self::assertSame(['enabled' => false, 'stock_adjustments_enabled' => false,
             'stock_adjuster_client_ids' => [], 'stock_unit' => null], $config);
         foreach (['routes/web.php', 'routes/seller.php'] as $file) {
-            self::assertStringNotContainsString('seller.products', file_get_contents(dirname(__DIR__, 2).'/'.$file));
             self::assertStringNotContainsString('ProductInventory', file_get_contents(dirname(__DIR__, 2).'/'.$file));
         }
+        self::assertStringNotContainsString('seller.products', file_get_contents(dirname(__DIR__, 2).'/routes/web.php'));
+        self::assertStringContainsString('seller.products', file_get_contents(dirname(__DIR__, 2).'/routes/seller.php'));
     }
 
     public function testDefaultOffOwnershipAndInventoryDenyBeforeAnySyntheticQuery(): void

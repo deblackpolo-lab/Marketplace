@@ -9,6 +9,8 @@
             <file>tests/Unit/Stage19OwnershipTest.php</file>
             <file>tests/Unit/Stage19InventoryTest.php</file>
             <file>tests/Unit/Stage19MigrationTest.php</file>
+            <file>tests/Unit/Stage19LockObserverTest.php</file>
+            <file>tests/Unit/Stage19ObserverAcceptanceTest.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

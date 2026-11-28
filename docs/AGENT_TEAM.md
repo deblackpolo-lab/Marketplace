@@ -8,16 +8,18 @@ This workflow/configuration requires a reviewed Git checkpoint; inspect Git stat
 and log for its publication state. Stage 15 implementation is not authorized by
 this document.
 
-## One milestone, one coordinator
+## Current owner workflow: direct work, zero subagents by default
 
-The main chat is the engineering coordinator. Read AGENTS.md, ENGINEERING_STATE.md
-and PRODUCTION_ROADMAP.md before every milestone. The user's approved milestone
-defines the outcome, scope and acceptance tests. Delegate independent work, perform
-integration/testing and ordinary in-scope corrections, and return one consolidated
-report. Do not ask again for reversible steps already covered by that approval.
-Roadmap entries alone are not authorization to start another milestone.
+Owner decision, 2026-11-27: Codex implements directly with ZERO subagents by
+default. The previous automatic-delegation workflow is superseded. Read AGENTS.md,
+engineering state, roadmap and handoff before work; use installed UI skills when
+appropriate after reading their SKILL.md instructions. The approved milestone
+defines scope and acceptance checks. Perform safe checks and ordinary in-scope
+fixes directly; invoke agents only with explicit current owner authorization.
+Configured specialist roles and historical activation evidence below are retained.
+Roadmap entries and role availability do not authorize delegation or another stage.
 
-At most three concurrent subagents across the whole team, excluding the main
+When delegation is explicitly authorized: at most three concurrent subagents across the whole team, excluding the main
 coordinator. Only the coordinator spawns agents; specialists do not spawn descendants
 or create sidebar chats. Use fewer agents for small/dependent tasks. Do not start
 a second coordinator in parallel. Stop/wait for specialists before final reporting.
@@ -51,18 +53,21 @@ specialists draft shared-record sections; the coordinator merges verified result
 1. Verify canonical Marketplace workspace, branch/HEAD/status, instructions and
    known evidence. Preserve existing changes; stop on unexpected work.
 2. State the approved scope, acceptance checks, current risks and exact ownership.
-3. Delegate independent bounded tasks with expected evidence, while progressing
-   on coordinator-owned work. No unnecessary delegation of dependent work.
-4. Specialists return confirmed facts versus assumptions, file/line/symbol evidence,
+3. Work directly by default. Only when explicitly authorized, delegate independent
+   bounded tasks with exact ownership, operations and expected evidence.
+4. Authorized specialists return confirmed facts versus assumptions, file/line/symbol evidence,
    exact edits, commands/exit codes, test limits, risks and handoff proposals.
-5. Integrate serially, independently review changes with security and QA, and fix
+5. Review source, security boundaries and QA evidence; integrate authorized results serially and fix
    ordinary failures inside the milestone. If the cause is outside scope, propose
    the concrete change and ask for approval rather than silently expanding scope.
 6. Run meaningful approved tests. Inspect setup side effects first; do not blindly
    run scaffold tests, database reset traits or application scripts. PHP 8.4 is
    required. Keep static/HTTP/browser/runtime evidence separate.
-7. Update permanent engineering state and roadmap with verified results, remaining
-   blockers and one exact next task. Never mark untested behavior complete.
+7. Update affected engineering state, roadmap and ChatGPT handoff with actual
+   evidence, limits, blockers, Git state and one exact next task. Distinguish
+   sample-data visual fixtures from genuine functionality, backend-unconnected
+   features and security-disabled operations. Update relevant design/asset records
+   when changed; never mark untested or unauthenticated behavior PASS.
 8. Verify file scope, secrets, data preservation and whitespace. Stop local test
    servers/restore temporary settings. Commit/push only when separately authorized.
 9. Return one consolidated report: result, exact changes, checks with evidence and
@@ -73,8 +78,9 @@ specialists draft shared-record sections; the coordinator merges verified result
 Prefer built-in framework capabilities where practical. Before assigning further
 expansion of a repeatedly failing custom development safeguard, compare supported
 framework alternatives and choose the smallest reliable approach within owner
-authorization. Security and QA independently review its actual configuration
-lifecycle and failure boundaries. Preserve unused tooling, tests and historical
+authorization. Review actual configuration lifecycle and failure boundaries;
+independent agent review requires explicit owner authorization under the current
+zero-subagent default. Preserve unused tooling, tests and historical
 evidence. Simplification grants no broader access, destructive recovery or sensitive
 operations; production, real customer information and financial transactions retain
 stronger safeguards. Stage15's verified native Laravel route records this decision

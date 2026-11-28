@@ -83,7 +83,7 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
             'PasswordResetLinkController' => ['create', 'store'],
             'NewPasswordController' => ['create', 'store'],
             'EmailVerificationController' => ['notice', 'send', 'verify'],
-            'ClientRecordController' => ['profile', 'orders', 'order'],
+            'ClientRecordController' => ['profile', 'orders', 'order', 'page'],
         ];
         $approved = [];
         foreach ($public as $action) {
@@ -99,6 +99,8 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
             'Seller\\ApplicationController@store' => ['POST'],
             'Seller\\StoreProfileController@show' => ['GET', 'HEAD'],
             'Seller\\StoreProfileController@update' => ['POST'],
+            'Seller\\ProductController@index' => ['GET', 'HEAD'],
+            'Seller\\ProductController@show' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@index' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@show' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@decision' => ['POST'],
@@ -107,7 +109,7 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
             $approved['App\\Http\\Controllers\\'.$action] = $methods;
         }
         $count = $denied = 0;
-        self::assertCount(132, $this->app['router']->getRoutes(), '129 application declarations including eight protected seller routes, plus three denied package routes must stay audited.');
+        self::assertCount(143, $this->app['router']->getRoutes(), '140 current application declarations plus three denied package routes stay audited.');
         self::assertTrue($this->app['events']->hasListeners(\Illuminate\Routing\Events\RouteMatched::class));
         foreach ($this->app['router']->getRoutes() as $route) {
             foreach ($route->methods() as $method) {
@@ -116,9 +118,9 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
                 $expected = in_array($method, $approved[$route->getActionName()] ?? [], true);
                 try {
                     $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($route, $request));
-                    self::assertTrue($expected, 'An unreviewed route reached its controller boundary.');
+                    self::assertTrue($expected, 'An unreviewed route reached its controller boundary: '.$route->getActionName());
                 } catch (HttpException $exception) {
-                    self::assertFalse($expected, 'A reviewed route was incorrectly denied.');
+                    self::assertFalse($expected, 'A reviewed route was incorrectly denied: '.$route->getActionName());
                     self::assertSame(403, $exception->getStatusCode()); ++$denied;
                 }
                 ++$count;
@@ -126,7 +128,7 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
         }
         self::assertGreaterThan(100, $count, 'The full actual route collection must be covered.');
         self::assertGreaterThan(50, $denied, 'Sensitive legacy aliases must remain closed.');
-        foreach (['detail_compte', 'client_commande', 'detail_commande_client'] as $name) {
+        foreach (['detail_compte', 'client_commande', 'detail_commande_client', 'auth.customer.wishlist', 'auth.customer.addresses', 'auth.customer.password', 'auth.customer.notifications', 'auth.customer.support'] as $name) {
             $route = $this->app['router']->getRoutes()->getByName($name);
             self::assertNotNull($route);
             foreach (['auth.headers', 'auth.foundation', 'auth:client', 'auth.session', 'client.active'] as $middleware) {
@@ -151,6 +153,27 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
         self::assertSame(403, $this->http('/stage17-unknown')->getStatusCode());
         $this->app['router']->get('/stage17-ungrouped', static fn () => throw new \RuntimeException('Ungrouped handler executed.'));
         self::assertSame(403, $this->http('/stage17-ungrouped')->getStatusCode());
+    }
+
+    public function testCustomerPresentationRoutesKeepFoundationAndAnonymousDenialBeforePdo(): void
+    {
+        $this->startApp('/account/wishlist');
+        foreach(['wishlist','addresses','password','notifications','support'] as $page) {
+            $this->app['config']->set('auth.foundation_enabled',false);
+            self::assertSame(503,$this->http('/account/'.$page,'GET',[],true)->getStatusCode());
+            $this->app['config']->set('auth.foundation_enabled',true);
+            self::assertSame(401,$this->http('/account/'.$page,'GET',[],true)->getStatusCode());
+            self::assertContains($this->http('/account/'.$page,'POST',[],true)->getStatusCode(),[403,405,419]);
+        }
+    }
+
+    public function testCustomerPresentationDoesNotExpandTheStage19ProductReadRuntime(): void
+    {
+        $this->startApp('/account/wishlist');
+        $this->app['config']->set('seller_products.development_read_only',true);
+        foreach(['wishlist','addresses','password','notifications','support'] as $page) {
+            self::assertSame(403,$this->http('/account/'.$page,'GET',[],true)->getStatusCode());
+        }
     }
 
     public function testKnownControllerAliasesCannotExcludeTheirEffectiveProtections(): void
@@ -271,8 +294,8 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
         self::assertStringContainsString('Samass Market', $html);
         self::assertStringContainsString($locale === 'fr' ? 'Cabas en toile' : 'Canvas Bag', $html);
         self::assertStringContainsString('assets/images/storefront-placeholder.svg', $html);
-        self::assertStringContainsString('hreflang="fr"', $html);
-        self::assertStringContainsString('hreflang="en"', $html);
+        self::assertStringContainsString('lang="fr"', $html);
+        self::assertStringContainsString('lang="en"', $html);
         self::assertStringNotContainsString('stage17-private-marker', $html);
     }
 

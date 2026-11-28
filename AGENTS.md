@@ -18,16 +18,17 @@ These instructions apply to this repository and all development stages. Explicit
 14. Prefer built-in framework capabilities where practical. If a custom development safeguard repeatedly blocks legitimate work because of its own defects, reconsider the approach with proportionate safeguards instead of continually expanding it. Preserve existing source, tests and evidence. Keep target, privilege, credential and task-approval boundaries; maintain stronger safeguards for production, real customer information and financial transactions.
 15. The existing Samass Market UI is LOCKED. Do not redesign layouts, colors, typography, navigation, product cards, dashboards or branding without explicit owner authorization. Unavoidable functional form changes must preserve the existing visual design and receive Frontend and QA review.
 
-## Permanent multi-agent milestone workflow
+## Permanent direct implementation and continuity workflow
 
-The main chat is the engineering coordinator. For each user-approved roadmap
-milestone, delegate genuinely independent work to the specialists defined in
-docs/AGENT_TEAM.md and .codex/agents/. This project instruction explicitly requests
-bounded delegation; the user need not repeat the request for every subtask. Use
-at most three concurrent subagents, excluding the coordinator, and no nested
-delegation. Use fewer when work is small or dependent. A milestone approval is
-permission to complete its bounded implementation, appropriate safe tests and
-ordinary in-scope fixes, not permission to start other milestones.
+Owner decision, 2026-11-27: Codex works directly with ZERO subagents by default.
+This supersedes the previous automatic milestone-delegation rule. Use installed
+UI skills when appropriate, reading their SKILL.md instructions before use;
+approved design references remain the visual source of truth. Invoke specialists
+only when the current owner explicitly requests or authorizes delegation. If
+authorized, use at most three concurrent subagents, excluding the coordinator,
+with no nested delegation. Configured roles are retained; availability does not
+authorize invocation. Milestone approval covers its bounded implementation,
+safe tests and ordinary in-scope fixes, not another milestone.
 
 Before each delegation assign exact files, read/write scope, allowed operations,
 test responsibilities and required evidence. Specialists read these project
@@ -46,9 +47,29 @@ business decisions, and commits/pushes not already authorized. Prepare a concret
 reviewable proposal and preservation/recovery plan before such approval requests.
 Never bypass host permissions or security controls to finish a milestone.
 
-Update engineering state, roadmap and ChatGPT project handoff with verified results; never mark untested
-functionality complete. Wait for specialists to finish, clean up test processes,
-and return one consolidated milestone report. Read-only subagent tasks make no
+After every completed implementation milestone, update only affected permanent
+Markdown records: ENGINEERING_STATE.md (implementation, verified tests, incomplete
+features, blockers and preservation), PRODUCTION_ROADMAP.md (completed/upcoming
+milestones and launch blockers), and CHATGPT_PROJECT_HANDOFF.md (continuation).
+Update relevant design reviews and asset inventories only when designs/assets
+change. Keep records concise, factual and current; preserve historical evidence.
+Do not repeat completed investigations or label untested features PASS.
+
+Before closing a major task, ensure the handoff can stand alone in a new chat:
+
+- Distinguish working functionality, sample-data visual fixtures, backend-unconnected
+  presentation and security-disabled features; visual evidence is not authenticated
+  functionality or operational acceptance.
+- Record approved designs and exact reference paths, owner decisions, existing
+  database/catalogue state and what must not change. Date historical evidence;
+  do not imply a fresh database/runtime check when none ran.
+- Inspect and record Git branch, actual HEAD, pending/staged changes and publication
+  status. Do not invent a future commit or publish without owner authorization.
+- State verified results and their limits, incomplete work, blockers and one exact
+  next development task. Preserve a paused goal until the owner resumes it.
+
+Wait for any explicitly authorized specialists to finish, clean up owned test
+processes as authorized, and return one consolidated report. Read-only subagent tasks make no
 file changes: they return findings for the coordinator's authorized documentation
 update. File ownership and read-only instructions are coordination rules, not
 independent OS sandboxes; subagents inherit the host's actual permissions.

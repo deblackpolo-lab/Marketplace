@@ -76,6 +76,27 @@ final class Stage19ProductFixtures
             public function select($query, $bindings = [], $useReadPdo = true, array $fetchUsing = [])
             {
                 $this->fixture->queries[] = ['operation' => 'select', 'sql' => $query, 'bindings' => $bindings];
+                // Only the exact bounded owner-list shape is added; existing detail/lock paths stay unchanged.
+                if (preg_match('/\Aselect `produit`\.`id`, `produit`\.`designation_en`, `produit`\.`designation_fr`, `produit`\.`description_en`, `produit`\.`description_fr`, `seller_product`\.`stock_quantity` from `produit` inner join `seller_product` on `produit`\.`id` = `seller_product`\.`produit_id` where `seller_product`\.`seller_store_profile_id` = \? order by `produit`\.`id` asc limit 21 offset ([0-9]+)\z/D', $query, $pageMatch)) {
+                    if (count($bindings) !== 1 || !is_scalar($bindings[0])) {
+                        throw new RuntimeException('Exact synthetic owner binding required.');
+                    }
+                    $rows = [];
+                    foreach ($this->fixture->rows['seller_product'] as $ownership) {
+                        if ((string) $ownership['seller_store_profile_id'] !== (string) $bindings[0]) { continue; }
+                        $product = $this->fixture->rows['produit'][$ownership['produit_id']] ?? null;
+                        if ($product === null) { continue; }
+                        $rows[] = ['id' => $product['id'], 'designation_en' => $product['designation_en'] ?? null,
+                            'designation_fr' => $product['designation_fr'] ?? null,
+                            'description_en' => $product['description_en'] ?? null,
+                            'description_fr' => $product['description_fr'] ?? null,
+                            'stock_quantity' => $ownership['stock_quantity']];
+                    }
+                    usort($rows, static fn (array $a, array $b): int => $a['id'] <=> $b['id']);
+
+                    return array_map(static fn (array $row): object => (object) $row,
+                        array_slice($rows, (int) $pageMatch[1], 21));
+                }
                 if (!preg_match('/\Aselect \* from `([a-z_]+)` where (.+) limit 1(?: for update)?\z/D', $query, $match)) {
                     throw new RuntimeException('Unsupported synthetic select shape.');
                 }
