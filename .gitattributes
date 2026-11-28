@@ -3,3 +3,8 @@
 *.scss linguist-vendored
 *.js linguist-vendored
 CHANGELOG.md export-ignore
+
+# Catalogue manifest hashes require checkout-independent LF bytes.
+/fixtures/catalogue/samass-demo-v1/catalogue/samass-category-catalogue.csv text eol=lf
+/fixtures/catalogue/samass-demo-v1/catalogue/samass-product-catalogue.csv text eol=lf
+/fixtures/catalogue/samass-demo-v1/catalogue/samass-shop-catalogue.csv text eol=lf

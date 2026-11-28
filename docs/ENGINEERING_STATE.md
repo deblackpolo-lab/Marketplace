@@ -2,6 +2,62 @@
 
 Last Updated: 2026-11-28 (UTC)
 
+## Portable catalogue CSV checksums corrected (2026-11-28 UTC)
+
+Owner approved one narrow source/metadata correction and one LOCAL fix commit;
+ZERO subagents and NO GitHub push. Starting main HEAD
+8046a35c5343d8c7471a8a36a24f0d1b9aee0cf1 was clean, with all six local checkpoints
+complete. Those six commits/history remain intact. This section belongs to the
+additional fix commit; obtain its actual ID from Git rather than predicting it.
+Approved message: fix(fixtures): make demo catalogue checksums portable across Git checkouts.
+
+Before: general text=auto stored CSVs as LF in Git but checked them out as CRLF;
+the manifest recorded CRLF byte sizes/SHA-256. After: three exact per-file root
+.gitattributes rules use text eol=lf; working files,Git blobs,exports and checkouts
+are LF, and their three manifest entries match. Existing UTF-8 BOMs are retained.
+Only128 CR separator bytes were removed from the working copies. The Git-stored
+CSV blobs were already canonical LF, so no catalogue data diff is needed in this
+commit. All records/columns/encoding/filenames/mappings remain identical:22 category
+records/5 columns,99 product records/14 columns,four shop records/four columns.
+Actual fgetcsv parsing and importer-mapping digests match before/after and export;
+there is no CRLF parser requirement. No backend business logic changed.
+
+Manifest changes only the three CSV sizes/hashes; all126 media entries and bytes
+are unchanged. Payload129 files/26,918,195 bytes verifies from a fresh Git-tree
+archive with no .env,vendor,database or private source inputs, from another cwd.
+Six real Git checkout-index profiles (autocrlf=true/false/input x eol=lf/crlf)
+produce identical LF/BOM/checksum bytes. This is Windows-host Git configuration
+coverage, not a claimed native Linux/macOS run. Explicit LF attributes and Git
+export bytes establish the platform-independent fixture representation.
+Checksummed media tampering and manifest path traversal are rejected as expected.
+Existing guarded catalogue source tests PASS17/445; loader/verifier PHP8.4 syntax
+passes. The first sandbox test could not read its bootstrap and ran no tests;
+the same guarded command passed through normal read-access permission support.
+PDO/mysqli/SQLite3 and network connectors were disabled before source autoload.
+
+Versioned changes are only .gitattributes,fixtures/catalogue/samass-demo-v1/
+manifest.json and README.md,and these three permanent records. The three working
+CSVs are LF-normalized but unchanged relative to existing Git blobs. No frontend,
+application/importer/test code,media,unrelated whitespace,dependencies,global Git
+settings,accounts,permissions,DB records/schema or runtime operation changed.
+No import,Artisan,migration,production/provider/browser/server access or push.
+Private source proofs/negative cases stay ignored at
+storage/app/private/csv-portability-20261128/. No private evidence is staged.
+
+Final exact staged/sensitive-file/whitespace and preservation checks precede the
+one local commit; verify actual final HEAD/status in Git and the final report.
+No amendment/history rewrite or second fix commit is authorized. Existing .env,
+catalogue media,90 previews and112 entry runtime files remain preserved. Historic
+DB counts/operational limitations below are not fresh database evidence. Customer/
+Seller/Admin remain visually approved; checkout/payments and other security gates
+are unchanged. No backend feature or production acceptance follows from this fix.
+
+ONE next action: owner reviews the local checkpoint and separately decides whether
+to authorize GitHub push. No push or next backend milestone starts automatically.
+The earlier CSV line-ending caveat is resolved; older STOPs/source results remain
+historical. Package README documents the canonical bytes and safe verification.
+
+
 ## Local six-commit checkpoint — final G6 record (2026-11-28 UTC)
 
 Owner authorized LOCAL commits only. Direct Codex,ZERO subagents. The reviewed

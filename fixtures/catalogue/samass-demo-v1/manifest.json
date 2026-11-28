@@ -14,18 +14,18 @@
     },
     {
       "path": "catalogue/samass-category-catalogue.csv",
-      "bytes": 2111,
-      "sha256": "9c2ca3a7992b9c9c1293f762b9cad288b26821cc639d43cd97898f3303329b86"
+      "bytes": 2088,
+      "sha256": "ff7001110453d1583abab7178f6b125b93b14e210058f40ae861f4550d15d874"
     },
     {
       "path": "catalogue/samass-product-catalogue.csv",
-      "bytes": 41799,
-      "sha256": "fae24489015f2edc8d8db1c084e8664ecea2027dc50f63663d934755b9267c82"
+      "bytes": 41699,
+      "sha256": "6ae58df2cd9042506f80d74b64b21ce7d17c2a0d8ea23343c38598a31c8e1a73"
     },
     {
       "path": "catalogue/samass-shop-catalogue.csv",
-      "bytes": 262,
-      "sha256": "743f3fd68779cc20504ac7a2da7356ad135ed91cf2d538a1cdaeaadc7b4bf4ce"
+      "bytes": 257,
+      "sha256": "187df99bf1c8f7e13aced238d1f7375e2fcc784503a78ebc3836b2bcec293210"
     },
     {
       "path": "categories/cat-01-certified-pre-owned.jpg",
