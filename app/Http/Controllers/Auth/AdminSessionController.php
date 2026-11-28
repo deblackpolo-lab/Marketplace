@@ -75,6 +75,9 @@ class AdminSessionController extends Controller
     {
         $administrator = $request->user('admin');
         Gate::forUser($administrator)->authorize('view-own-administrator-status');
+        if ($request->query('view') === 'products' && \App\Policies\ProductPolicy::reviewer($administrator)) {
+            return app(\App\Http\Controllers\Admin\ProductReviewController::class)->index($request);
+        }
 
         return view('auth.stage16.admin-status', compact('administrator'));
     }

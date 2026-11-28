@@ -11,20 +11,23 @@ use App\Support\ProductStockAdjustment;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
-/** Inert default-off source: actual locking and concurrency await separately approved native acceptance. */
+/** Existing audited stock core. New draft HTTP integration remains default-off pending native acceptance. */
 final class ProductInventory
 {
-    public function adjust(mixed $actor, mixed $productId, array $input): ProductStockMovement
+    public function adjust(mixed $actor, mixed $productId, array $input, bool $draftOnly = false): ProductStockMovement
     {
         // Explicit authority and the unresolved unit contract deny before any query/transaction.
         abort_unless(ProductPolicy::stockAuthority($actor), 403);
+        abort_if($draftOnly && !ProductPolicy::draftsEnabled(), 403);
+        if ($draftOnly) { (new SellerDraftProducts)->authorizeCreate($actor); }
         $adjustment = ProductStockAdjustment::fromInput($input);
 
-        return DB::transaction(function () use ($actor, $productId, $adjustment): ProductStockMovement {
+        return DB::transaction(function () use ($actor, $productId, $adjustment, $draftOnly): ProductStockMovement {
             $owned = (new SellerProducts)->own($actor, $productId, true);
             ['client' => $client, 'application' => $application, 'profile' => $profile,
                 'product' => $product, 'ownership' => $ownership] = $owned;
             abort_unless((new ProductPolicy)->adjustStock($client, $product, $ownership, $profile, $application), 403);
+            abort_if($draftOnly && !(new ProductPolicy)->update($client, $product, $ownership, $profile, $application), 403);
 
             $previous = ProductStockMovement::query()->where('produit_id', $product->getKey())
                 ->where('idempotency_key', $adjustment->idempotencyKey)->lockForUpdate()->first();

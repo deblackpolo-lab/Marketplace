@@ -51,6 +51,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('review-seller-applications', static fn ($actor): bool =>
             \App\Policies\SellerApplicationPolicy::reviewer($actor)
         );
+        Gate::define('review-marketplace-products', static fn ($actor): bool =>
+            \App\Policies\ProductPolicy::reviewer($actor)
+        );
 
         // Bounded per-guard request budgets; no account/identity lookup for these keys.
         foreach (['seller.application' => ['client', 10], 'seller.profile' => ['client', 60],

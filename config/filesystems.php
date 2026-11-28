@@ -43,6 +43,15 @@ return [
 
     'disks' => [
 
+        // Never linked under public/storage and never served by an unauthenticated route.
+        'draft_products' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/product-drafts'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app'),
