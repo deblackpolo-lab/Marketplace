@@ -38,6 +38,10 @@ Route::middleware('auth.headers')->group(function (): void {
         Route::get('/account', [ClientSessionController::class, 'account'])
             ->middleware(['auth:client', 'auth.session', 'client.active'])->name('auth.account');
         Route::middleware(['auth:client', 'auth.session', 'client.active'])->group(function (): void {
+            foreach (['wishlist', 'addresses', 'password', 'notifications', 'support'] as $page) {
+                Route::get('/account/'.$page, [ClientRecordController::class, 'page'])
+                    ->defaults('account_page', $page)->name('auth.customer.'.$page);
+            }
             Route::get('/detail_compte', [ClientRecordController::class, 'profile'])->name('detail_compte');
             Route::get('/client_commande', [ClientRecordController::class, 'orders'])->name('client_commande');
             Route::get('/detail_commande_client/{id}', [ClientRecordController::class, 'order'])->name('detail_commande_client');

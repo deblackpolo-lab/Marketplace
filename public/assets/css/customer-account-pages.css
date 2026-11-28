@@ -1,0 +1,48 @@
+/* Account expansion; existing dashboard/header/footer geometry stays unchanged. */
+.ca-panel { min-height:0; }
+.ca-order-summary { margin-bottom:18px; }
+.ca-order-summary h2 { margin:0 0 18px; font-size:20px; }
+.ca-heading { display:flex; align-items:center; gap:14px; padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid var(--sm-line,#dce5f2); }
+.ca-heading h1 { margin:0; font:750 clamp(22px,2.2vw,28px)/1.2 Inter,system-ui,sans-serif; color:var(--sm-deep,#062b70); letter-spacing:-.025em; }
+.ca-heading p { margin:8px 0 0; color:var(--sm-muted,#586174); font-size:12px; line-height:1.65; max-width:70ch; }
+.ca-heading-icon,.ca-support-icon { display:inline-grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border-radius:12px; background:#eaf2ff; color:#0745a6; }
+.ca-heading-icon .hp-icon { width:25px; height:25px; }
+.ca-empty { padding:34px 20px; text-align:center; max-width:560px; margin:auto; }
+.ca-empty > span { display:inline-grid; place-items:center; width:70px; height:70px; background:#eef4ff; color:#0745a6; border-radius:50%; margin-bottom:18px; }
+.ca-empty > span .hp-icon { width:31px; height:31px; }
+.ca-empty h2 { margin:0; font-size:19px; letter-spacing:-.02em; }
+.ca-empty p { color:var(--sm-muted,#586174); font-size:13px; line-height:1.8; margin:12px auto 0; max-width:54ch; }
+.ca-state-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:0 0 24px; }
+.ca-action-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:24px; padding-top:22px; border-top:1px solid var(--sm-line,#dce5f2); }
+.ca-action-row p,.ca-footnote { flex:1 1 240px; font-size:11px; line-height:1.8; color:var(--sm-muted,#586174); }
+.ca-footnote { margin-top:18px; }
+.ca-fields { display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin:0; }
+.ca-fields > div:last-child { grid-column:1/-1; }
+.ca-fields dt { font-size:11px; font-weight:650; margin-bottom:8px; color:var(--sm-deep,#062b70); }
+.ca-fields dd { margin:0; padding:13px 15px; border:1px solid var(--sm-line,#dce5f2); border-radius:8px; background:#f8faff; font-size:13px; overflow-wrap:anywhere; white-space:pre-line; }
+.ca-inline-link { display:inline-flex; align-items:center; gap:8px; color:#0745a6; font-size:12px; font-weight:650; margin-top:24px; }
+.ca-address-card { display:flex; align-items:flex-start; gap:14px; border:1px solid var(--sm-line,#dce5f2); border-radius:12px; padding:22px; }
+.ca-address-card > span { color:#0745a6; }
+.ca-address-card > div { flex:1; min-width:0; }
+.ca-address-card h2 { font-size:16px; margin:0 0 15px; }
+.ca-address-card strong { font-size:13px; }
+.ca-address-card p { white-space:pre-line; overflow-wrap:anywhere; font-size:13px; line-height:1.7; margin:8px 0; }
+.ca-address-card small { color:var(--sm-muted,#586174); font-size:11px; line-height:1.7; display:block; }
+.ca-information { padding:22px; background:#f5f8ff; border-radius:12px; }
+.ca-information h2 { font-size:17px; margin:0 0 10px; }
+.ca-information p { color:var(--sm-muted,#586174); font-size:12px; line-height:1.8; margin:0 0 18px; }
+.ca-support-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.ca-support-icon { margin-bottom:18px; background:white; }
+.ca-orders { min-width:600px; }
+.ca-order-link { font-weight:700; color:#0745a6; }
+.ca-amount { font-weight:700; white-space:nowrap; }
+.ca-panel :is(a,button):focus-visible,.sm-account-sidebar a:focus-visible { outline:3px solid #ffb515; outline-offset:3px; }
+.ca-panel .sm-button:disabled { cursor:default; opacity:.55; }
+@media(max-width:700px) { .ca-panel { min-height:0; } .ca-heading { align-items:flex-start; gap:11px; } .ca-heading-icon { flex-basis:40px; width:40px; height:40px; } .ca-fields,.ca-support-grid { grid-template-columns:1fr; } .ca-address-card { flex-wrap:wrap; padding:16px; } .ca-address-card > div { flex-basis:calc(100% - 40px); } .ca-action-row { gap:12px; } .ca-empty { padding:26px 8px; } }
+
+/* Natural space after the account grid, without stretching unavailable cards. */
+.samass-storefront .sm-account-page { padding-bottom:48px; }
+.sm-account-sidebar nav > a { cursor:pointer; transition:background-color 140ms ease,color 140ms ease; }
+.sm-account-sidebar nav > a:hover:not([aria-current]) { background:#edf4ff; color:#0745a6; }
+@media(max-width:700px) { .samass-storefront .sm-account-page { padding-bottom:32px; } }
+@media(prefers-reduced-motion:reduce) { .sm-account-sidebar nav > a { transition:none; } }

@@ -1,9 +1,11 @@
 @extends('auth.stage16.layout')
+@section('auth-mode', 'register')
 @section('title', __('authstage16.create_account'))
 @section('content')
     <p>{{ __('authstage16.customer_registration') }}</p>
     <form action="{{ route('registerPost') }}" method="post">
         @csrf
+        <fieldset class="sm-auth-fields" @disabled(config('auth.foundation_enabled') !== true)>
         <div class="mb-20">
             <label for="nom">{{ __('authstage16.last_name') }}</label>
             <input id="nom" name="nom" type="text" value="{{ old('nom') }}"
@@ -41,6 +43,7 @@
                    autocomplete="new-password" minlength="12" maxlength="72" required>
         </div>
         <button type="submit" class="register-button mt-0">{{ __('authstage16.create_account') }}</button>
+        </fieldset>
     </form>
     <div class="stage16-auth-links">
         <a href="{{ route('client') }}">{{ __('authstage16.already_registered') }}</a>

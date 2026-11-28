@@ -15,6 +15,16 @@ use Illuminate\Support\Facades\Gate;
 
 final class ClientRecordController extends Controller
 {
+    /** Read-only presentation; no additional resource or mutation permission. */
+    public function page(Request $request): View
+    {
+        $page = $request->route('account_page');
+        abort_unless(in_array($page, ['wishlist', 'addresses', 'password', 'notifications', 'support'], true), 404);
+        $client = $this->client($request);
+
+        return view('auth.stage16.customer.page', compact('page', 'client'));
+    }
+
     public function profile(Request $request): View
     {
         $client = $this->client($request);
@@ -32,7 +42,7 @@ final class ClientRecordController extends Controller
         $idcli = ClientPolicy::identifier($client->getAttributes()['id']);
         $cmde = Order::query()->where('client_id', $idcli)->orderByDesc('id')->get();
 
-        return view('client_commande', compact('cmde', 'idcli'));
+        return view('client_commande', compact('cmde', 'idcli', 'client'));
     }
 
     public function order(Request $request, mixed $id): View
@@ -63,7 +73,7 @@ final class ClientRecordController extends Controller
             ->get()->keyBy('id');
 
         // Current product labels/prices preserve the legacy display, not an invoice.
-        return view('commande_details_client', compact('deta', 'idcmde', 'idcli', 'tot', 'productsById'));
+        return view('commande_details_client', compact('deta', 'idcmde', 'idcli', 'tot', 'productsById', 'client', 'order'));
     }
 
     private function client(Request $request): Client
