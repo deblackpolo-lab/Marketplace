@@ -10,7 +10,7 @@
 	<title>@yield('title') | Samass Market</title>
     <meta property="og:title" content="@yield('og_title', 'Samass Market')">
     <meta property="og:description" content="@yield('og_description', 'Découvrez nos produits')">
-    <meta property="og:image" content="@yield('og_image', asset('images/default.jpg'))">
+    <meta property="og:image" content="@yield('og_image', asset('assets/images/homepage/hero/hero-main-desktop.png'))">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:type" content="product">
         <meta name="description" content="">
@@ -37,6 +37,8 @@
 
 	<!-- Main CSS -->
 	<link href="{{asset('assets/css/main.css')}}" rel="stylesheet">
+	<link rel="preload" href="{{ asset('assets/fonts/inter/InterVariable.woff2') }}" as="font" type="font/woff2" crossorigin>
+	<link href="{{ asset('assets/css/customer-typography.css') }}" rel="stylesheet">
 
 	<!-- Modernizer JS -->
 	<script src="{{asset('assets/js/vendor/modernizr-2.8.3.min.js')}}"></script>
@@ -235,7 +237,7 @@ body {
 
 </head>
 
-<body>
+<body class="samass-customer">
 
     <div id="global-loader">
 		<img src="{{ asset('assets/images/w1.gif') }}" class="loader-img" alt="Loader">

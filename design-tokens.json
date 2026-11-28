@@ -1,0 +1,215 @@
+{
+  "name": "Samass Market homepage",
+  "scope": "Homepage presentation; typography only on body.samass-customer",
+  "reference": "design/reference.png",
+  "referencePixels": {
+    "width": 863,
+    "height": 1822
+  },
+  "referenceMetadataNote": "Raster dimensions do not establish the original browser viewport or DPR.",
+  "colors": {
+    "royalBlue": "#0745a6",
+    "deepBlue": "#062b70",
+    "gold": "#ffb515",
+    "unratedOutlineGold": "#cf8b00",
+    "ink": "#101526",
+    "muted": "#586174",
+    "surface": "#f2f4f6",
+    "white": "#ffffff"
+  },
+  "typography": {
+    "display": {
+      "family": "Inter, system-ui, sans-serif",
+      "size": "clamp(36px, 4.17vw, 54px)",
+      "weight": 700,
+      "lineHeight": 1.11
+    },
+    "body": {
+      "family": "Inter, system-ui, sans-serif",
+      "size": "14px",
+      "lineHeight": 1.4
+    },
+    "section": {
+      "size": "24px",
+      "lineHeight": "29px",
+      "weight": 750
+    },
+    "product": {
+      "size": "12px",
+      "lineHeight": "16px",
+      "weight": 600,
+      "reservedLines": 2
+    },
+    "price": {
+      "size": "17px",
+      "lineHeight": "30px",
+      "weight": 750
+    },
+    "note": "Owner explicitly selected local variable Inter normal/italic, weights 100–900, replacing earlier reference-font approximations. Icon families are preserved. SIL OFL accompanies the files."
+  },
+  "layout": {
+    "maximumPageWidth": "1280px",
+    "fullBleedBackgrounds": [
+      "utility bar",
+      "footer"
+    ],
+    "mainInlinePadding": "13px",
+    "topStripHeight": "39px",
+    "headerHeight": "80px",
+    "navigationHeight": "49px",
+    "heroAspectRatio": 2.14,
+    "visibleProducts": 5,
+    "visibleProductsTablet": 3,
+    "visibleProductsMobile": 2,
+    "productRowCategories": [
+      10008,
+      10022,
+      10011,
+      10020
+    ],
+    "actualProductsPerRow": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "relatedCategories": {
+      "10008": 10010,
+      "10011": 10007
+    },
+    "productSectionOrder": [
+      "Electronics",
+      "Women's Fashion",
+      "three approved promotions",
+      "Home & Decoration",
+      "Tablets & Smartphones",
+      "Our Shops",
+      "Featured Finds",
+      "More to Explore"
+    ],
+    "shortRow": "All six current rows have five existing products. Generic short-row fallback retained for data changes; no invented records.",
+    "productGap": "10px",
+    "visibleCategoryPositions": 9,
+    "productHeight": "270.67px measured at desktop1440; 271.67px at mobile375",
+    "productImageHeight": "160px, contain-fit",
+    "categoryIconSize": "46px",
+    "categoryIconStroke": 1.5,
+    "promotionHeight": "215px at desktop >=1000px; 167px base; 200px mobile <=520px",
+    "shopHeight": "119px",
+    "discoveryMinimumHeight": "99px",
+    "curatedFashion": {
+      "primaryCategory": 10022,
+      "originalProductIds": [
+        10072,
+        10012,
+        10030
+      ],
+      "recommendations": [
+        {
+          "product": 10005,
+          "actualCategory": 10010
+        },
+        {
+          "product": 10079,
+          "actualCategory": 10003
+        }
+      ],
+      "disclosure": "Visible translated Curated pick badge; actual source category in title and accessible text; no record/category change"
+    },
+    "discoveryRows": {
+      "selection": "Existing remaining published products ascending ID, excluding earlier20; five then next five",
+      "featuredFinds": [
+        10001,
+        10002,
+        10003,
+        10004,
+        10006
+      ],
+      "moreToExplore": [
+        10007,
+        10009,
+        10010,
+        10011,
+        10014
+      ],
+      "uniqueProductsAcrossAllRows": 30
+    },
+    "categoryHeading": "Title plus separate outlined/subtly-filled999px pill/arrow; no Includes-category subtitle"
+  },
+  "radii": {
+    "hero": "20px",
+    "card": "16px",
+    "promotion": "13px",
+    "control": "12px",
+    "categoryPill": "999px"
+  },
+  "shadows": {
+    "card": "0 1px 3px rgb(6 43 112 / 9%)",
+    "control": "0 3px 5px rgb(6 43 112 / 12%)"
+  },
+  "motion": {
+    "duration": "220ms",
+    "easing": "cubic-bezier(.16,1,.3,1)",
+    "productLift": "-3px",
+    "imageScale": 1.035,
+    "categoryLift": "-2px",
+    "buttonLift": "-1px",
+    "reducedMotion": "No spatial transforms; .01ms feedback; instant rail scrolling",
+    "shopChildLift": "-3px",
+    "shopDuration": "220ms",
+    "shopLogoScale": 1.025,
+    "shopAnchor": "Stable parent and neighbours; gold keyboard outline; no spatial transform under reduced motion"
+  },
+  "heroCarousel": {
+    "slides": 3,
+    "autoplayIntervalMs": 4000,
+    "minimumConfigurableIntervalMs": 1000,
+    "maximumConfigurableIntervalMs": 60000,
+    "imageTransitionMs": 450,
+    "activeDotFeedbackMs": 180,
+    "artwork": [
+      "hero-main-desktop.png",
+      "hero-slide-02-desktop.png",
+      "hero-slide-03-desktop.png"
+    ],
+    "ownerArtworkDecision": "Existing blue-background campaign images explicitly authorized after inspection; no peach/lavender substitution.",
+    "pause": [
+      "hover temporarily",
+      "keyboard focus until explicit Resume",
+      "offscreen",
+      "hidden document",
+      "reduced-motion default"
+    ],
+    "reducedMotion": "Starts paused; immediate manual transition. Explicit Resume remains possible.",
+    "dimensions": "Desktop2.14 aspect; mobile text/facts above artwork at <=760px; stable shared copy geometry per viewport.",
+    "controls": "Visible native previous/next and three named dots. First-tab-order accessible Pause/Resume is visually hidden except keyboard focus. Inactive/in-transition images and transitioning CTA inert.",
+    "narrowDesktopCopy": "27vw paragraph measure at851–1150px to clear the artwork",
+    "mobileBadgeBottom": "60px, clear of controls",
+    "sharedCopy": "One immutable translated headline, exact description, actual99/22/EN-FR indicators and badge. Only CTA varies.",
+    "cta": {
+      "width": "210px",
+      "labels": [
+        "Shop Now",
+        "Explore Audio",
+        "Explore Fashion"
+      ],
+      "destinations": [
+        "boutique",
+        "category10010",
+        "category10022"
+      ],
+      "behavior": "One stable link; textContent/href update; inert during image settlement"
+    }
+  },
+  "constraints": [
+    "Homepage layout only; customer Inter is the explicit exception",
+    "Existing data and artwork",
+    "FCFA",
+    "EN/FR",
+    "Disabled cart, separate detail links",
+    "No unsupported commercial claims",
+    "No new backend features"
+  ]
+}

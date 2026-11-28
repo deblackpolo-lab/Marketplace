@@ -306,6 +306,8 @@ class AuthentificationController extends Controller
 
                 $cat = DB::table('categorie')
                 ->join('produit', 'categorie.id', '=', 'produit.categorie_id')
+                ->where('produit.etat_pub', 'Publié')
+                ->where('produit.dispo', 'Oui')
                 ->select(
                     'categorie.id',
                     DB::raw("libelle_$lang as libelle"),
@@ -318,6 +320,11 @@ class AuthentificationController extends Controller
 
 
         $categorie = DB::table('categorie')
+            ->whereExists(function ($query) {
+                $query->selectRaw('1')->from('produit')
+                    ->whereColumn('produit.categorie_id', 'categorie.id')
+                    ->where('produit.etat_pub', 'Publié')->where('produit.dispo', 'Oui');
+            })
             ->select(
                 'id',
                 DB::raw("libelle_$lang as libelle"),
@@ -381,7 +388,8 @@ class AuthentificationController extends Controller
             )
             ->where('etat_pub', 'Publié')
             ->where('dispo', 'Oui')
-           ->whereRaw("designation_$lang REGEXP '^[Q-Zq-z]'")
+            // Include numeric/accented names without overlapping the first two carousels.
+            ->whereRaw("designation_$lang NOT REGEXP '^[A-Pa-p]'")
             ->orderByDesc('id')
             ->get();
 

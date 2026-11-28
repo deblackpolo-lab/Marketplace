@@ -1,0 +1,1 @@
+<ol class="sm-shopping-steps" aria-label="{{ __('storefront.shopping_steps') }}">@foreach(['cart'=>'cart','checkout'=>'bag','confirmation'=>'check'] as $step=>$icon)<li @if($shoppingStep===$step) aria-current="step" @endif><span>@include('auth.stage16.storefront.icon',['name'=>$icon])</span>{{ __('storefront.'.$step) }}</li>@endforeach</ol>

@@ -1,0 +1,10 @@
+@php
+    $pageTitle = $produit->designation;
+    $images = collect([$produit->image_produit])->concat($galleryImages ?? [])->filter()->unique()->values();
+    if($images->isEmpty()) $images=collect([null]);
+@endphp
+@extends('storefront.layout')
+@section('storefront-content')
+<div class="sm-product-detail"><section class="sm-gallery" aria-label="{{ __('storefront.product_images') }}"><div class="sm-gallery-primary"><img data-gallery-main src="{{ $images[0] ? asset('storage/'.ltrim($images[0],'/')) : asset('assets/images/storefront-placeholder.svg') }}" alt="{{ $produit->designation }}" width="1024" height="1024"></div><div class="sm-gallery-thumbnails">@foreach($images as $image)<button type="button" data-gallery-thumbnail aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-label="{{ __('storefront.show_image',['number'=>$loop->iteration]) }}"><img src="{{ $image ? asset('storage/'.ltrim($image,'/')) : asset('assets/images/storefront-placeholder.svg') }}" alt="" width="1024" height="1024"></button>@endforeach</div><p class="sm-help">{{ trans_choice('storefront.image_count',$images->count(),['count'=>$images->count()]) }}</p></section><section class="sm-product-information"><p class="sm-help">{{ __('storefront.catalogue_item') }}</p><h1>{{ $produit->designation }}</h1><p class="sm-unrated">{{ __('homepage.unrated') }}</p><p class="sm-detail-price">{{ number_format((float)$produit->prix,0,app()->getLocale()==='fr' ? ',' : '.',app()->getLocale()==='fr' ? "\u{202F}" : ',') }} <small>FCFA</small></p><div class="sm-product-description">{!! formatProductDescription($produit->description) !!}</div><div class="sm-detail-actions"><button class="sm-button" type="button" disabled>{{ __('storefront.cart_unavailable') }}</button><a class="sm-button sm-button-outline" href="{{ route('contact-us') }}">{{ __('homepage.contact') }} @include('homepage.icon',['name'=>'arrow'])</a></div><p class="sm-help">{{ __('storefront.shopping_unavailable') }}</p></section></div>
+@include('storefront.partials.catalogue-close')
+@endsection

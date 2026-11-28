@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T11:06:40.919Z",
+  "title": "Design System: Samass Market homepage",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 3px rgb(6 43 112 / 9%)",
+        "purpose": "Light product-card elevation."
+      },
+      {
+        "name": "control",
+        "value": "0 3px 5px rgb(6 43 112 / 12%)",
+        "purpose": "Primary blue controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-desktop",
+        "value": "1000px"
+      },
+      {
+        "name": "narrow-fallback",
+        "value": "760px"
+      },
+      {
+        "name": "phone-fallback",
+        "value": "520px"
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Owner-selected local Inter",
+        "purpose": "Customer-facing typography; icon fonts preserved. Homepage layout remains scoped."
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary link",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Existing catalogue destination.",
+      "html": "<a class=\"ds-primary\" href=\"/boutique\">Shop Now</a>",
+      "css": ".ds-primary{display:inline-block;background:linear-gradient(#0751b9,#052d70);color:white;padding:7px 20px;border-radius:12px;font:700 16px Inter,system-ui,sans-serif;text-decoration:none}.ds-primary:hover{background:#073c8a}.ds-primary:focus-visible{outline:3px solid #ffb515;outline-offset:4px}"
+    },
+    {
+      "name": "Search input",
+      "kind": "input",
+      "description": "Labelled field in the existing catalogue search.",
+      "html": "<label class=\"ds-search\">Search<input type=\"search\" placeholder=\"Search the catalogue\"></label>",
+      "css": ".ds-search{display:grid;gap:6px;font:12px Inter,system-ui,sans-serif;color:#101526}.ds-search input{border:1px solid #d3daea;background:white;border-radius:24px;padding:10px 14px;font:12px Inter,system-ui,sans-serif}.ds-search input:focus-visible{outline:3px solid #ffb515;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation link",
+      "kind": "nav",
+      "description": "Compact dark-blue homepage navigation.",
+      "html": "<a class=\"ds-nav\" href=\"/\">Home</a>",
+      "css": ".ds-nav{font:700 12px Inter,system-ui,sans-serif;color:#062b70;text-decoration:none;padding:10px 0;border-bottom:2px solid #0745a6}.ds-nav:hover{text-decoration:underline}.ds-nav:focus-visible{outline:3px solid #ffb515;outline-offset:4px}"
+    },
+    {
+      "name": "Card surface",
+      "kind": "card",
+      "description": "Soft cool product surface; real data supplies its contents.",
+      "html": "<article class=\"ds-card\">Catalogue product</article>",
+      "css": ".ds-card{background:linear-gradient(135deg,#f6f7f9,#fafbfd);color:#101526;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgb(6 43 112 / 7%);font:12px Inter,system-ui,sans-serif}"
+    },
+    {
+      "name": "Category frame",
+      "kind": "custom",
+      "description": "Pastel circle containing a mapped blue line SVG; no category photograph on the homepage.",
+      "html": "<span class=\"ds-category\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"3\" y=\"15\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"6\" rx=\"1\"/></svg></span>",
+      "css": ".ds-category{display:grid;place-items:center;width:74px;height:74px;background:#eef4ff;border-radius:50%;color:#062b70}.ds-category svg{width:35px;height:35px;fill:none;stroke:currentColor;stroke-width:1.7}"
+    }
+  ],
+  "narrative": {
+    "overview": "Approved design/reference.png plus latest owner refinements: five compact desktop columns, four named rows around the existing promotions, local Inter on customer-facing text. Homepage layout/color/motion stay scoped.",
+    "keyCharacteristics": [
+      "Royal/deep blue and gold",
+      "Cool-white field",
+      "Local Inter, compact cards and subtle reduced-motion-aware hover",
+      "Existing dynamic catalogue",
+      "Truthful supported features"
+    ],
+    "dos": [
+      "Preserve approved artwork",
+      "Keep styles scoped",
+      "Use real routes and FCFA",
+      "Disclose related categories and the three-product fashion shortage",
+      "Keep cart buttons honestly disabled; detail links separate"
+    ],
+    "donts": [
+      "Do not invent commercial claims",
+      "Do not restyle unrelated pages",
+      "Do not enable backend features"
+    ]
+  }
+}

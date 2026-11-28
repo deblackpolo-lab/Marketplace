@@ -34,6 +34,13 @@ Route::group([
 
         Route::get('/','AuthentificationController@accueil')->name('accueil');
 
+        // Presentation-only directory: reuse the existing audited public homepage GET/data.
+        Route::get('/shops', 'AuthentificationController@accueil')->defaults('storefront_page', 'shops')->name('storefront.shops');
+        // These GETs render unavailable shopping states only; legacy transaction routes stay denied.
+        Route::get('/shopping-cart', 'AuthentificationController@accueil')->defaults('storefront_page', 'cart')->name('storefront.cart');
+        Route::get('/checkout-preview', 'AuthentificationController@accueil')->defaults('storefront_page', 'checkout')->name('storefront.checkout');
+        Route::get('/order-confirmation-preview', 'AuthentificationController@accueil')->defaults('storefront_page', 'confirmation')->name('storefront.confirmation');
+
 
 
 

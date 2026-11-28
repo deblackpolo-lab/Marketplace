@@ -1,0 +1,23 @@
+﻿category_id,name_en,name_fr,product_count,relative_image_path
+CAT-01,Certified Pre-Owned,Occasions certifiées,4,categories/cat-01-certified-pre-owned.jpg
+CAT-02,Chargers & Cables,Chargeurs & câbles,5,categories/cat-02-chargers-and-cables.jpg
+CAT-03,Computer Accessories & Supplies,Accessoires & informatiques,8,categories/cat-03-computer-accessories-and-supplies.jpg
+CAT-04,Computers & Office,Informatique & bureautique,8,categories/cat-04-computers-and-office.jpg
+CAT-05,Electric Mobility,Mobilité électrique,3,categories/cat-05-electric-mobility.jpg
+CAT-06,Electrical Accessories – High-Tech,Accessoires électriques,4,categories/cat-06-electrical-accessories-high-tech.jpg
+CAT-07,Electromenager,Électroménager,5,categories/cat-07-household-appliances.jpg
+CAT-08,Electronic,Électronique,4,categories/cat-08-electronics.jpg
+CAT-09,Gaming Consoles & Accessories,Jeux consoles & accessoires,5,categories/cat-09-gaming-consoles-and-accessories.jpg
+CAT-10,High-Tech,Accessoires connectés,7,categories/cat-10-high-tech.jpg
+CAT-11,Home & Decoration,Maison & décoration,3,categories/cat-11-home-and-decoration.jpg
+CAT-12,Networking & Connectivity,Réseaux & connectivité,4,categories/cat-12-networking-and-connectivity.jpg
+CAT-13,Photo & Vidéo,Photo & vidéo,4,categories/cat-13-photo-and-video.jpg
+CAT-14,Power Bank,Power Bank,4,categories/cat-14-power-bank.jpg
+CAT-15,Security & Surveillance,Sécurité & surveillance,4,categories/cat-15-security-and-surveillance.jpg
+CAT-16,Sewing Machine,Machine à coudre,2,categories/cat-16-sewing-machine.jpg
+CAT-17,Solar Energy,Énergie solaire,4,categories/cat-17-solar-energy.jpg
+CAT-18,Solar Lighting,Éclairage solaire,4,categories/cat-18-solar-lighting.jpg
+CAT-19,Storage & External Drives,Stockages & disques durs externes,5,categories/cat-19-storage-and-external-drives.jpg
+CAT-20,Tablets & Smartphones,Tablettes & smartphones,5,categories/cat-20-tablets-and-smartphones.jpg
+CAT-21,TV & Multimedia,TV & multimédia,4,categories/cat-21-tv-and-multimedia.jpg
+CAT-22,Women's Fashion,Mode femme,3,categories/cat-22-womens-fashion.jpg

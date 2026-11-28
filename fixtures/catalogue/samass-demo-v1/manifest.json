@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "batch": "samass-demo-v1",
+  "purpose": "Approved fictional demonstration catalogue; not production records or authenticated sellers",
+  "products": 99,
+  "categories": 22,
+  "shops": 4,
+  "media": 126,
+  "files": [
+    {
+      "path": "branding/samass-market-logo.png",
+      "bytes": 201921,
+      "sha256": "6eb9301c58ca309a8ab3fd744811df97fdd4a9ec29d29061aebf80e887957cc8"
+    },
+    {
+      "path": "catalogue/samass-category-catalogue.csv",
+      "bytes": 2111,
+      "sha256": "9c2ca3a7992b9c9c1293f762b9cad288b26821cc639d43cd97898f3303329b86"
+    },
+    {
+      "path": "catalogue/samass-product-catalogue.csv",
+      "bytes": 41799,
+      "sha256": "fae24489015f2edc8d8db1c084e8664ecea2027dc50f63663d934755b9267c82"
+    },
+    {
+      "path": "catalogue/samass-shop-catalogue.csv",
+      "bytes": 262,
+      "sha256": "743f3fd68779cc20504ac7a2da7356ad135ed91cf2d538a1cdaeaadc7b4bf4ce"
+    },
+    {
+      "path": "categories/cat-01-certified-pre-owned.jpg",
+      "bytes": 169063,
+      "sha256": "94538fa5d06ddcc002467d5c49114da10e49627ad2e717fb11e9b437ab5d3974"
+    },
+    {
+      "path": "categories/cat-02-chargers-and-cables.jpg",
+      "bytes": 191423,
+      "sha256": "6c32e01d8c665da40d239e62b63ce489fa5457c8c640185b88c882aa00858536"
+    },
+    {
+      "path": "categories/cat-03-computer-accessories-and-supplies.jpg",
+      "bytes": 273761,
+      "sha256": "6cebe1f25e505002242abe486f45344e3b74c737368b4a05d8e659fdbe559c95"
+    },
+    {
+      "path": "categories/cat-04-computers-and-office.jpg",
+      "bytes": 191919,
+      "sha256": "42df36f36c9308ec6d0a11f3c351108a50b1a22ca59bade27bb1fa00668bc4cf"
+    },
+    {
+      "path": "categories/cat-05-electric-mobility.jpg",
+      "bytes": 270260,
+      "sha256": "d93bb517a983f970575beebe5c4d53cb52d37547f7fba9cbe25113ee686ca8a2"
+    },
+    {
+      "path": "categories/cat-06-electrical-accessories-high-tech.jpg",
+      "bytes": 174624,
+      "sha256": "b5b9cc786d6fd2d7cf062665ef328a87b682f474e7f6c0f0c18f7577ad0359b7"
+    },
+    {
+      "path": "categories/cat-07-household-appliances.jpg",
+      "bytes": 159081,
+      "sha256": "9155a3f338696cc4126c9f5ee21c6d4c07869456209b7d9263ed814bc02e2308"
+    },
+    {
+      "path": "categories/cat-08-electronics.jpg",
+      "bytes": 262881,
+      "sha256": "f5990b8a1106766692509583a780c87c1a1d6586b8a3b7ebeb6df3f945a06e14"
+    },
+    {
+      "path": "categories/cat-09-gaming-consoles-and-accessories.jpg",
+      "bytes": 262706,
+      "sha256": "8bde5e7ac79d150bf9571b2ab958ce0b5944ce454adcf44fc56c39b3eb7a672d"
+    },
+    {
+      "path": "categories/cat-10-high-tech.jpg",
+      "bytes": 193195,
+      "sha256": "e905b0d1bec65cea29200ef8dfb7d058ddf4b51aa3143685000239346969b61c"
+    },
+    {
+      "path": "categories/cat-11-home-and-decoration.jpg",
+      "bytes": 372968,
+      "sha256": "3cd2a383729ab250a667c00fa5508f1d9c83a3d1c0623d0b367971555466e860"
+    },
+    {
+      "path": "categories/cat-12-networking-and-connectivity.jpg",
+      "bytes": 181314,
+      "sha256": "6061d66816a3e2b6ea401b09ad38055e685b092200f1b8a534dbf15fbce6fb2e"
+    },
+    {
+      "path": "categories/cat-13-photo-and-video.jpg",
+      "bytes": 224630,
+      "sha256": "27a61283e345562b913962c8b552144e57984009848e4a9958179a13cf4f576d"
+    },
+    {
+      "path": "categories/cat-14-power-bank.jpg",
+      "bytes": 248007,
+      "sha256": "0c545ca1b7b3772206184f2bb0383c27a2252b7afcd0d1867c1be822e088290b"
+    },
+    {
+      "path": "categories/cat-15-security-and-surveillance.jpg",
+      "bytes": 163322,
+      "sha256": "60fcb6a6f7ba74b50a47c12c19dbb460e72455b20b870950d28a0cd50abdd356"
+    },
+    {
+      "path": "categories/cat-16-sewing-machine.jpg",
+      "bytes": 257639,
+      "sha256": "526137444913791b02cec52bd3a8cdfd29144592e4c4ffb0627594a70c0b5840"
+    },
+    {
+      "path": "categories/cat-17-solar-energy.jpg",
+      "bytes": 286959,
+      "sha256": "11692f61b1281ef80ea549c583f7c6138fc540d04184ecc0922137c18f557c5b"
+    },
+    {
+      "path": "categories/cat-18-solar-lighting.jpg",
+      "bytes": 247112,
+      "sha256": "2c07339505756174e79176d8c2463e0e9fab2f4e51916c97a60f68c1179296be"
+    },
+    {
+      "path": "categories/cat-19-storage-and-external-drives.jpg",
+      "bytes": 255255,
+      "sha256": "4ad099c5a8a9e0975750b7f49bf64e5cd3da6ca1d30d495dc447c478d8b3e0ce"
+    },
+    {
+      "path": "categories/cat-20-tablets-and-smartphones.jpg",
+      "bytes": 236671,
+      "sha256": "ab4b8a03a8d55ac6fc015b845a735c5b88b874b4d4ed061298f874909b9aed93"
+    },
+    {
+      "path": "categories/cat-21-tv-and-multimedia.jpg",
+      "bytes": 321827,
+      "sha256": "71014ce6f418d41367c5dd1b56e4ee3e214313ca2b5ced9a86206e40342d0dc3"
+    },
+    {
+      "path": "categories/cat-22-womens-fashion.jpg",
+      "bytes": 361725,
+      "sha256": "ecae2732bd9a13bf837e0882b79343a87848fcb9ba48595064e55698c9c7cc03"
+    },
+    {
+      "path": "products/batch-01/smp-001-black-wireless-earbuds.jpg",
+      "bytes": 147788,
+      "sha256": "0d4019e7e912789df01580f8b2070bff7cd62961b1ed32b593f5678f0aec03da"
+    },
+    {
+      "path": "products/batch-01/smp-002-20000mah-power-bank.jpg",
+      "bytes": 153981,
+      "sha256": "951086c81f1091913d66dbac0e6a3b3ee0001eb139d1ae9ab6b64cbd67d03e12"
+    },
+    {
+      "path": "products/batch-01/smp-003-dual-usb-c-wall-charger.jpg",
+      "bytes": 96978,
+      "sha256": "b6f41cf12a17e6e11e464747878c88c69cce5693f70991de2b78e601c181a0d1"
+    },
+    {
+      "path": "products/batch-01/smp-004-braided-usb-c-cable.jpg",
+      "bytes": 268336,
+      "sha256": "b1dc11e20aaa2233f9d73703a2b705842b500ecd7fd90fc0eacb4ed12ac46625"
+    },
+    {
+      "path": "products/batch-01/smp-005-black-smartwatch.jpg",
+      "bytes": 141874,
+      "sha256": "ec6b09cbb8a493f56d0b3b4e642f084f339a7f05399641fe97401f97b5644a9d"
+    },
+    {
+      "path": "products/batch-01/smp-006-wireless-optical-mouse.jpg",
+      "bytes": 186838,
+      "sha256": "22f9c78b4cb9be5f4f3a3c6ecb641dd9dbb848eb3b29f99b0482ff3c271a4af0"
+    },
+    {
+      "path": "products/batch-02/smp-007-silver-15-6-inch-laptop.jpg",
+      "bytes": 167989,
+      "sha256": "61d78ed6b2190ab4a55a58de7740ffbf7e3dcac1072e449cf541af58bff3b7ae"
+    },
+    {
+      "path": "products/batch-02/smp-008-cream-wireless-headphones.jpg",
+      "bytes": 173646,
+      "sha256": "151c8f51f927c72254edd944284c270d1876403d46021013d7cc2f9b26f4b637"
+    },
+    {
+      "path": "products/batch-02/smp-009-portable-1tb-ssd.jpg",
+      "bytes": 164930,
+      "sha256": "a6f3bc31d9dea297c858cb9cd20346cb1faebb17c03192f59284bf879a99fac5"
+    },
+    {
+      "path": "products/batch-02/smp-010-dual-band-wifi-router.jpg",
+      "bytes": 145084,
+      "sha256": "5577889b9f801f8e4ec2361f8f17b361a3392a8901e69fc54ebaa8365f7bf03a"
+    },
+    {
+      "path": "products/batch-02/smp-011-digital-air-fryer.jpg",
+      "bytes": 146023,
+      "sha256": "f75bea2e2f910fe996ce2a71de2edbdb27e4c84b3f0ca7a60f6904284e831f44"
+    },
+    {
+      "path": "products/batch-02/smp-012-tan-womens-handbag.jpg",
+      "bytes": 297666,
+      "sha256": "1694bc65568b8ab784a42f2df7437a04ba524d10cb63a9ae3cb95dfeb031d59d"
+    },
+    {
+      "path": "products/batch-03/smp-013-midnight-blue-smartphone.jpg",
+      "bytes": 179002,
+      "sha256": "48f6ae12b7e05551d6ce7b236f39e6d743554ad9026a29406d545422dcea1063"
+    },
+    {
+      "path": "products/batch-03/smp-014-white-wireless-gaming-controller.jpg",
+      "bytes": 144575,
+      "sha256": "d5af137b5b3acb0453c6b3ce13ce9f87396071d804ccd038b7d90da458af1267"
+    },
+    {
+      "path": "products/batch-03/smp-015-100w-solar-panel.jpg",
+      "bytes": 318677,
+      "sha256": "347947228e4dd37f114cc3e59e0b4e51355b82772c2d9e52f8b1b2671ecb6c3f"
+    },
+    {
+      "path": "products/batch-03/smp-016-outdoor-wifi-security-camera.jpg",
+      "bytes": 127423,
+      "sha256": "177d436c549ea7723781ba19a71ac0804b1dafba5036f8494dba43123cb29e58"
+    },
+    {
+      "path": "products/batch-03/smp-017-glass-jar-countertop-blender.jpg",
+      "bytes": 168089,
+      "sha256": "d3e4754a0a88b528c9007bc6e4adde77e4e1683858e88a87efd5799b57269a0f"
+    },
+    {
+      "path": "products/batch-03/smp-018-electric-sewing-machine.jpg",
+      "bytes": 131672,
+      "sha256": "9d6e697bd3e6cd32cbe01078a27eca56994ff4980e8b6235044f8253df9360cf"
+    },
+    {
+      "path": "products/batch-04/smp-019-solar-led-wall-light.jpg",
+      "bytes": 236176,
+      "sha256": "a7fe65c88fd9af92813ec0f5d6c4b6e89c6d2f398c3e93fb92fcfc0328500601"
+    },
+    {
+      "path": "products/batch-04/smp-020-adjustable-camera-tripod.jpg",
+      "bytes": 129171,
+      "sha256": "c79f4eb21fbd93beec3002905254bfa7bb43d70feae8807f4eeed06abe9b0139"
+    },
+    {
+      "path": "products/batch-04/smp-021-four-outlet-power-strip.jpg",
+      "bytes": 149150,
+      "sha256": "1d5d44fcf183d7941059ef005baecb9d84af217b97414a8d32cc6a6a7f2d082c"
+    },
+    {
+      "path": "products/batch-04/smp-022-folding-electric-scooter.jpg",
+      "bytes": 150706,
+      "sha256": "7f90f48fe7706f59080ed764604a8443acf82873e8f422e5de16f65003af9479"
+    },
+    {
+      "path": "products/batch-04/smp-023-decorative-ceramic-vase.jpg",
+      "bytes": 172411,
+      "sha256": "8aea8198a7db6ae2c72d743e473082980f2a82ee583b078625fcfddee2ba3ed2"
+    },
+    {
+      "path": "products/batch-04/smp-024-43-inch-led-smart-tv.jpg",
+      "bytes": 304443,
+      "sha256": "0d82ff0be9a0a943c3e02d164cb3ff5844023ee5f4822b8c1779da3042e79bc2"
+    },
+    {
+      "path": "products/batch-05/smp-025-refurbished-mini-desktop-pc.jpg",
+      "bytes": 195960,
+      "sha256": "e98daa289ceb9ee71fc42029cf8f463a01dfda1675629e2c9dbde5eb97e76869"
+    },
+    {
+      "path": "products/batch-05/smp-026-24-inch-full-hd-monitor.jpg",
+      "bytes": 185564,
+      "sha256": "19cff334c43ce7de4d442a31948ea516c738b4cecbcdfa950dfacd6b30ff334b"
+    },
+    {
+      "path": "products/batch-05/smp-027-mechanical-gaming-keyboard.jpg",
+      "bytes": 222292,
+      "sha256": "8f68b2f3a11fb77a4a4376d0a45541eef3f2036fcf2847f0ee69cbb93a4e96e3"
+    },
+    {
+      "path": "products/batch-05/smp-028-portable-bluetooth-speaker.jpg",
+      "bytes": 305541,
+      "sha256": "2aa81a64f60ca857a859b927cbd3fe099d587f3bc132aed9825e4950676be5c8"
+    },
+    {
+      "path": "products/batch-05/smp-029-rechargeable-solar-lantern.jpg",
+      "bytes": 176002,
+      "sha256": "f033ade1b8464c3344865b9fbff87752e8e0d655471a4fd26390ebdc5514f0f5"
+    },
+    {
+      "path": "products/batch-05/smp-030-womens-beige-flat-sandals.jpg",
+      "bytes": 180675,
+      "sha256": "52ec67e9846528594040b13044da5effb5211a40e336d3cf637adf1d16ca29bb"
+    },
+    {
+      "path": "products/batch-06/smp-031-compact-laser-printer.jpg",
+      "bytes": 163144,
+      "sha256": "00fdbd0bc60435b688ae384a5a1d0ab7be5d545ca6b8c99d15d47f12f2d7a45b"
+    },
+    {
+      "path": "products/batch-06/smp-032-rugged-2tb-external-hard-drive.jpg",
+      "bytes": 307354,
+      "sha256": "b2d29b1d6a22f8e3d1b8bf1f5fa0d5b74b601b043e7a1b9aa29cb7c1704cb60b"
+    },
+    {
+      "path": "products/batch-06/smp-033-stainless-steel-electric-kettle.jpg",
+      "bytes": 187578,
+      "sha256": "7ae2f563e5257eb1f334fca690af0961641ed245b12aca26317566b5c263c28a"
+    },
+    {
+      "path": "products/batch-06/smp-034-10-inch-touchscreen-tablet.jpg",
+      "bytes": 167312,
+      "sha256": "77e2e2231a66dd196249335ef0f635c08515c969f25c1ed6b87031e068250dcf"
+    },
+    {
+      "path": "products/batch-06/smp-035-7-in-1-usb-c-hub.jpg",
+      "bytes": 183151,
+      "sha256": "966bfded945ef0bdb2cd8fac41ca6bfac8f9ffc75e1e47705b0c1c2679ab65de"
+    },
+    {
+      "path": "products/batch-06/smp-036-650va-backup-ups.jpg",
+      "bytes": 186362,
+      "sha256": "ef51930a348e939516201cf3612a2ebc049f5704662690c805d64c923d83f3b4"
+    },
+    {
+      "path": "products/batch-07/smp-037-30a-solar-charge-controller.jpg",
+      "bytes": 264803,
+      "sha256": "d8fd9ad1390134abe3e0b57f9ee0fe5681d66d865acc4cad02180e418b3b8689"
+    },
+    {
+      "path": "products/batch-07/smp-038-8-port-gigabit-network-switch.jpg",
+      "bytes": 162870,
+      "sha256": "2f1a46f9cd2af42fa2865ac2f167c2235f5c377c82d3d268f01c5932cdb98248"
+    },
+    {
+      "path": "products/batch-07/smp-039-digital-multimeter.jpg",
+      "bytes": 275549,
+      "sha256": "f400ebf867a27007734f71c8c836e282b265923b6c5a03e25629272855c55a6c"
+    },
+    {
+      "path": "products/batch-07/smp-040-4k-action-camera.jpg",
+      "bytes": 259442,
+      "sha256": "91ebcb8efd63655e96003549f10ec75c45307b9de0a25272ecb1faa20b19ea7c"
+    },
+    {
+      "path": "products/batch-07/smp-041-wired-gaming-headset.jpg",
+      "bytes": 206266,
+      "sha256": "87fd4ef9e7e6fe7c26e13818192ed323b46e00917ba6c3fc0e62f8bc00b530b4"
+    },
+    {
+      "path": "products/batch-07/smp-042-slim-10000mah-power-bank.jpg",
+      "bytes": 103200,
+      "sha256": "d0ebdf2e5afbaec51ba538c9e0fdcd49ee5e13cae952828ca9ac2c03027f8c12"
+    },
+    {
+      "path": "products/batch-08/smp-043-refurbished-14-inch-business-laptop.jpg",
+      "bytes": 195459,
+      "sha256": "db0d39e6d0418b601fd4901057f3fede4955f399027c3c284341c94213e7e022"
+    },
+    {
+      "path": "products/batch-08/smp-044-dual-port-usb-car-charger.jpg",
+      "bytes": 172644,
+      "sha256": "c3b18d56773556aad0cc3aea057112b4d7449e36b6d90252e56c6217fc0bedc0"
+    },
+    {
+      "path": "products/batch-08/smp-045-full-hd-usb-webcam.jpg",
+      "bytes": 174700,
+      "sha256": "03c219d255ecad7f2dbda9c89e35768a24c305f138f77e113286c4417cecb0b1"
+    },
+    {
+      "path": "products/batch-08/smp-046-step-through-electric-bicycle.jpg",
+      "bytes": 231099,
+      "sha256": "0331e617b17617f69fceae46b03a6b637cd1a024a7ca92adfda3dd97acbc33c8"
+    },
+    {
+      "path": "products/batch-08/smp-047-woven-storage-basket.jpg",
+      "bytes": 389391,
+      "sha256": "002a7a2262e6f210da60a2486e460e908731a83d83cf71ba60343efbbbeff377"
+    },
+    {
+      "path": "products/batch-08/smp-048-wireless-video-doorbell.jpg",
+      "bytes": 134123,
+      "sha256": "1b829f61276ce5e63113cb23f467c432ffde0abdcc77731e8ffd77186f649c50"
+    },
+    {
+      "path": "products/batch-09/smp-049-128gb-usb-flash-drive.jpg",
+      "bytes": 150484,
+      "sha256": "49eeea04ffaecaeaa581e64e8aeeacc0a4a183c526607a06487a69b436e4c096"
+    },
+    {
+      "path": "products/batch-09/smp-050-portable-mini-sewing-machine.jpg",
+      "bytes": 168471,
+      "sha256": "236dc605024cfa195f64ed80567613dbd49f4ddcccf72816216ba250b865e7e9"
+    },
+    {
+      "path": "products/batch-09/smp-051-led-ring-light-with-stand.jpg",
+      "bytes": 109146,
+      "sha256": "861ddfd7e88dd442be6b6d60348be103b7eefd7d3bed0c490b01c8725a9f861e"
+    },
+    {
+      "path": "products/batch-09/smp-052-1000w-solar-power-inverter.jpg",
+      "bytes": 354605,
+      "sha256": "57153fb991e6c5ec05c7fbbc85f41cd060eca74ed2bebeabc9f38b406b7f02d3"
+    },
+    {
+      "path": "products/batch-09/smp-053-portable-digital-fm-radio.jpg",
+      "bytes": 229391,
+      "sha256": "9ea3ac2b026fc0626c399de4952bcf06612164b59c90702224a06328fbd6f670"
+    },
+    {
+      "path": "products/batch-09/smp-054-all-in-one-desktop-computer.jpg",
+      "bytes": 190055,
+      "sha256": "01d0ad8f85e7ce12a86e72d2453d4ce5274453c9ac24d9eb9e32118ae6dd39bb"
+    },
+    {
+      "path": "products/batch-10/smp-055-refurbished-silver-smartphone.jpg",
+      "bytes": 258384,
+      "sha256": "db0c24c9e04e9341cf0f97031b7756d3b19afbe8e513f445fd35350b90df8670"
+    },
+    {
+      "path": "products/batch-10/smp-056-office-paper-shredder.jpg",
+      "bytes": 158025,
+      "sha256": "52bef545ee7bdef417219302ebedf48d7724c3bdc38a58022260e4d868852661"
+    },
+    {
+      "path": "products/batch-10/smp-057-home-cinema-soundbar.jpg",
+      "bytes": 149688,
+      "sha256": "d578f4b505b6deba83522638d9ca0e9c6693d8f26e1f3a38d1a66155079e23c3"
+    },
+    {
+      "path": "products/batch-10/smp-058-wifi-range-extender.jpg",
+      "bytes": 100926,
+      "sha256": "163b1e232810f9d6890e9606696e63820ebdc418ee424fe27032dc6426a7c00f"
+    },
+    {
+      "path": "products/batch-10/smp-059-solar-garden-pathway-light.jpg",
+      "bytes": 108799,
+      "sha256": "7fc1c63ef8fcf4ddf0dacc7debcd7b9ab169d8284fcb0d56b9c399a282bf45b2"
+    },
+    {
+      "path": "products/batch-10/smp-060-digital-alarm-clock.jpg",
+      "bytes": 236950,
+      "sha256": "43cee33b304804115a2bad13a7667fc093faf0d336db282fa73552a756106518"
+    },
+    {
+      "path": "products/batch-11/smp-061-mirrorless-digital-camera.jpg",
+      "bytes": 286633,
+      "sha256": "a035393b015988960b70d9204ff541a9d93d5cf07111e4eb841fab1dd61197f1"
+    },
+    {
+      "path": "products/batch-11/smp-062-indoor-pan-tilt-security-camera.jpg",
+      "bytes": 117502,
+      "sha256": "20cedf01c54afe84af6f1d546c8f6a5d815091bc846d890e40ff081e9dbb5021"
+    },
+    {
+      "path": "products/batch-11/smp-063-red-handheld-gaming-console.jpg",
+      "bytes": 321897,
+      "sha256": "69d8bb5ae2c9fd2e99fde13f01e48aeaf033d2e06ec45b2df0120f52d88f13a9"
+    },
+    {
+      "path": "products/batch-11/smp-064-high-speed-hdmi-cable.jpg",
+      "bytes": 251927,
+      "sha256": "ddbd842cbaf3e1f36bbf3db1e7cd989cadc651ad1e0d1142bdaccb2ac3da363a"
+    },
+    {
+      "path": "products/batch-11/smp-065-smart-wifi-led-bulb.jpg",
+      "bytes": 128525,
+      "sha256": "7a13eeea090cbf2b32fb61c706bc9b61db5574b3f7baea0808a0243e341f8e37"
+    },
+    {
+      "path": "products/batch-11/smp-066-electric-rice-cooker.jpg",
+      "bytes": 130764,
+      "sha256": "f2ee9532ac247c87740c91aad77851e633bb0cc0051931cd86e617d4fdd3f7ce"
+    },
+    {
+      "path": "products/batch-12/smp-067-laptop-cooling-pad.jpg",
+      "bytes": 355901,
+      "sha256": "18ae43b78797694489fd17b0c40958df4f129977f28768707d260d1026faf9b8"
+    },
+    {
+      "path": "products/batch-12/smp-068-compact-document-scanner.jpg",
+      "bytes": 138618,
+      "sha256": "2f227cdcd27c60cf3edc4d4a1ea63263e143c66175bad9f8da5471378c6792bc"
+    },
+    {
+      "path": "products/batch-12/smp-069-universal-travel-adapter.jpg",
+      "bytes": 174265,
+      "sha256": "880c6404526c7cf181e9f94018c78b07f0ead4168e6e97f0a0ace87d66e230db"
+    },
+    {
+      "path": "products/batch-12/smp-070-arcade-gaming-fight-stick.jpg",
+      "bytes": 168090,
+      "sha256": "2a161761037f812baafa75d50c2902260a3f2221a0f428cfbadc14d1e4187998"
+    },
+    {
+      "path": "products/batch-12/smp-071-solar-led-floodlight.jpg",
+      "bytes": 247460,
+      "sha256": "8d4324e8c006ceb29d537e66dd1bebc5acab15b1a17df5784096cc1eb1b0035d"
+    },
+    {
+      "path": "products/batch-12/smp-072-womens-black-midi-dress.jpg",
+      "bytes": 116908,
+      "sha256": "cabfcc64f6f12e157f44b181cb095c51626fc729005f90f9986eec97ac6b3c4c"
+    },
+    {
+      "path": "products/batch-13/smp-073-refurbished-desktop-tower-pc.jpg",
+      "bytes": 217827,
+      "sha256": "8fbd70092aef735097a52646e3b123ee175b6033b3fc9b17602338f3c772d5b4"
+    },
+    {
+      "path": "products/batch-13/smp-074-magnetic-wireless-charging-stand.jpg",
+      "bytes": 122722,
+      "sha256": "eecc22ea42dec2d57429540704939a98da226d098ba85f19bfb0b329e24a5c30"
+    },
+    {
+      "path": "products/batch-13/smp-075-external-usb-dvd-writer.jpg",
+      "bytes": 184494,
+      "sha256": "1dc0c351156853b3eb0246260fee0eb46bfe4b6d27c75e27bb641a57ec96beb0"
+    },
+    {
+      "path": "products/batch-13/smp-076-electric-self-balancing-hoverboard.jpg",
+      "bytes": 206831,
+      "sha256": "e13eec03881010fd423b1e60deee1919fb4da6bc8d0eb5dc3856619eb4772265"
+    },
+    {
+      "path": "products/batch-13/smp-077-rugged-solar-power-bank.jpg",
+      "bytes": 349643,
+      "sha256": "ad754ab041a8f133f5ec0f6be44e43ec2c3eb68d4df1abfb9d910d8a38460476"
+    },
+    {
+      "path": "products/batch-13/smp-078-256gb-microsd-memory-card.jpg",
+      "bytes": 289715,
+      "sha256": "babcf82efe02a07444edadf5bf8f938e1bc0cb92b642489c9755acd50c35a020"
+    },
+    {
+      "path": "products/batch-14/smp-079-laptop-backpack.jpg",
+      "bytes": 357279,
+      "sha256": "4d66d3491a2decb47e34fd4229966971b845bad4cc9c6fed894554cb67e0003d"
+    },
+    {
+      "path": "products/batch-14/smp-080-a4-office-laminator.jpg",
+      "bytes": 142297,
+      "sha256": "c2318eb0ebc5e18b97cb79aad880b238fd045f79f407625a7f7a33ffe58d5f7f"
+    },
+    {
+      "path": "products/batch-14/smp-081-20l-microwave-oven.jpg",
+      "bytes": 226411,
+      "sha256": "a967d755809865c616578f920c130eab98f4885906df4af5a9ba360ab5f2305d"
+    },
+    {
+      "path": "products/batch-14/smp-082-portable-mini-projector.jpg",
+      "bytes": 178123,
+      "sha256": "7d6430af7254492f7db4e216ab0be8d7bf293ad15b6183a350c13c06d2dea251"
+    },
+    {
+      "path": "products/batch-14/smp-083-rugged-4g-smartphone.jpg",
+      "bytes": 398416,
+      "sha256": "41c01ca390312213664fd2c8020d007c61a57f2864f9cfc9924edad9cf2d8193"
+    },
+    {
+      "path": "products/batch-14/smp-084-bluetooth-item-tracker.jpg",
+      "bytes": 136640,
+      "sha256": "974432b483a04a520629506c0b4461c0b2eafd23fbbb27e9791921e8e580c8cf"
+    },
+    {
+      "path": "products/batch-15/smp-085-usb-desktop-condenser-microphone.jpg",
+      "bytes": 217538,
+      "sha256": "b7b5aa8ffd1696244ac3e3d772659108e0b1febb4f1e6e69ad727e88ff763405"
+    },
+    {
+      "path": "products/batch-15/smp-086-thermal-label-printer.jpg",
+      "bytes": 196663,
+      "sha256": "3dc799df3b736e1ae59bed7851598171f9242f9f7a5b48b3d5c90c54cba23562"
+    },
+    {
+      "path": "products/batch-15/smp-087-digital-programmable-socket-timer.jpg",
+      "bytes": 168632,
+      "sha256": "a5dfcfe2152080fbd54e4176f56c5bd42df2287e2d4f3a7e409b09ffef9ced0f"
+    },
+    {
+      "path": "products/batch-15/smp-088-gaming-racing-wheel-and-pedals.jpg",
+      "bytes": 229056,
+      "sha256": "c6463ecc8abf287ed38e969a43e19460c15c0b33eec344435359f920d254c37a"
+    },
+    {
+      "path": "products/batch-15/smp-089-smart-wifi-plug.jpg",
+      "bytes": 142111,
+      "sha256": "c1f73c41dd7c4755cca1df50e8f994d64ea95fbe9b474bae72ce0913ac9c3082"
+    },
+    {
+      "path": "products/batch-15/smp-090-modern-decorative-table-lamp.jpg",
+      "bytes": 280412,
+      "sha256": "bcc82d243a455bbda6cbffb40029f055608c1d726cc501d3c82ee93e3777575e"
+    },
+    {
+      "path": "products/batch-16/smp-091-smart-temperature-humidity-sensor.jpg",
+      "bytes": 149353,
+      "sha256": "69ff923bafdbc237b8d3dc443d8836332cd1a9dc8e33706e42f4cac43d600a13"
+    },
+    {
+      "path": "products/batch-16/smp-092-usb-wifi-adapter-with-antenna.jpg",
+      "bytes": 131338,
+      "sha256": "f035851a7051910225cd5c06a6d73454902d90af05cb96fe0cfd244e76fccec4"
+    },
+    {
+      "path": "products/batch-16/smp-093-magnetic-wireless-power-bank.jpg",
+      "bytes": 162388,
+      "sha256": "b9db30a6ae64ef6400a13543e29bf6ac5cc2ad235d68b13294f58b12f3837d34"
+    },
+    {
+      "path": "products/batch-16/smp-094-4-channel-cctv-digital-video-recorder.jpg",
+      "bytes": 186397,
+      "sha256": "ff1aebaccaecb50ce4d9b198fe44a66c562f7184db8a6203160782dd64354155"
+    },
+    {
+      "path": "products/batch-16/smp-095-12v-100ah-solar-battery.jpg",
+      "bytes": 254367,
+      "sha256": "532820807f473de9d2e70cef5b42b9fd5234d3cad266d9cf8f3d190876d648f0"
+    },
+    {
+      "path": "products/batch-16/smp-096-4tb-desktop-external-hard-drive.jpg",
+      "bytes": 149061,
+      "sha256": "d65511f21e56057110dbdacf5b7d1b6fe8a283a6cac73d72e6d1b084405c66a6"
+    },
+    {
+      "path": "products/batch-17/smp-097-lavender-foldable-smartphone.jpg",
+      "bytes": 184752,
+      "sha256": "270765b59061b195e4b8ef355c517efb80e546dd0c57e43417a75dfab9c01d5c"
+    },
+    {
+      "path": "products/batch-17/smp-098-compact-8-inch-tablet.jpg",
+      "bytes": 166996,
+      "sha256": "53bd20875b17519f2e91734eb084d62899e1dd0f1abbe80f225f7b948f9480cf"
+    },
+    {
+      "path": "products/batch-17/smp-099-4k-smart-tv-streaming-box.jpg",
+      "bytes": 182019,
+      "sha256": "4616ace4a63f420b864d77435d1d60bab98044c089190c9b5625df041adae4c7"
+    },
+    {
+      "path": "shops/shp-01-jadyson-flip.png",
+      "bytes": 425928,
+      "sha256": "2e7918e2cc5c1044d1235371ae8565b2afbcd8dea01ca4b3e57edaed18c1e627"
+    },
+    {
+      "path": "shops/shp-02-nisia-shop.png",
+      "bytes": 434771,
+      "sha256": "d7064868ae714ee55c2fc20741129e0d87f7c63e39d306589d3cbda3bab05b35"
+    },
+    {
+      "path": "shops/shp-03-kings-way-neon.png",
+      "bytes": 484037,
+      "sha256": "fd2c2bc282291996425e5ac5e699a74bcbdda2dbf1a0699114784872809747a4"
+    },
+    {
+      "path": "shops/shp-04-nur-tech.png",
+      "bytes": 423148,
+      "sha256": "3af8fb89619c05b23ef2b7df3412eac5ce9e4295d5a64bdddb38e25e20d0cfb7"
+    }
+  ]
+}

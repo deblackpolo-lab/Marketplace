@@ -1,0 +1,23 @@
+/* Inter is self-hosted under the accompanying SIL Open Font License. */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/InterVariable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/InterVariable-Italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+body.samass-customer {
+    --customer-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--customer-font);
+    font-optical-sizing: auto;
+}
+.samass-customer :where(h1, h2, h3, h4, h5, h6, button, input, select, textarea, label):not(.fa, .fas, .far, .fab, [class*="fa-"], [class^="icon"], [class*=" icon"]) {
+    font-family: var(--customer-font);
+}
