@@ -1,10 +1,6 @@
-@extends('auth.stage16.layout')
-@section('title', __('authstage16.admin_account'))
-@section('content')
-    <p>{{ __('authstage16.welcome', ['name' => auth('admin')->user()->nom_user]) }}</p>
-    <p>{{ __('authstage16.admin_access_pending') }}</p>
-    <form action="{{ route('Deconnexion') }}" method="post" class="mt-20">
-        @csrf
-        <button type="submit" class="register-button mt-0">{{ __('authstage16.sign_out') }}</button>
-    </form>
-@endsection
+@php
+    $adminViews=['dashboard','overview','sellers','customers','products','orders','reviews','reports','categories','promotions','banners','content','transactions','payouts','commissions','invoices','settings','roles','audit','backup'];
+    $requestedAdminView=request()->query('view','dashboard');
+    $adminPage=is_string($requestedAdminView)&&in_array($requestedAdminView,$adminViews,true)?$requestedAdminView:'dashboard';
+@endphp
+@extends($adminPage==='dashboard'?'auth.stage16.admin.dashboard':'auth.stage16.admin.management')

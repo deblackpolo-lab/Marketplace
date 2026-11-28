@@ -1,0 +1,2 @@
+@php $items=$adDemo?($adData['summaries'][$panel['title']]??[]):[]; @endphp
+@if($items)<ul class="ad-summary">@foreach($items as $item)<li><span class="ad-summary-icon">@include('auth.stage16.storefront.icon',['name'=>$item['icon']??'document'])</span><div><strong>{{ isset($item['key'])?__('adminpages.'.$item['key']):($item['label']??'') }}</strong><small>{{ $item['note']??__('adminpages.sample') }}</small></div><b>{{ $item['value']??'' }}</b></li>@endforeach</ul>@else<div class="ds-empty ds-empty-small"><p>{{ __('adminpages.no_feed') }}</p></div>@endif

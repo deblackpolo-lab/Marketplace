@@ -1,0 +1,1415 @@
+{
+  "sellers": {
+    "reference": "sellers-shops.png",
+    "metrics": [
+      {
+        "key": "m_total_sellers",
+        "icon": "shop",
+        "kind": "count"
+      },
+      {
+        "key": "m_active_shops",
+        "icon": "shop",
+        "kind": "count"
+      },
+      {
+        "key": "m_verified_sellers",
+        "icon": "shield",
+        "kind": "count"
+      },
+      {
+        "key": "m_suspended_sellers",
+        "icon": "user",
+        "kind": "count"
+      }
+    ],
+    "top": [
+      {
+        "type": "chart",
+        "title": "new_sellers"
+      },
+      {
+        "type": "donut",
+        "title": "shop_status"
+      },
+      {
+        "type": "summary",
+        "title": "verification_overview"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "seller_directory",
+        "key": "sellers",
+        "columns": [
+          "owner",
+          "shop",
+          "category",
+          "joined",
+          "sales",
+          "orders",
+          "verification",
+          "status"
+        ],
+        "pageSize": 5
+      },
+      {
+        "type": "table",
+        "title": "applications",
+        "key": "applications",
+        "columns": [
+          "reference",
+          "owner",
+          "shop",
+          "date",
+          "status"
+        ]
+      }
+    ]
+  },
+  "customers": {
+    "reference": "customers.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_total_customers",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_new_month",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_active_buyers",
+        "icon": "cart",
+        "kind": "count"
+      },
+      {
+        "key": "m_flagged_accounts",
+        "icon": "bell",
+        "kind": "count"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "customer_directory",
+        "key": "customers",
+        "columns": [
+          "customer",
+          "email",
+          "city",
+          "orders",
+          "amount",
+          "date",
+          "status"
+        ],
+        "pageSize": 12
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "customer_insights"
+      },
+      {
+        "type": "chart",
+        "title": "customer_growth"
+      },
+      {
+        "type": "summary",
+        "title": "recent_registrations"
+      },
+      {
+        "type": "summary",
+        "title": "support_flags"
+      },
+      {
+        "type": "detail",
+        "title": "customer_profile",
+        "key": "customers"
+      }
+    ]
+  },
+  "products": {
+    "reference": "products-categories.png",
+    "metrics": [
+      {
+        "key": "m_total_products",
+        "icon": "box",
+        "kind": "count"
+      },
+      {
+        "key": "m_published",
+        "icon": "check",
+        "kind": "count"
+      },
+      {
+        "key": "m_pending_review",
+        "icon": "document",
+        "kind": "count"
+      },
+      {
+        "key": "m_hidden",
+        "icon": "eye",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "products",
+      "pending_products",
+      "categories",
+      "inventory_alerts"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "product_directory",
+        "key": "products",
+        "columns": [
+          "product",
+          "seller",
+          "category",
+          "sku",
+          "price",
+          "stock",
+          "visibility",
+          "status"
+        ],
+        "pageSize": 10
+      }
+    ],
+    "bottom": [
+      {
+        "type": "table",
+        "title": "category_performance",
+        "key": "categories",
+        "columns": [
+          "category",
+          "revenue",
+          "share"
+        ],
+        "compact": true
+      },
+      {
+        "type": "table",
+        "title": "top_categories",
+        "key": "categories",
+        "columns": [
+          "category",
+          "count",
+          "growth"
+        ],
+        "compact": true
+      },
+      {
+        "type": "summary",
+        "title": "inventory_alerts",
+        "id": "inventory_alerts"
+      },
+      {
+        "type": "summary",
+        "title": "review_queue",
+        "id": "pending_products"
+      }
+    ]
+  },
+  "categories": {
+    "reference": "products-categories.png",
+    "metrics": [
+      {
+        "key": "m_total_categories",
+        "icon": "grid",
+        "kind": "count"
+      },
+      {
+        "key": "m_active_categories",
+        "icon": "check",
+        "kind": "count"
+      },
+      {
+        "key": "m_subcategories",
+        "icon": "grid",
+        "kind": "count"
+      },
+      {
+        "key": "m_uncategorized",
+        "icon": "box",
+        "kind": "count"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "category_directory",
+        "key": "categories",
+        "columns": [
+          "category",
+          "count",
+          "revenue",
+          "share",
+          "status"
+        ]
+      }
+    ],
+    "bottom": [
+      {
+        "type": "donut",
+        "title": "category_performance"
+      },
+      {
+        "type": "summary",
+        "title": "inventory_alerts"
+      },
+      {
+        "type": "summary",
+        "title": "quick_actions"
+      }
+    ]
+  },
+  "orders": {
+    "reference": "orders.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_total_orders",
+        "icon": "cart",
+        "kind": "count"
+      },
+      {
+        "key": "m_pending_fulfilment",
+        "icon": "box",
+        "kind": "count"
+      },
+      {
+        "key": "m_in_transit",
+        "icon": "truck",
+        "kind": "count"
+      },
+      {
+        "key": "m_completed",
+        "icon": "check",
+        "kind": "count"
+      }
+    ],
+    "top": [
+      {
+        "type": "chart",
+        "title": "order_trend"
+      },
+      {
+        "type": "donut",
+        "title": "order_distribution"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "order_directory",
+        "key": "orders",
+        "columns": [
+          "reference",
+          "customer",
+          "seller",
+          "count",
+          "amount",
+          "method",
+          "status",
+          "date"
+        ],
+        "pageSize": 10
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "fulfilment"
+      },
+      {
+        "type": "summary",
+        "title": "delayed"
+      },
+      {
+        "type": "summary",
+        "title": "refund_requests"
+      },
+      {
+        "type": "table",
+        "title": "courier",
+        "key": "courier",
+        "columns": [
+          "name",
+          "orders",
+          "share"
+        ],
+        "compact": true
+      }
+    ]
+  },
+  "reviews": {
+    "reference": "reviews-ratings.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_average_rating",
+        "icon": "star",
+        "kind": "rating"
+      },
+      {
+        "key": "m_total_reviews",
+        "icon": "star",
+        "kind": "count"
+      },
+      {
+        "key": "m_reported_reviews",
+        "icon": "bell",
+        "kind": "count"
+      },
+      {
+        "key": "m_pending_moderation",
+        "icon": "document",
+        "kind": "count"
+      }
+    ],
+    "top": [
+      {
+        "type": "ratings",
+        "title": "ratings_distribution"
+      },
+      {
+        "type": "chart",
+        "title": "rating_trend"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "review_directory",
+        "key": "reviews",
+        "columns": [
+          "product",
+          "customer",
+          "rating",
+          "review",
+          "date",
+          "reason",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "sentiment"
+      },
+      {
+        "type": "summary",
+        "title": "top_rated"
+      },
+      {
+        "type": "chart",
+        "title": "review_trends"
+      }
+    ]
+  },
+  "promotions": {
+    "reference": "promotions-content.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_active_campaigns",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_coupon_redemptions",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_scheduled_banners",
+        "icon": "camera",
+        "kind": "count"
+      },
+      {
+        "key": "m_homepage_slots",
+        "icon": "grid",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "promotions",
+      "banners",
+      "content_blocks"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "campaigns",
+        "key": "campaigns",
+        "columns": [
+          "name",
+          "type",
+          "discount",
+          "start",
+          "end",
+          "usage",
+          "status"
+        ],
+        "pageSize": 5
+      },
+      {
+        "type": "table",
+        "title": "coupons",
+        "key": "coupons",
+        "columns": [
+          "reference",
+          "discount",
+          "usage",
+          "end",
+          "status"
+        ],
+        "pageSize": 5
+      },
+      {
+        "type": "gallery",
+        "title": "banner_gallery"
+      },
+      {
+        "type": "gallery",
+        "title": "content_slots"
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "campaign_performance"
+      },
+      {
+        "type": "table",
+        "title": "upcoming",
+        "key": "schedule",
+        "columns": [
+          "name",
+          "schedule",
+          "status"
+        ],
+        "compact": true
+      }
+    ]
+  },
+  "banners": {
+    "reference": "promotions-content.png",
+    "metrics": [
+      {
+        "key": "m_active_campaigns",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_coupon_redemptions",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_scheduled_banners",
+        "icon": "camera",
+        "kind": "count"
+      },
+      {
+        "key": "m_homepage_slots",
+        "icon": "grid",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "promotions",
+      "banners",
+      "content_blocks"
+    ],
+    "main": [
+      {
+        "type": "gallery",
+        "title": "banner_gallery"
+      },
+      {
+        "type": "table",
+        "title": "banner_gallery",
+        "key": "banners",
+        "columns": [
+          "name",
+          "position",
+          "start",
+          "end",
+          "status"
+        ]
+      }
+    ],
+    "bottom": [
+      {
+        "type": "form",
+        "title": "banner_settings",
+        "fields": [
+          "title",
+          "position",
+          "start",
+          "end"
+        ],
+        "note": "not_connected"
+      },
+      {
+        "type": "summary",
+        "title": "upcoming"
+      }
+    ]
+  },
+  "content": {
+    "reference": "promotions-content.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_active_campaigns",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_coupon_redemptions",
+        "icon": "tag",
+        "kind": "count"
+      },
+      {
+        "key": "m_scheduled_banners",
+        "icon": "camera",
+        "kind": "count"
+      },
+      {
+        "key": "m_homepage_slots",
+        "icon": "grid",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "promotions",
+      "banners",
+      "content_blocks"
+    ],
+    "main": [
+      {
+        "type": "gallery",
+        "title": "content_slots",
+        "id": "content_slots"
+      },
+      {
+        "type": "table",
+        "title": "content_directory",
+        "key": "content",
+        "columns": [
+          "title",
+          "type",
+          "position",
+          "date",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "form",
+        "title": "editor",
+        "fields": [
+          "title",
+          "description",
+          "position",
+          "schedule"
+        ],
+        "note": "not_connected"
+      },
+      {
+        "type": "summary",
+        "title": "upcoming"
+      }
+    ]
+  },
+  "transactions": {
+    "reference": "transactions-payouts.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_gross_volume",
+        "icon": "credit-card",
+        "kind": "money"
+      },
+      {
+        "key": "m_successful_payments",
+        "icon": "check",
+        "kind": "count"
+      },
+      {
+        "key": "m_pending_payouts",
+        "icon": "credit-card",
+        "kind": "money"
+      },
+      {
+        "key": "m_refund_amount",
+        "icon": "credit-card",
+        "kind": "money"
+      }
+    ],
+    "tabs": [
+      "transactions",
+      "payouts",
+      "commissions",
+      "invoices"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "transactions_list",
+        "key": "transactions",
+        "columns": [
+          "reference",
+          "customer",
+          "seller",
+          "method",
+          "amount",
+          "fees",
+          "status",
+          "date"
+        ]
+      }
+    ],
+    "bottom": [
+      {
+        "type": "table",
+        "title": "payout_requests",
+        "key": "payouts",
+        "columns": [
+          "seller",
+          "amount",
+          "method",
+          "date",
+          "status"
+        ],
+        "compact": true
+      },
+      {
+        "type": "donut",
+        "title": "payment_methods"
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "payment_breakdown"
+      },
+      {
+        "type": "summary",
+        "title": "failed_transactions"
+      },
+      {
+        "type": "table",
+        "title": "settlements",
+        "key": "settlements",
+        "columns": [
+          "reference",
+          "amount",
+          "date",
+          "status"
+        ],
+        "compact": true
+      }
+    ]
+  },
+  "payouts": {
+    "reference": "transactions-payouts.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_available_balance",
+        "icon": "credit-card",
+        "kind": "money"
+      },
+      {
+        "key": "m_pending_requests",
+        "icon": "document",
+        "kind": "count"
+      },
+      {
+        "key": "m_paid_total",
+        "icon": "check",
+        "kind": "money"
+      },
+      {
+        "key": "m_failed_requests",
+        "icon": "bell",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "transactions",
+      "payouts",
+      "commissions",
+      "invoices"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "payout_requests",
+        "key": "payouts",
+        "columns": [
+          "reference",
+          "seller",
+          "amount",
+          "method",
+          "date",
+          "status"
+        ]
+      },
+      {
+        "type": "table",
+        "title": "payout_history",
+        "key": "payout_history",
+        "columns": [
+          "reference",
+          "seller",
+          "amount",
+          "fees",
+          "net",
+          "date",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "payout_method"
+      },
+      {
+        "type": "form",
+        "title": "payout_policy",
+        "fields": [
+          "method",
+          "schedule",
+          "fees"
+        ],
+        "note": "policy_notice"
+      },
+      {
+        "type": "summary",
+        "title": "failed_transactions"
+      }
+    ]
+  },
+  "commissions": {
+    "reference": "commissions-invoices.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_commission_earned",
+        "icon": "chart",
+        "kind": "money"
+      },
+      {
+        "key": "m_average_rate",
+        "icon": "tag",
+        "kind": "percent"
+      },
+      {
+        "key": "m_open_invoices",
+        "icon": "document",
+        "kind": "count"
+      },
+      {
+        "key": "m_paid_invoices",
+        "icon": "check",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "commissions",
+      "invoices",
+      "transactions",
+      "payouts"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "commission_rules",
+        "key": "rules",
+        "columns": [
+          "category",
+          "rate",
+          "override",
+          "date",
+          "status"
+        ]
+      },
+      {
+        "type": "table",
+        "title": "invoice_list",
+        "key": "invoices",
+        "columns": [
+          "reference",
+          "seller",
+          "period",
+          "amount",
+          "fees",
+          "due",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "fee_breakdown"
+      },
+      {
+        "type": "summary",
+        "title": "overdue_invoices"
+      },
+      {
+        "type": "summary",
+        "title": "billing_events"
+      }
+    ]
+  },
+  "invoices": {
+    "reference": "commissions-invoices.png",
+    "layout": "split",
+    "metricsFull": true,
+    "metrics": [
+      {
+        "key": "m_commission_earned",
+        "icon": "chart",
+        "kind": "money"
+      },
+      {
+        "key": "m_average_rate",
+        "icon": "tag",
+        "kind": "percent"
+      },
+      {
+        "key": "m_open_invoices",
+        "icon": "document",
+        "kind": "count"
+      },
+      {
+        "key": "m_paid_invoices",
+        "icon": "check",
+        "kind": "count"
+      }
+    ],
+    "tabs": [
+      "commissions",
+      "invoices",
+      "transactions",
+      "payouts"
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "invoice_list",
+        "key": "invoices",
+        "columns": [
+          "reference",
+          "seller",
+          "period",
+          "amount",
+          "fees",
+          "due",
+          "status"
+        ]
+      },
+      {
+        "type": "table",
+        "title": "seller_fees",
+        "key": "fees",
+        "columns": [
+          "reference",
+          "seller",
+          "type",
+          "amount",
+          "date",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "donut",
+        "title": "fee_breakdown"
+      },
+      {
+        "type": "summary",
+        "title": "billing_summary"
+      },
+      {
+        "type": "summary",
+        "title": "overdue_invoices"
+      }
+    ]
+  },
+  "overview": {
+    "reference": "reports-analytics.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_revenue",
+        "icon": "chart",
+        "kind": "money"
+      },
+      {
+        "key": "m_total_orders",
+        "icon": "bag",
+        "kind": "count"
+      },
+      {
+        "key": "m_customers",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_conversion",
+        "icon": "chart",
+        "kind": "percent"
+      }
+    ],
+    "top": [
+      {
+        "type": "chart",
+        "title": "revenue_trend"
+      },
+      {
+        "type": "donut",
+        "title": "channels"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "shop_comparison",
+        "key": "shops",
+        "columns": [
+          "shop",
+          "revenue",
+          "orders",
+          "growth"
+        ]
+      },
+      {
+        "type": "table",
+        "title": "category_performance",
+        "key": "categories",
+        "columns": [
+          "category",
+          "revenue",
+          "share"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "platform_overview"
+      },
+      {
+        "type": "summary",
+        "title": "insights"
+      },
+      {
+        "type": "summary",
+        "title": "anomalies"
+      }
+    ]
+  },
+  "reports": {
+    "reference": "reports-analytics.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_revenue",
+        "icon": "chart",
+        "kind": "money"
+      },
+      {
+        "key": "m_total_orders",
+        "icon": "bag",
+        "kind": "count"
+      },
+      {
+        "key": "m_customers",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_conversion",
+        "icon": "chart",
+        "kind": "percent"
+      }
+    ],
+    "top": [
+      {
+        "type": "chart",
+        "title": "revenue_trend"
+      },
+      {
+        "type": "donut",
+        "title": "channels"
+      }
+    ],
+    "main": [],
+    "bottom": [
+      {
+        "type": "chart",
+        "title": "customer_growth"
+      },
+      {
+        "type": "table",
+        "title": "category_performance",
+        "key": "categories",
+        "columns": [
+          "category",
+          "revenue",
+          "share"
+        ],
+        "compact": true
+      },
+      {
+        "type": "table",
+        "title": "regions",
+        "key": "regions",
+        "columns": [
+          "name",
+          "revenue",
+          "share"
+        ],
+        "compact": true
+      },
+      {
+        "type": "table",
+        "title": "shop_comparison",
+        "key": "shops",
+        "columns": [
+          "shop",
+          "revenue",
+          "orders",
+          "growth"
+        ],
+        "compact": true
+      },
+      {
+        "type": "table",
+        "title": "report_history",
+        "key": "reports",
+        "columns": [
+          "name",
+          "type",
+          "date",
+          "period",
+          "size"
+        ],
+        "compact": true
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "insights"
+      },
+      {
+        "type": "summary",
+        "title": "export_shortcuts"
+      },
+      {
+        "type": "summary",
+        "title": "anomalies"
+      }
+    ],
+    "filters": {
+      "type": "form",
+      "title": "advanced_filters",
+      "fields": [
+        "period",
+        "type",
+        "channel",
+        "category",
+        "region"
+      ],
+      "note": "learn",
+      "compact": true
+    }
+  },
+  "settings": {
+    "reference": "settings-security.png",
+    "metrics": [
+      {
+        "key": "m_platform_mode",
+        "icon": "settings",
+        "kind": "text"
+      },
+      {
+        "key": "m_security_status",
+        "icon": "shield",
+        "kind": "text"
+      },
+      {
+        "key": "m_active_admins",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_backup_health",
+        "icon": "drive",
+        "kind": "text"
+      }
+    ],
+    "columns": [
+      [
+        {
+          "type": "form",
+          "title": "general_settings",
+          "mode": "general",
+          "fields": [
+            "name",
+            "url",
+            "email",
+            "phone",
+            "description",
+            "currency",
+            "language",
+            "timezone"
+          ],
+          "note": "native_notice"
+        }
+      ],
+      [
+        {
+          "type": "form",
+          "title": "security_controls",
+          "mode": "security",
+          "fields": [],
+          "note": "security_truth"
+        },
+        {
+          "type": "form",
+          "title": "integrations",
+          "mode": "integrations",
+          "fields": [],
+          "note": "integration_truth"
+        },
+        {
+          "type": "form",
+          "title": "backup_audit",
+          "mode": "backup",
+          "fields": [],
+          "note": "backup_truth"
+        }
+      ],
+      [
+        {
+          "type": "summary",
+          "title": "roles_snapshot"
+        },
+        {
+          "type": "table",
+          "title": "security_events",
+          "key": "events",
+          "columns": [
+            "event",
+            "actor",
+            "date"
+          ],
+          "compact": true
+        }
+      ]
+    ]
+  },
+  "roles": {
+    "reference": "settings-security.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_platform_mode",
+        "icon": "settings",
+        "kind": "text"
+      },
+      {
+        "key": "m_security_status",
+        "icon": "shield",
+        "kind": "text"
+      },
+      {
+        "key": "m_active_admins",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_backup_health",
+        "icon": "drive",
+        "kind": "text"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "users_directory",
+        "key": "users",
+        "columns": [
+          "name",
+          "email",
+          "role",
+          "last_seen",
+          "status"
+        ],
+        "id": "users_directory"
+      },
+      {
+        "type": "permissions",
+        "title": "permission_matrix",
+        "id": "permission_matrix"
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "roles_snapshot"
+      },
+      {
+        "type": "form",
+        "title": "security_controls",
+        "mode": "security",
+        "fields": [],
+        "note": "permission_truth"
+      }
+    ]
+  },
+  "audit": {
+    "reference": "settings-security.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_total_events",
+        "icon": "document",
+        "kind": "count"
+      },
+      {
+        "key": "m_flagged_events",
+        "icon": "bell",
+        "kind": "count"
+      },
+      {
+        "key": "m_active_admins",
+        "icon": "user",
+        "kind": "count"
+      },
+      {
+        "key": "m_security_status",
+        "icon": "shield",
+        "kind": "text"
+      }
+    ],
+    "main": [
+      {
+        "type": "table",
+        "title": "audit_history",
+        "key": "audit",
+        "columns": [
+          "reference",
+          "date",
+          "actor",
+          "event",
+          "resource",
+          "result",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "summary",
+        "title": "security_events"
+      },
+      {
+        "type": "form",
+        "title": "retention",
+        "fields": [
+          "period",
+          "type"
+        ],
+        "note": "security_truth"
+      }
+    ]
+  },
+  "backup": {
+    "reference": "settings-security.png",
+    "layout": "split",
+    "metrics": [
+      {
+        "key": "m_last_backup",
+        "icon": "drive",
+        "kind": "text"
+      },
+      {
+        "key": "m_backup_health",
+        "icon": "shield",
+        "kind": "text"
+      },
+      {
+        "key": "m_retention_days",
+        "icon": "calendar",
+        "kind": "text"
+      },
+      {
+        "key": "m_platform_mode",
+        "icon": "settings",
+        "kind": "text"
+      }
+    ],
+    "main": [
+      {
+        "type": "form",
+        "title": "maintenance",
+        "mode": "backup",
+        "fields": [],
+        "note": "backup_truth"
+      },
+      {
+        "type": "table",
+        "title": "backup_history",
+        "key": "backups",
+        "columns": [
+          "reference",
+          "type",
+          "date",
+          "notes",
+          "status"
+        ]
+      }
+    ],
+    "aside": [
+      {
+        "type": "form",
+        "title": "retention",
+        "fields": [
+          "period",
+          "schedule"
+        ],
+        "note": "awaits_approval"
+      },
+      {
+        "type": "summary",
+        "title": "security_events"
+      }
+    ]
+  }
+}

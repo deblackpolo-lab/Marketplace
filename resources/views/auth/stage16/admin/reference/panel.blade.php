@@ -1,0 +1,5 @@
+@php $campaignPanel=$adminPage==='promotions'&&$panel['type']==='table'&&in_array($panel['key']??'', ['campaigns','coupons'],true); @endphp
+<section class="ds-card ad-card ad-panel-{{ $panel['type'] }} {{ ($panel['type']==='form'&&($panel['compact']??false))?'ad-filter-panel':'' }}" @if($campaignPanel) role="tabpanel" id="ad-campaign-panel-{{ $panel['key'] }}" aria-labelledby="ad-campaign-tab-{{ $panel['key'] }}" @if($panel['key']==='coupons') hidden @endif @elseif(isset($panel['id'])) id="{{ $panel['id'] }}" @endif>
+<div class="ds-card-heading"><h2>{{ __('adminpages.'.$panel['title']) }}</h2>@if($panel['type']==='table')<button type="button" class="ds-button" disabled title="{{ __('adminpages.disabled') }}">@include('auth.stage16.storefront.icon',['name'=>'document']) {{ __('adminpages.export') }}</button>@endif</div>
+@if(in_array($panel['type'],['table','chart','donut','summary','ratings','detail','gallery','form','permissions'],true))@include('auth.stage16.admin.reference.'.$panel['type'])@endif
+</section>

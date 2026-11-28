@@ -1,0 +1,5 @@
+@if(!empty($spec['tabs']))
+<nav class="ad-section-tabs" aria-label="{{ __('adminpages.page_'.$adminPage) }}">
+@if($adminPage==='promotions')<div class="ad-campaign-tabs" role="tablist" aria-label="{{ __('adminpages.campaigns') }}">@foreach(['campaigns'=>'promotions_tab','coupons'=>'coupons'] as $target=>$label)<button type="button" role="tab" data-ad-campaign-tab aria-selected="{{ $loop->first?'true':'false' }}" tabindex="{{ $loop->first?'0':'-1' }}" id="ad-campaign-tab-{{ $target }}" aria-controls="ad-campaign-panel-{{ $target }}" @disabled(!$adDemo)>{{ __('adminpages.'.$label) }}</button>@endforeach</div>@endif
+@foreach($spec['tabs'] as $tab)@continue($adminPage==='promotions'&&$tab==='promotions')<a href="{{ route('auth.admin-status',['view'=>in_array($tab,['pending_products','inventory_alerts'],true)?'products':($tab==='content_blocks'?'content':$tab)]) }}{{ in_array($tab,['pending_products','inventory_alerts'],true)?'#'.$tab:'' }}" @if($tab===$adminPage) aria-current="page" @endif>{{ __('adminpages.'.(in_array($tab,['pending_products','inventory_alerts','content_blocks'],true)?$tab:'page_'.$tab)) }}</a>@endforeach
+</nav>@endif
