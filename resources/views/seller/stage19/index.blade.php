@@ -2,10 +2,11 @@
     $sellerPages=['dashboard','products','orders','sales','promotions','reviews','store','reports','payouts','settings'];
     $sellerPage=in_array(request()->query('view'),$sellerPages,true)?request()->query('view'):'products';
     $dashboardMode=$sellerPage==='dashboard';
+    $productManagementPage=($draftsAvailable??false)&&$sellerPage==='products';
 @endphp
 @extends('seller.stage19.layout')
 @section('dashboard-title',__('sellerpages.'.$sellerPage))
-@section('dashboard-intro',__(in_array($sellerPage,['sales','promotions','reviews','store','reports','payouts','settings'],true)?'sellerreference.intro_'.$sellerPage:'sellerpages.intro'))
+@section('dashboard-intro',__(($productManagementPage??false)?'draftproducts.management_intro':(in_array($sellerPage,['sales','promotions','reviews','store','reports','payouts','settings'],true)?'sellerreference.intro_'.$sellerPage:'sellerpages.intro')))
 @section('dashboard-content')
 @if($sellerPage==='dashboard')
 @include('seller.stage19.partials.overview')
