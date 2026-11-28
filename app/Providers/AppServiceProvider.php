@@ -57,7 +57,8 @@ class AppServiceProvider extends ServiceProvider
         View::composer('*', function ($view) use (&$sharedInformation) {
             // Authentication/onboarding forms share a static layout without storefront queries.
             if (str_starts_with($view->name(), 'auth.stage16.')
-                || str_starts_with($view->name(), 'seller.stage18.')) {
+                || str_starts_with($view->name(), 'seller.stage18.')
+                || str_starts_with($view->name(), 'seller.stage19.')) {
                 return;
             }
 

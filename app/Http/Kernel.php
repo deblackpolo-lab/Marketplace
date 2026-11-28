@@ -21,6 +21,10 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
             \App\Http\Middleware\EnforceMarketplaceRouteBoundary::class,
         );
+        $this->addToMiddlewarePriorityBefore(
+            \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            \App\Http\Middleware\EnsureSellerProductsAvailable::class,
+        );
     }
 
     /**
@@ -76,6 +80,7 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'auth.foundation' => \App\Http\Middleware\EnsureAuthenticationFoundationAvailable::class,
         'seller.onboarding' => \App\Http\Middleware\EnsureSellerOnboardingAvailable::class,
+        'seller.products' => \App\Http\Middleware\EnsureSellerProductsAvailable::class,
         'auth.headers' => \App\Http\Middleware\AuthenticationResponseHeaders::class,
         'auth.session' => \Illuminate\Session\Middleware\AuthenticateSession::class,
         'client.active' => \App\Http\Middleware\EnsureClientAccountActive::class,

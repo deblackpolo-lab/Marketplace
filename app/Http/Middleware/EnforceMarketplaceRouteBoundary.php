@@ -32,6 +32,7 @@ final class EnforceMarketplaceRouteBoundary
         'App\\Http\\Controllers\\Auth\\EmailVerificationController@send' => ['POST'],
         'App\\Http\\Controllers\\Auth\\EmailVerificationController@verify' => ['GET', 'HEAD'],
         'App\\Http\\Controllers\\Auth\\ClientRecordController@profile' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Auth\\ClientRecordController@page' => ['GET', 'HEAD'],
         'App\\Http\\Controllers\\Auth\\ClientRecordController@orders' => ['GET', 'HEAD'],
         'App\\Http\\Controllers\\Auth\\ClientRecordController@order' => ['GET', 'HEAD'],
     ];
@@ -47,12 +48,31 @@ final class EnforceMarketplaceRouteBoundary
         'App\\Http\\Controllers\\Admin\\SellerReviewController@suspend' => ['POST'],
     ];
 
+    public const PRODUCT_ACTIONS = [
+        'App\\Http\\Controllers\\Seller\\ProductController@index' => ['GET', 'HEAD'],
+        'App\\Http\\Controllers\\Seller\\ProductController@show' => ['GET', 'HEAD'],
+    ];
+
+    private const PRODUCT_READ_AUTH_ACTIONS = [
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@create',
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@store',
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@destroy',
+        'App\\Http\\Controllers\\Auth\\ClientSessionController@account',
+    ];
+
     public function handle(Request $request, Closure $next): mixed
     {
         abort_if(app()->bound('middleware.disable') && app('middleware.disable') === true,
             403, __('authstage16.unavailable'));
         $action = $request->route()?->getActionName();
-        $methods = DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action] ?? self::AUTH_ACTIONS[$action] ?? self::SELLER_ACTIONS[$action] ?? [];
+        if (config('seller_products.development_read_only', false) === true) {
+            // RouteMatched invokes this before authentication, model binding or queries.
+            // Verification GET and every onboarding/reviewer action are excluded too.
+            abort_unless(isset(DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action])
+                || isset(self::PRODUCT_ACTIONS[$action]) || in_array($action, self::PRODUCT_READ_AUTH_ACTIONS, true),
+                403, __('authstage16.unavailable'));
+        }
+        $methods = DenyLegacyBusinessAccess::PUBLIC_ACTIONS[$action] ?? self::AUTH_ACTIONS[$action] ?? self::SELLER_ACTIONS[$action] ?? self::PRODUCT_ACTIONS[$action] ?? [];
         abort_unless(in_array($request->method(), $methods, true), 403, __('authstage16.unavailable'));
 
         // Resolve aliases/groups AND exclusions, exactly as the native router will.
@@ -67,9 +87,12 @@ final class EnforceMarketplaceRouteBoundary
             if (!str_ends_with($action, '@create')) {
                 $required[] = EnsureAuthenticationFoundationAvailable::class;
             }
-            if (isset(self::SELLER_ACTIONS[$action])) {
+            if (isset(self::SELLER_ACTIONS[$action]) || isset(self::PRODUCT_ACTIONS[$action])) {
                 array_push($required, EnsureAuthenticationFoundationAvailable::class, EnsureSellerOnboardingAvailable::class,
                     \Illuminate\Session\Middleware\AuthenticateSession::class);
+                if (isset(self::PRODUCT_ACTIONS[$action])) {
+                    $required[] = EnsureSellerProductsAvailable::class;
+                }
                 if (str_starts_with($action, 'App\\Http\\Controllers\\Admin\\SellerReviewController@')) {
                     array_push($required, Authenticate::class.':admin', EnsureAdministratorActive::class,
                         \Illuminate\Auth\Middleware\Authorize::class.':review-seller-applications',

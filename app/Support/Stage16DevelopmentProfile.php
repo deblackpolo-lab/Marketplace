@@ -45,6 +45,9 @@ final class Stage16DevelopmentProfile
     private readonly bool $sellerIntegration;
     private readonly bool $sellerActivationEnabled;
     private readonly array $sellerReviewerIds;
+    private readonly ?string $productPhase;
+    private readonly array $productProof;
+    private readonly array $productBinding;
     private ?Application $application = null;
     private array $environment = [];
     public int $connectionsVerified = 0;
@@ -55,7 +58,8 @@ final class Stage16DevelopmentProfile
         $sellerActivation = array_key_exists('seller_activation_enabled', $settings) ? $settings['seller_activation_enabled'] : false;
         $sellerReviewers = array_key_exists('seller_reviewer_ids', $settings) ? $settings['seller_reviewer_ids'] : [];
         if (array_diff(array_keys($settings), ['runtime_directory', 'password', 'application_key', 'purpose', 'database_access', 'global_sql_mode',
-                'seller_integration', 'seller_activation_enabled', 'seller_reviewer_ids']) !== []
+                'seller_integration', 'seller_activation_enabled', 'seller_reviewer_ids',
+                'product_phase', 'product_proof', 'product_binding']) !== []
             || !is_string($settings['runtime_directory'] ?? null) || !is_string($settings['password'] ?? null)
             || strlen($settings['password']) < 32 || strlen($settings['password']) > 256
             || !is_string($settings['application_key'] ?? null)
@@ -96,6 +100,18 @@ final class Stage16DevelopmentProfile
         $this->sellerIntegration = $sellerIntegration;
         $this->sellerActivationEnabled = $sellerActivation;
         $this->sellerReviewerIds = $reviewerIds;
+        $phase = $settings['product_phase'] ?? null;
+        if (($phase !== null && !in_array($phase, ['pre19_setup', 'post21_read'], true))
+            || !is_array($settings['product_proof'] ?? []) || !is_array($settings['product_binding'] ?? [])
+            || ($phase === null && (array_key_exists('product_proof', $settings) || array_key_exists('product_binding', $settings)))
+            || ($phase !== null && (!$sellerIntegration || $reviewerIds !== []
+                || ($phase === 'pre19_setup' ? ($this->purpose !== 'setup' || $sellerActivation)
+                    : ($this->purpose !== 'runtime' || !$sellerActivation))))) {
+            throw new LogicException('Exact product setup or read purpose required.');
+        }
+        $this->productPhase = $phase;
+        $this->productProof = $settings['product_proof'] ?? [];
+        $this->productBinding = $settings['product_binding'] ?? [];
         $globalMode = $settings['global_sql_mode'] ?? 'NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION';
         if (!is_string($globalMode) || !preg_match('/\A[A-Z_]+(?:,[A-Z_]+)*\z/D', $globalMode)) {
             throw new LogicException('Expected global mode from preflight required.');
@@ -125,6 +141,14 @@ final class Stage16DevelopmentProfile
         ];
     }
 
+    public static function productMigrationPaths(): array
+    {
+        return [
+            'database/migrations/2026_11_09_000021_create_seller_product_table.php',
+            'database/migrations/2026_11_09_000022_create_product_stock_movement_table.php',
+        ];
+    }
+
     /** Arguments only; this class never calls Artisan or a migration. */
     public function migrationArguments(): array
     {
@@ -132,7 +156,8 @@ final class Stage16DevelopmentProfile
             throw new LogicException('Migration configuration requires the non-web setup profile.');
         }
 
-        return ['--database' => 'mysql', '--path' => $this->sellerIntegration ? self::sellerMigrationPaths() : self::migrationPaths(), '--no-interaction' => true];
+        return ['--database' => 'mysql', '--path' => $this->productPhase === 'pre19_setup'
+            ? self::productMigrationPaths() : ($this->sellerIntegration ? self::sellerMigrationPaths() : self::migrationPaths()), '--no-interaction' => true];
     }
 
     public function config(): array
@@ -144,6 +169,10 @@ final class Stage16DevelopmentProfile
             'seller.onboarding_enabled' => $this->purpose === 'runtime' && $this->sellerIntegration,
             'seller.activation_enabled' => $this->purpose === 'runtime' && $this->sellerActivationEnabled,
             'seller.reviewer_ids' => $this->sellerReviewerIds,
+            'seller_products.enabled' => $this->productPhase === 'post21_read',
+            'seller_products.development_read_only' => $this->productPhase === 'post21_read',
+            'seller_products.stock_adjustments_enabled' => false,
+            'seller_products.stock_adjuster_client_ids' => [], 'seller_products.stock_unit' => null,
             'database.default' => 'mysql',
             'database.connections' => ['mysql' => $this->connectionConfig()],
             'session.driver' => 'file', 'session.files' => $this->runtime.'/sessions',
@@ -168,6 +197,13 @@ final class Stage16DevelopmentProfile
             throw new LogicException('One local application per profile required.');
         }
         $this->assertAmbientEnvironment();
+        // A stale or unaware native launcher must fail before requiring bootstrap.
+        if ($this->databaseAccess && $this->productPhase === null) {
+            throw new LogicException('Native development requires the current product proof contract.');
+        }
+        if ($this->productPhase !== null) {
+            self::assertProductProof($this->productProof, $this->productPhase, $this->productBinding, time());
+        }
         $this->assertRuntimePaths();
         $root = dirname(__DIR__, 2);
         if (is_file($root.'/bootstrap/cache/config.php')) {
@@ -242,10 +278,144 @@ final class Stage16DevelopmentProfile
         $this->environment = [];
     }
 
+    /** Trusted non-web capture receipt, never a request-supplied inspection fallback. */
+    public static function assertProductProof(array $receipt, string $purpose, array $binding, int $now): void
+    {
+        $need = static function (bool $value): void {
+            if (!$value) { throw new LogicException('Fresh qualified development product proof required.'); }
+        };
+        $json = static fn (mixed $value): string => json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $hash = static fn (mixed $value): string => hash('sha256', $json($value));
+        $digest = static fn (mixed $value): bool => is_string($value) && preg_match('/\A[a-f0-9]{64}\z/D', $value) === 1;
+        $need(in_array($purpose, ['pre19_setup', 'post21_read'], true));
+        $stage = $purpose === 'pre19_setup' ? Stage19DatabaseManifest::PRE : Stage19DatabaseManifest::POST;
+        $need(array_keys($binding) === ['authorization', 'run_id', 'source_pins', 'source_bundle_sha256']
+            && ($binding['authorization'] ?? null) === 'owner-attachment-f6ac09ce-aafd-4705-8f6d-902d355eaa55'
+            && is_string($binding['run_id'] ?? null) && preg_match('/\A[a-f0-9]{32}\z/D', $binding['run_id']) === 1
+            && is_array($binding['source_pins'] ?? null) && $binding['source_pins'] !== []
+            && ($binding['source_bundle_sha256'] ?? null) === $hash($binding['source_pins']));
+        $root = self::normalized(dirname(__DIR__, 2));
+        $required = [$root.'/app/Support/Stage16DevelopmentProfile.php',
+            $root.'/app/Support/Stage19DatabaseManifest.php', $root.'/app/Support/Stage19BackupPlan.php',
+            $root.'/tests/Support/Stage19DevelopmentIntegration.php'];
+        foreach (Stage19DatabaseManifest::migrationHashes($stage) as $file => $expected) {
+            $path = $root.'/database/migrations/'.$file;
+            $required[] = $path;
+            $need(($binding['source_pins'][$path] ?? null) === $expected);
+        }
+        $need(array_diff($required, array_keys($binding['source_pins'])) === []);
+        foreach ($binding['source_pins'] as $path => $expected) {
+            $need(is_string($path) && preg_match('~\A[A-Za-z]:/~D', $path) === 1
+                && !str_contains($path, '..') && $digest($expected)
+                && is_file($path) && !is_link($path) && hash_file('sha256', $path) === $expected);
+        }
+        $capture = $receipt['capture'] ?? [];
+        $objects = $receipt['object_verification'] ?? [];
+        $need(is_array($capture) && is_array($objects));
+        foreach ($binding + ['purpose' => $purpose, 'target_database' => self::DATABASE, 'stage' => $stage] as $key => $value) {
+            $need(($capture[$key] ?? null) === $value && ($objects[$key] ?? null) === $value);
+        }
+        $account = '0a44f8735cbc275f1efcdf43159dcd20e54a1c994d0daeb92d04c389078057b5';
+        $need(($capture['authoritative'] ?? null) === true && ($capture['read_only'] ?? null) === true
+            && ($capture['strict_mode_verified'] ?? null) === true && ($capture['selected_database'] ?? null) === 'samassmarketdb'
+            && ($receipt['diagnostic_only'] ?? null) === false
+            && ($capture['explicit_defaults_for_timestamp'] ?? null) === false
+            && ($capture['autocommit_at_identity_check'] ?? null) === 1
+            && ($capture['in_transaction_at_identity_check'] ?? null) === false
+            && ($capture['account_sha256'] ?? null) === $account && array_key_exists('active_role', $capture) && $capture['active_role'] === null
+            && ($capture['isolation'] ?? null) === 'REPEATABLE-READ'
+            && ($capture['server'] ?? null) === ['host' => 'King', 'port' => 3306, 'version' => '10.4.32-MariaDB', 'transport' => '127.0.0.1 via TCP/IP']
+            && ($capture['visibility_qualification'] ?? null) === ['method' => 'CURRENT_USER+SHOW_GRANTS', 'account_sha256' => $account, 'global_all_privileges_verified' => true]
+            && is_int($capture['connection_id'] ?? null) && $capture['connection_id'] > 0
+            && ($objects['connection_id'] ?? null) === $capture['connection_id']
+            && ($objects['source'] ?? null) === 'qualified_readonly_observer'
+            && ($objects['captured_inside_readonly_snapshot'] ?? null) === true);
+        $times = [];
+        foreach (['snapshot_started_utc', 'snapshot_finished_utc'] as $key) {
+            $value = $capture[$key] ?? null;
+            $need(is_string($value));
+            $time = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s.u\Z', $value, new \DateTimeZone('UTC'));
+            $need($time !== false && $time->format('Y-m-d\TH:i:s.u\Z') === $value);
+            $times[] = (float) $time->format('U.u');
+        }
+        $need($times[0] <= $times[1] && $times[1] - $times[0] <= 60
+            && $times[0] >= $now - 60 && $times[1] <= $now + 1);
+        $clock = $capture['clock'] ?? [];
+        $need(($clock['aligned'] ?? null) === true && ($clock['max_span_us'] ?? null) === 1000000
+            && ($clock['precision_us'] ?? null) === 1 && is_int($clock['elapsed_us'] ?? null)
+            && $clock['elapsed_us'] >= 0 && $clock['elapsed_us'] <= 1000000
+            && is_int($clock['wall_span_us'] ?? null) && $clock['wall_span_us'] >= 0 && $clock['wall_span_us'] <= 1000000);
+        foreach (Stage19DatabaseManifest::totals($stage) as $key => $total) {
+            if ($key !== 'migrations') { $need(($receipt[$key] ?? null) === $total); }
+        }
+        $counts = ['categorie'=>3,'client'=>6,'client_password_reset_tokens'=>0,'commande'=>0,'information'=>1,
+            'ligne_commande'=>0,'ligne_permission'=>0,'migrations'=>$stage === 'pre19' ? 20 : 22,'permission'=>0,
+            'produit'=>3,'role'=>0,'seller'=>0,'seller_application'=>4,'seller_store_profile'=>4,'similaire'=>0,
+            'transaction'=>0,'type_permission'=>0,'user'=>1,'vue'=>0];
+        if ($stage === 'post21') { $counts += ['seller_product'=>0,'product_stock_movement'=>0]; }
+        ksort($counts);
+        $need(($receipt['counts'] ?? null) === $counts && ($receipt['full_objects_verified'] ?? null) === true);
+        $ledger = [];
+        foreach (Stage19DatabaseManifest::migrations($stage) as $i => $migration) {
+            $ledger[] = ['id'=>$i+1,'migration'=>$migration,'batch'=>$i<15?1:($i<18?2:($i===18?3:($i===19?4:5)))];
+        }
+        $need(($receipt['ledger'] ?? null) === $ledger);
+        foreach (['schema_sha256','schema_without_counters_sha256','record_sha256','digests','next_ids'] as $map) {
+            $need(is_array($receipt[$map] ?? null) && array_keys($receipt[$map]) === array_keys($counts));
+        }
+        foreach ($counts as $table => $count) {
+            $need($digest($receipt['schema_sha256'][$table]) && $digest($receipt['schema_without_counters_sha256'][$table])
+                && $digest($receipt['record_sha256'][$table]) && ($receipt['digests'][$table]['count'] ?? null) === $count
+                && ($receipt['digests'][$table]['schema_sha256'] ?? null) === $receipt['schema_sha256'][$table]
+                && $digest($receipt['digests'][$table]['rows_sha256'] ?? null));
+        }
+        $counters = ['categorie'=>4,'client'=>7,'client_password_reset_tokens'=>null,'commande'=>1,'information'=>2,
+            'ligne_commande'=>1,'ligne_permission'=>1,'migrations'=>$stage === 'pre19' ? 21 : 23,'permission'=>1,
+            'produit'=>4,'role'=>1,'seller'=>1,'seller_application'=>5,'seller_store_profile'=>5,'similaire'=>1,
+            'transaction'=>1,'type_permission'=>1,'user'=>2,'vue'=>1];
+        if ($stage === 'post21') { $counters += ['seller_product'=>null,'product_stock_movement'=>1]; }
+        ksort($counters);
+        $need($receipt['next_ids'] === $counters);
+        $specs = [
+            ['seller_application','seller_application_client_id_foreign','client_id','client','id'],
+            ['seller_application','seller_application_reviewed_by_foreign','reviewed_by','user','id'],
+            ['seller_application','seller_application_suspended_by_foreign','suspended_by','user','id'],
+            ['seller_store_profile','seller_store_profile_seller_application_id_foreign','seller_application_id','seller_application','id'],
+        ];
+        if ($stage === 'post21') {
+            $specs[] = ['seller_product','seller_product_produit_id_foreign','produit_id','produit','id'];
+            $specs[] = ['seller_product','seller_product_seller_store_profile_id_foreign','seller_store_profile_id','seller_store_profile','id'];
+            $specs[] = ['product_stock_movement','product_stock_movement_produit_id_foreign','produit_id','seller_product','produit_id'];
+            $specs[] = ['product_stock_movement','product_stock_movement_actor_client_id_foreign','actor_client_id','client','id'];
+        }
+        usort($specs, static fn (array $a, array $b): int => strcmp($a[0], $b[0]) ?: strcmp($a[1], $b[1]));
+        $foreign = ['rules'=>[], 'columns'=>[]];
+        foreach ($specs as [$table, $constraint, $column, $parent, $reference]) {
+            $foreign['rules'][] = ['TABLE_NAME'=>$table,'CONSTRAINT_NAME'=>$constraint,'REFERENCED_TABLE_NAME'=>$parent,'UPDATE_RULE'=>'RESTRICT','DELETE_RULE'=>'RESTRICT'];
+            $foreign['columns'][] = ['TABLE_NAME'=>$table,'CONSTRAINT_NAME'=>$constraint,'COLUMN_NAME'=>$column,'REFERENCED_TABLE_SCHEMA'=>self::DATABASE,'REFERENCED_TABLE_NAME'=>$parent,'REFERENCED_COLUMN_NAME'=>$reference];
+        }
+        $need(($receipt['foreign_key_definitions'] ?? null) === $foreign);
+        $zeroObjects = ['triggers'=>0,'events'=>0,'routines'=>0,'check_constraints'=>0,'partitions'=>0];
+        $inventory = $objects['inventory'] ?? [];
+        $need(($receipt['visible_object_counts'] ?? null) === $zeroObjects
+            && ($inventory['visible_object_counts'] ?? null) === $zeroObjects
+            && ($inventory['foreign_keys'] ?? null) === ($receipt['foreign_key_definitions'] ?? null)
+            && is_array($inventory['foreign_keys']['rules'] ?? null)
+            && count($inventory['foreign_keys']['rules']) === $receipt['foreign_keys']
+            && ($objects['inventory_sha256'] ?? null) === $hash($inventory)
+            && ($objects['schema_sha256'] ?? null) === $hash($receipt['schema_sha256'])
+            && $digest($receipt['metadata_sha256'] ?? null)
+            && ($objects['metadata_sha256'] ?? null) === $receipt['metadata_sha256']
+            && ($objects['ledger_sha256'] ?? null) === $hash($ledger));
+    }
+
     public function assertDatabaseAccess(): void
     {
         if (!$this->databaseAccess || (defined('STAGE16C_SOURCE_ONLY') && STAGE16C_SOURCE_ONLY !== false)) {
             throw new LogicException('Database access denied; separate execution approval required.');
+        }
+        if ($this->productPhase === null) {
+            throw new LogicException('Native development requires the current product proof contract.');
         }
     }
 
@@ -269,6 +439,16 @@ final class Stage16DevelopmentProfile
     /** Injectable PDO contract: pure tests supply constructor-free PDO doubles only. */
     public function verifyConnection(PDO $pdo): void
     {
+        if ($this->productPhase === 'post21_read') {
+            // ConnectionEstablished runs before the first application query and on reconnect.
+            $pdo->exec('SET SESSION TRANSACTION READ ONLY');
+            if ((int) $pdo->query('SELECT @@SESSION.tx_read_only')->fetchColumn() !== 1) {
+                throw new LogicException('Read-only development session required.');
+            }
+        } elseif ($this->productPhase === 'pre19_setup'
+            && (int) $pdo->query('SELECT @@SESSION.tx_read_only')->fetchColumn() !== 0) {
+            throw new LogicException('Non-web setup session required.');
+        }
         $row = $pdo->query('SELECT DATABASE() AS db,CURRENT_USER() AS account,CURRENT_ROLE() AS active_role,@@hostname AS host,@@port AS port,VERSION() AS version,@@SESSION.sql_mode AS mode,@@GLOBAL.sql_mode AS global_mode')->fetch(PDO::FETCH_ASSOC);
         if (!is_array($row) || ($row['db'] ?? null) !== self::DATABASE
             || ($row['account'] ?? null) !== $this->username().'@'.self::HOST
@@ -390,6 +570,9 @@ final class Stage16DevelopmentProfile
                     'INSERT' => ['created_at', 'description', 'seller_application_id', 'store_name', 'updated_at'],
                     'UPDATE' => ['description', 'store_name', 'updated_at'],
                 ];
+            }
+            if ($this->productPhase === 'post21_read') {
+                $expected['`'.self::DATABASE.'`.`seller_product`'] = ['SELECT' => []];
             }
         }
         foreach ([&$expected, &$actual] as &$map) {

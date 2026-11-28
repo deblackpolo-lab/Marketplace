@@ -3,11 +3,16 @@
 use App\Http\Controllers\Admin\SellerReviewController;
 use App\Http\Controllers\Seller\ApplicationController;
 use App\Http\Controllers\Seller\StoreProfileController;
+use App\Http\Controllers\Seller\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // Included inside the existing locale group; every route remains default-off.
 Route::middleware(['auth.headers', 'auth.foundation', 'seller.onboarding'])->group(function (): void {
     Route::middleware(['auth:client', 'auth.session', 'client.active'])->group(function (): void {
+        Route::middleware(['seller.products', 'throttle:seller.profile'])->group(function (): void {
+            Route::get('/seller/products', [ProductController::class, 'index'])->name('seller.products.index');
+            Route::get('/seller/products/{id}', [ProductController::class, 'show'])->name('seller.products.show');
+        });
         Route::get('/seller/application', [ApplicationController::class, 'show'])
             ->middleware('throttle:seller.application')->name('seller.application.show');
         Route::post('/seller/application', [ApplicationController::class, 'store'])
