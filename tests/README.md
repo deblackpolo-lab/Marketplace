@@ -1,5 +1,29 @@
 # Source-only checkpoint checks
 
+## Seller draft functional checks (2026-11-28)
+
+See [the current functional handoff](../docs/SELLER_DRAFT_PRODUCTS.md) for limits.
+This is a separate, explicitly SQLite-only process. It never loads .env or a
+Laravel application, and cannot use the native MySQL driver. It tests actual
+Eloquent transactions and private temporary files; it is not MariaDB concurrency
+or signed-in browser acceptance. Do not run the default Feature suite.
+
+```powershell
+$draftFlags = @('-n','-d','extension_dir=C:/php84/ext',
+  '-d','extension=mbstring','-d','extension=pdo_sqlite',
+  '-d','extension=fileinfo','-d','extension=gd','-d','allow_url_fopen=0',
+  '-d','disable_functions=fsockopen,pfsockopen,stream_socket_client,stream_socket_server,socket_create,socket_connect,curl_init,curl_exec,curl_multi_init,curl_multi_exec')
+& 'C:\php84\php.exe' @draftFlags vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap tests/draft-products-bootstrap.php --do-not-cache-result tests/Feature/SellerDraftProductTest.php
+```
+
+The existing database-disabled source flags below are still required for
+DraftProductMigrationTest and the existing Stage19, route and presentation checks.
+The migration test only compiles MariaDB/MySQL SQL; it executes no SQL. New route/
+EN-FR checks live in Stage18SellerBoundaryTest and keep its existing profile and
+native safeguards. Optional SAMASS_DRAFT_VISUAL_DIRECTORY exports fictional HTML
+only into an existing directory under storage/app/private; it does not start a
+server, authenticate or provide native browser acceptance. Leave it unset normally.
+
 Use PHP8.4 with locked dependencies. Do not run ordinary/default Feature or native
 suites against an existing environment: test mode alone does not isolate data.
 The existing `tests/stage19-bootstrap.php` requires database classes and network

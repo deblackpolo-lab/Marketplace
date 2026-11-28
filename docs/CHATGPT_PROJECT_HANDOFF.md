@@ -13,6 +13,299 @@ evidence of their original scope. A roadmap entry is not operation approval.
 
 
 
+## CURRENT: local checkpoint execution — owner authorized (2026-11-28)
+
+Owner explicitly authorized staging the reviewed50-file allowlist and THREE LOCAL
+commits only. No GitHub push,production deployment,retained-database activation,
+migration/grant execution or feature activation is authorized. Direct Codex,ZERO
+subagents. Seller Draft Product Management is functionally and visually approved
+within its isolated acceptance scope;publication,payments and checkout stay disabled.
+
+Observed on main at2026-11-28T15:02:25.066Z,before committing this record:
+- Commit1: b477edea197c7607a1fd24a35e7bd4119fc10aea
+  feat(seller): add secure draft products, private media and audited stock
+  Exactly18 approved backend/private-media/inventory/schema-source/route files.
+- Commit2: 78dca582665c5bbf86accb1d7d46b14c8f52636b
+  feat(ui): add approved seller and read-only admin product management
+  Exactly18 approved Seller/Admin UI,translation and asset files.
+- Observed HEAD is commit2 above;14 approved test/documentation files remain,
+  with nothing staged at this observation. They form the authorized third commit:
+  test(seller): document accepted draft workflows and add focused regressions
+
+This record is included in commit3;its own future hash is deliberately not invented.
+On continuation,resolve the actual three hashes and clean-tree status with local
+git log/status;newer verified Git facts supersede this pre-commit observation.
+Exact18/18/14 assignments remain in SELLER_DRAFT_PRODUCTS.md. The parent checkpoint
+849aee44ef19ceb62379b2944cfa7a0ae5e335c8 remains the latest known published HEAD;
+local origin/main still points there. No fetch,push or other network operation ran.
+
+Each of the first two staged groups passed exact-path/index-content/source-hash,
+sensitive-file/literal and whitespace checks. Commit3 receives the same checks
+before execution. Application,test and approved-interface source remains unchanged
+from the reviewed checkpoint;only these four engineering records receive current
+authorization/observed-commit status. Historical99 native checks,334 browser checks
+and218 native-closeout/187 final-UI regression cases were reused,not replayed.
+Private credentials,account-specific SQL,backups,evidence,uploads,runtime files,
+sessions/logs/caches and dependencies remain excluded. No database operation or
+server/login occurred;last actual DB preservation proof remains10:45:20 UTC.
+Preserve .env,all retained databases,the isolated acceptance target,catalogue/126
+media,approved interfaces and historical evidence.
+
+**ONE next action after the three-commit verification:** wait for the owner's next
+bounded instruction. Do not push,deploy,enable retained environments or begin a
+new feature. Any publication needs separate owner authorization.
+
+## Historical: Seller Draft Product Management approved; Git checkpoint prepared (2026-11-28)
+
+Owner functionally and visually approved the isolated milestone,including the
+refined Seller interfaces and Admin read-only product review. Isolated native
+acceptance passed99 checks;final UI presentation passed334 checks with6 unchanged
+approved Edit comparisons. Historical regression results:218/3,094 at native
+closeout;187/2,954 after UI refinement. No campaigns or database operations were
+repeated for checkpoint preparation. No production or retained-database activation
+is approved;feature defaults remain OFF and publication/payments stay disabled.
+
+Actual main/HEAD849aee44ef19ceb62379b2944cfa7a0ae5e335c8;local origin/main matches
+(no fresh remote query),50 pending paths,staged0. No staging,commit or push is
+authorized or performed. The exact three-commit proposal assigns all50 files
+once:18 backend/private-media/inventory/schema/route files,18 Seller/Admin UI
+files,14 tests/design/engineering records. See SELLER_DRAFT_PRODUCTS.md for the
+messages,full allowlists,dependencies,exclusions and verification limits. Only
+material documentation updates were made;accepted application/test source is
+unchanged. Private credentials,evidence,backups,runtime files and account-specific
+provisioning/identity details remain excluded;original documents are preserved
+privately. No new asset,account,status,server,agent or framework.
+
+Focused checkpoint checks:41 PHP8.4 syntax checks and JavaScript syntax pass;
+all50 candidate files pass whitespace checks,including26 untracked files checked
+without staging. Candidate additions pass the sensitive-literal/account scan.
+All18 backend files match native source pins;accepted UI/test source is unchanged,
+so prior campaigns remain applicable and were not replayed. File hashes preserve
+.env,index,240 original runtime/media files and30 final management screenshots.
+This is source/file evidence,not a fresh database preservation check.
+
+Last actual DB preservation remains2026-11-28 10:45:20 UTC. No database was accessed
+here. Preserve original databases,isolated acceptance database,.env,catalogue/126
+media,approved interfaces and all historical evidence. The8052 public READ ONLY
+preview does not provide seller authentication;the isolated8047 runtime is stopped.
+**ONE next action:** owner authorizes staging the exact groups and creating the
+three local commits. Push,activation,deployment and another milestone remain
+separately unauthorized.
+
+## Historical: final product-management UI refined (2026-11-28,14:09 UTC)
+
+Owner visually APPROVED Edit Draft EN/FR. This continuation refines the remaining
+five interfaces:Products,Images,Inventory,Stock History and Admin read-only Review.
+Use the current source and [SELLER_DRAFT_PRODUCTS.md](SELLER_DRAFT_PRODUCTS.md) for
+the exact22-file batch and limitations. ZERO subagents; no commit/push authorized.
+
+Implemented presentation:honest current-page list/count/search/sort with Draft
+badges and no unsupported metrics/filters/import/export;thumbnail cards and orderly
+private upload/add/replace/remove;current stock,positive/negative guidance and an
+unsaved client-only estimate;readable original audit rows;structured Admin product/
+store/private-images/history with unsupported header actions/search hidden.
+Existing product-detail anchors now select keyboard-accessible panels,without
+new routes or server capabilities. No new form payload fields or business logic.
+French fixture account label uses the existing Vendeur translation; genuine names
+are not translated or modified. Sidebar/navigation and unrelated dashboards remain.
+
+Data limits:private media has no primary-image setting;Admin receives category ID
+and store name,not category names;history receives actor IDs,not names. Show honest
+references rather than inventing identities or querying additional data. The blue
+80×60 thumbnail is the existing synthetic acceptance file. No new assets generated.
+
+Evidence:storage/app/private/product-management-ui-20261128/. Screenshots subfolder
+has {products,images,inventory,history,admin-review}-{en,fr}-{1440,768,375}.png,
+all30 full-page captures. It also has approved-edit-{en,fr}-{1440,768,375}.png,
+six byte-identical comparisons to the approved previous screenshots. Preserve all
+old native/UI evidence and failures. Current results:334 Chrome checks with zero
+errors/POSTs,187 source/route tests/2,954 assertions. Fourteen real-Blade fixtures
+use the existing database_access=false profile with all database/network connectors
+disabled. Browser GETs are locally fulfilled. No server/login/credentials/database
+operation occurred; this is labelled fictional presentation evidence,not another
+authenticated/native acceptance campaign. Prior31 SQLite/native tests were not
+replayed. No broad accessibility/performance/production claim.
+
+Main/HEAD849aee44ef19ceb62379b2944cfa7a0ae5e335c8,50pending paths,staged0,no commit/push.
+All44 entry paths are preserved;the6 added pending paths are new JS,three partials,
+Seller index and Admin reference notes. Sixteen UI files and6 relevant Markdown
+records changed. Approved Edit form/backend/security/config/routes/migrations,
+.env/index/126 approved media/original runtime files are unchanged. No database
+was accessed;the latest actual DB preservation check remains10:45:20 UTC below.
+Permanent feature defaults stay OFF;root.env still targets protected samassmarketdb.
+8052 is the existing public READ ONLY preview;no new live review URL was launched.
+**ONE next task: owner visual approval of the five refined interfaces.**
+Prepare a fresh bounded authenticated isolated manual session only on a separate
+request. Do not replay migrations,provisioning,fixtures or native tests;do not
+enable retained environments,publication,checkout/payments or another milestone.
+Other dashboard demonstrations and release/security blockers remain as documented.
+
+## Previous: focused draft UI polish completed; Edit Draft now approved (2026-11-28,11:50 UTC)
+
+The owner accepted the native screenshots' responsive behavior and requested
+bounded UX polish. Edit/Create have clear product/descriptions/pricing sections,
+Draft/Brouillon heading status,seller-friendly FCFA/private-save copy and improved
+actions; unavailable header search is hidden only on draft forms. French intro
+uses actions,not commandes. Image/inventory links use the existing product detail
+route with #draft-images/#draft-inventory; language links retain the current form.
+No new feature,route,framework,asset,backend/security/validation or unrelated page change.
+
+New evidence: storage/app/private/draft-ui-polish-20261128/. Screenshots subfolder:
+edit-{en,fr}-{1440,768,375}.png plus product-list-en-1440.png,
+media-management-en-1440.png,inventory-en-1440.png,stock-history-en-1440.png,
+admin-read-only-en-1440.png. All11 are presentation fixtures rendered from current
+actual Blade with fictional data; full-page captures carry a preview label and
+the supporting section crops are identified as fictional in this inventory.
+They are not new authenticated sessions.
+120 Chrome checks passed,including contrast,focus,no overflow and navigation;
+187 existing source/route tests/2,954 assertions passed with database classes and
+network connectors disabled. Ten renders had zero native connections. Browser GETs
+were locally fulfilled; no server,login,credentials,database operation or business
+request occurred. The prior31 SQLite cases/native campaign below were not replayed.
+Do not describe this as a new218-test run,full WCAG/performance or production acceptance.
+
+Changed6 UI files: seller/stage19 form/layout/draft-detail partial,draft-products.css,
+EN/FR draftproducts translations. Five necessary Markdown records were updated,
+including design/seller-reference-notes.md. Full paths and evidence limits are in
+[SELLER_DRAFT_PRODUCTS.md](SELLER_DRAFT_PRODUCTS.md). The11 captures are separate
+from the six original native screenshots; preserve both sets and all STOP evidence.
+Design authority remains design/reference-pages/seller/products-orders.png and
+existing approved Seller components. ZERO subagents; no design-system replacement.
+
+Git main/849aee44ef19ceb62379b2944cfa7a0ae5e335c8,44pending paths,staged0,no commit/push.
+All original43 paths are preserved; the additional path is the Seller design note.
+.env/permanent flags/backend/routes/migrations/126 media/original runtime files
+are unchanged. No database was accessed; the latest actual database preservation
+proof remains10:45:20 UTC in the native closeout below. Existing8052 is still the
+protected-database READ ONLY public preview;8047 is stopped. No new URL is live.
+**ONE next task: owner visually reviews the11 updated/supporting screenshots.**
+Prepare a fresh bounded authenticated isolated manual session only on request;
+do not replay migrations/provisioning/fixtures,enable retained environments or
+start publication/payments/another milestone. Other dashboard presentation remains demo-only.
+
+## Historical: seller draft isolated native acceptance PASS (2026-11-28,10:45:20 UTC)
+
+Read [SELLER_DRAFT_PRODUCTS.md](SELLER_DRAFT_PRODUCTS.md) first for the completed
+packet,exact43-file implementation inventory and evidence limits. The owner approved
+that packet; do NOT ask for its provisioning permission again or replay it.
+Codex worked directly,ZERO subagents; keep that default. No commit/push authorized.
+Actual main/HEAD849aee44ef19ceb62379b2944cfa7a0ae5e335c8,43pending paths
+(21modified/22new),staged0. Local origin/main ref matches; no fresh remote check.
+
+Working in the isolated runtime: authenticated own-store bilingual draft create,
+edit/category/whole FCFA validation,private raster add/replace/remove,atomic audited
+stock/replay/concurrency,and explicitly assigned read-only Admin review. One Chrome
+campaign passed99checks; six EN/FR375/768/1440 screenshots,zero horizontal overflow.
+Actual native public controller queries exclude drafts. Fresh regression218tests/
+3,094assertions passed. No pixel-baseline comparison,full accessibility/performance,
+power-loss recovery,backup restore or retained-environment acceptance is claimed.
+Ordinary private audit404 classification and pinned-logo router corrections are
+recorded,including retained failure evidence; four subsequent GET-only auth pages
+had zero console/network errors. No browser mutation or concurrency replay occurred.
+
+New target ONLY:samass_seller_drafts_acceptance,on127.0.0.1:3306,King/MariaDB10.4.32.
+Separate setup/runtime identities had exact schema/table/column privileges,
+no global/wildcard grants/GRANT OPTION. Setup ran23 explicit business migrations
+once:22tables/160columns/23ledger records. Final41rows included the approved
+fictional cohort,two product/ownership pairs,3media records and3stock movements.
+Every fixture field,status and expected counter matched the private baseline.
+Actual lock-wait evidence proves serialization. Exact local account names,actor
+IDs,counter mappings and provisioning SQL stay in private evidence,not Git.
+DB/accounts/fixtures remain intact for review; NO cleanup/revoke/reset/restore.
+Credentials/DPAPI backups/native evidence/screenshots stay private and Git-ignored
+under storage/app/private/draft-native-20261128/. Never print or publish them.
+
+Final READ ONLY preservation: samassmarketdb7tables/139rows;samassmarket_dev_v2
+21/44;samass_stage16_auth_test21/61. Captured schemas/records/counters/ledger/objects,
+pre-existing privileges and global SQL mode unchanged. .env/index/126approved media
+and240 original runtime/media files unchanged. Existing catalogue/design/assets
+were not imported,claimed,altered or replaced; preserve their prior documented state.
+Approved references stay design/reference.png and design/reference-pages/{customer,
+seller,admin}/. UI is locked. Unconnected dashboards remain visual/demo pages.
+Permanent feature defaults are OFF; root.env still targets protected samassmarketdb.
+Publication,approval,deletion/ownership transfer,checkout/payments/payouts and real
+notifications remain disabled; prior financial/security release blockers still apply.
+
+The owned loopback8047 server was verified and stopped; MariaDB/user servers were
+left running. Tested paths were http://127.0.0.1:8047/seller/products and
+/admin/products,plus /fr variants; the URL is currently stopped,not a live handoff.
+**ONE next task: owner functional review of this isolated milestone and screenshots.**
+Prepare a fresh bounded manual-review runtime only if requested. Do not start a
+new milestone,migrate/enable retained environments or remove accounts/fixtures.
+Those actions need separate scope approval. This is not complete Stage19/production.
+Only the three permanent records and SELLER_DRAFT_PRODUCTS.md changed among
+Git-visible paths during this native continuation; application implementation
+stayed pinned. Private execution helpers/evidence were added in the ignored
+directory listed above; do not publish them. Historical notes
+below describe the earlier source-only phase and no longer define the next gate.
+
+## Seller-owned drafts: source/isolated checks pass; live functional review pending (2026-11-28 UTC)
+
+**SUPERSEDED by the native acceptance closeout immediately above this section.**
+
+Owner approved real seller-owned draft product management (attachment
+5a7de4d2-bbf8-4b21-9457-4c89d84aeac2). Direct Codex, ZERO subagents. The published
+main checkpoint is 849aee44ef19ceb62379b2944cfa7a0ae5e335c8; GitHub/local HEAD
+matched at05:13:43 UTC in the preceding push mission. This milestone began clean
+and remains uncommitted, with no push or .env/retained-database activation.
+
+Implemented source: own-store bilingual draft create/read/edit with integer FCFA,
+category validation, immutable verified ownership and optimistic revisions; private
+validated/re-encoded raster media with rollback/commit cleanup and integrity checks;
+existing atomic/idempotent audited stock exposed for authorized own drafts; explicit
+read-only Admin product/ownership/history review. Completed controls use approved
+Seller/Admin styling. Other presentation/demo/disabled controls remain unchanged.
+No public product/media route exposes newly created drafts; no auto-claim of the99
+fictional catalogue products or four inactive shop labels. References/assets stay
+locked at design/reference.png and design/reference-pages/{customer,seller,admin}/.
+
+New forward-only migration023 adds nullable seller_product.draft_revision and
+private draft_product_media. It is NOT applied on MariaDB. Defaults remain OFF;
+stock and Admin capabilities require explicit trusted assignments. Existing C1
+read-only runtime still denies every new route. No accounts/grants, retained writes,
+DDL, real seller activation, payments/provider calls, production access or agents.
+
+Verified final focused suites:31 SQLite-only persistence/media tests/140 assertions;
+180 PDO/network-disabled source/security/grammar/presentation tests/1,841 assertions;
+7 real-Kernel/source route/EN-FR checks/1,113 assertions. Unique total218/3,094, all
+passing. SQLite runs actual ephemeral SQL and temporary private files, not MariaDB.
+New MariaDB grammar compiles; actual MariaDB migration/ledger/precision/locking,
+signed-in HTTP/browser positives and responsive geometry remain UNVERIFIED.
+Chrome QA profile was occupied; file:// browser review was denied by browser
+security policy. No browser-rule bypass, login, server launch or screenshot claim.
+
+Fresh fixed-target READ ONLY preservation at06:31:36 UTC matches05:41:22: protected
+7tables/139rows, Development21/44, Test21/61, Dev ledger22. Captured schema/counters,
+record fingerprints/ledgers, inspection grants and global SQL mode unchanged. .env
+still targets protected samassmarketdb; it must not be changed/enabled for this work.
+Historical Stage19B acceptance/retained synthetic statuses are preserved, not replayed.
+No complete Stage19/production/operational acceptance is claimed.
+
+Final worktree verification:43 pending paths (21 modified/22 new),staged0,
+main/849aee44ef19ceb62379b2944cfa7a0ae5e335c8 unchanged. All other baseline
+source and240 original runtime/media files, .env and index bytes are preserved.
+Focused current-source secret scanning found no high-confidence findings; this
+is not exhaustive historic secret certification. No commit or push.
+
+Exact files, implementation rules, native dependencies, commands and scope limits:
+[Seller draft functional handoff](SELLER_DRAFT_PRODUCTS.md). Private evidence remains
+ignored at storage/app/private/draft-products-20261128/. No credentials or real
+record contents are included in documentation.
+
+**ONE next gate:** owner reviews the source and authorizes a named isolated
+MariaDB target/scoped identities for migration023 and native authenticated,
+concurrency and browser functional acceptance. Proposed new target
+samass_seller_drafts_acceptance and proposed setup/app account names were verified
+absent by READ ONLY metadata at06:42:30 UTC. The linked handoff now contains the
+exact22-DCL provisioning proposal and bounded native acceptance/recovery packet;
+NONE of those operations is authorized or executed. Retained databases
+remain read-only; do not provision, migrate, activate or start another milestone
+without exact target/operation authorization. No working authenticated local URLs
+are claimed yet. The registered Seller/Admin EN/FR paths are in the linked handoff.
+Publication/approval/deletion, checkout/payments/payouts, real notifications and
+existing financial/TLS/provider/trusted-total release blockers remain disabled.
+
+
 ## Portable catalogue CSV checksums corrected (2026-11-28 UTC)
 
 Owner approved one narrow source/metadata correction and one LOCAL fix commit;

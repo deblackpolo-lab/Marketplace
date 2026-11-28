@@ -1,5 +1,40 @@
 # Seller area references and implementation
 
+## Final product-management UI refinement —2026-11-28
+
+Owner approved Edit Draft EN/FR;all6 comparison captures remain byte-identical.
+The remaining native list/detail surfaces reuse products-orders.png,Inter,navy
+sidebar,green product actions,cards and responsive spacing. List metrics/filters
+without data or behavior are hidden;private thumbnail/upload actions,stock preview
+and original audit rows are clearer. Existing detail anchors form keyboard panels.
+No overall Dashboard redesign,primary-image feature or backend/security change.
+French account placeholders use the existing Vendeur translation;real names stay.
+
+334 Chrome presentation checks/30 management captures and187 source tests pass;
+zero database operations,credentials,logins,servers,subagents or publication.
+Evidence:storage/app/private/product-management-ui-20261128/. Full paths,16 UI
+files and data limits:docs/SELLER_DRAFT_PRODUCTS.md. Fictional actual-Blade previews
+are visual evidence,not new native acceptance. Owner visual approval is received
+within the isolated milestone;Git checkpoint authorization is the next gate.
+
+## Focused draft form refinement — 2026-11-28
+
+Owner accepted the six native captures' responsive layout and requested bounded
+form polish using the existing products-orders.png reference and Seller components.
+Edit/Create now show Draft status,three information sections,clear bilingual copy
+and save/back actions,with unavailable search hidden only on draft forms. Links
+target images and inventory on the existing product detail route. Inter,navy shell,
+green product actions,cards and responsive columns are preserved; no Dashboard or
+unrelated page redesign. Gold Draft tint and existing Seller type/control sizes
+are intentional contextual variations from the homepage-only DESIGN map.
+
+120 Chrome presentation checks/11 screenshots and187 database-disabled tests pass.
+New captures: storage/app/private/draft-ui-polish-20261128/screenshots/; full inventory
+and limits: docs/SELLER_DRAFT_PRODUCTS.md. They use real current Blade with labelled
+fictional data and locally fulfilled browser GETs,not a new authenticated/native
+campaign. No assets generated or replaced,no database operation,credentials,server
+launch,backend/security change,subagents,commit or push. Owner visual review is next.
+
 ## Direction contract — 2026-11-27
 
 THESIS: Extend the existing seller workspace with the seven supplied references; preserve the approved Dashboard, Products, Orders and product detail content. These are Operate screens: clarity, useful density and consistent controls carry the premium finish.

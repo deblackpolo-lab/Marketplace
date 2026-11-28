@@ -31,7 +31,8 @@ final class Stage19FoundationTest extends TestCase
     public function testPermanentConfigurationLeavesAuthorityAndUnitsUnapproved(): void
     {
         $config = require dirname(__DIR__, 2).'/config/seller_products.php';
-        self::assertSame(['enabled' => false, 'stock_adjustments_enabled' => false,
+        self::assertSame(['enabled' => false, 'drafts_enabled' => false, 'admin_review_enabled' => false,
+            'product_reviewer_admin_ids' => [], 'stock_adjustments_enabled' => false,
             'stock_adjuster_client_ids' => [], 'stock_unit' => null], $config);
         foreach (['routes/web.php', 'routes/seller.php'] as $file) {
             self::assertStringNotContainsString('ProductInventory', file_get_contents(dirname(__DIR__, 2).'/'.$file));

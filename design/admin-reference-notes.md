@@ -1,5 +1,23 @@
 # Super Admin reference implementation
 
+## Native product read-only review refinement —2026-11-28
+
+The existing authorized product-review pages now reuse products-categories.png's
+green Admin system with clearer product/store hierarchy,localized Draft status,
+compact private thumbnails and organized stock history. Unsupported header actions
+and global search are hidden only on actual review views;all other Admin branches
+are preserved. Store names and account/category references use only supplied data.
+No category/actor lookup,primary-image setting,approval or mutation was added.
+
+Shared verification:334 EN/FR desktop/tablet/mobile Chrome presentation checks,
+187 source/route tests,and30 full-page management images. Admin captures are
+storage/app/private/product-management-ui-20261128/screenshots/admin-review-{en,fr}-{1440,768,375}.png.
+These render current actual Blade with labelled fictional data and locally fulfilled
+GETs;no database,credentials,login,server or operational acceptance replay.
+Exact source inventory and limits:docs/SELLER_DRAFT_PRODUCTS.md. Owner visual
+approval is received within the isolated milestone. Git checkpoint authorization
+is next. No subagents,commits,pushes or unrelated Admin redesign.
+
 ## Direction contract — 2026-11-27
 
 THESIS: Extend the approved Super Admin workspace; preserve its dashboard body. Operate screens prioritize clear management structure and honest unavailable states.

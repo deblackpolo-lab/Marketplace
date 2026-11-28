@@ -104,8 +104,8 @@ final class Stage18SellerBoundaryTest extends TestCase
         $this->startApp();
         $names = ['seller.application.show', 'seller.application.store', 'seller.profile.show', 'seller.profile.update',
             'admin.seller-applications.index', 'admin.seller-applications.show', 'admin.seller-applications.decision', 'admin.seller-applications.suspend'];
-        self::assertCount(134 + count(self::PRESENTATION_ROUTES), $this->app['router']->getRoutes(),
-            '134 accepted routes plus the nine explicitly audited read/presentation declarations.');
+        self::assertCount(134 + count(self::PRESENTATION_ROUTES) + 11, $this->app['router']->getRoutes(),
+            '134 accepted routes, nine presentation declarations, and eleven independently tested draft/review declarations.');
         foreach ($names as $name) {
             $route = $this->app['router']->getRoutes()->getByName($name);
             self::assertNotNull($route);
@@ -188,6 +188,170 @@ final class Stage18SellerBoundaryTest extends TestCase
             }
         }
         self::assertSame([], $this->fixture->queries);
+    }
+
+    public function testDraftAndProductReviewRoutesRequireEveryProtectionAndStayOutsideC1ReadOnly(): void
+    {
+        $this->startApp();
+        $contracts = [
+            'seller.products.create' => ['create', ['GET', 'HEAD']],
+            'seller.products.store' => ['store', ['POST']],
+            'seller.products.edit' => ['edit', ['GET', 'HEAD']],
+            'seller.products.update' => ['update', ['POST']],
+            'seller.products.images.store' => ['upload', ['POST']],
+            'seller.products.images.remove' => ['removeImage', ['POST']],
+            'seller.products.images.show' => ['image', ['GET', 'HEAD']],
+            'seller.products.stock' => ['stock', ['POST']],
+            'admin.products.index' => ['index', ['GET', 'HEAD']],
+            'admin.products.show' => ['show', ['GET', 'HEAD']],
+            'admin.products.images.show' => ['image', ['GET', 'HEAD']],
+        ];
+        foreach ($contracts as $name => [$action, $methods]) {
+            $route = $this->app['router']->getRoutes()->getByName($name);
+            self::assertNotNull($route, $name);
+            $admin = str_starts_with($name, 'admin.');
+            self::assertSame('App\\Http\\Controllers\\'.($admin ? 'Admin\\ProductReviewController@' : 'Seller\\ProductController@').$action, $route->getActionName());
+            self::assertSame($methods, $route->methods());
+            $required = ['auth.headers', 'auth.foundation', 'seller.onboarding', 'seller.products', 'auth.session',
+                $admin ? 'auth:admin' : 'auth:client', $admin ? 'admin.active' : 'client.active',
+                $admin ? 'throttle:seller.review' : 'throttle:seller.profile',
+                \App\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Session\Middleware\StartSession::class,
+                \App\Http\Middleware\ForgetLegacyAuthentication::class];
+            if ($admin) { $required[] = 'can:review-marketplace-products'; }
+            $request = Request::create(Stage16DevelopmentProfile::URL.'/synthetic', $methods[0]);
+            $request->setRouteResolver(static fn () => $route);
+            $this->app['events']->dispatch(new \Illuminate\Routing\Events\RouteMatched($route, $request));
+            foreach ($required as $middleware) {
+                $excluded = clone $route; $excluded->withoutMiddleware($middleware);
+                $request->setRouteResolver(static fn () => $excluded);
+                try { (new EnforceMarketplaceRouteBoundary($this->app['router']))->handle($request, static fn () => self::fail('Removed draft protection accepted')); self::fail('Removed protection accepted'); }
+                catch (HttpException $error) { self::assertSame(403, $error->getStatusCode(), $name.' '.$middleware); }
+            }
+            $request->setRouteResolver(static fn () => $route);
+            $this->app['config']->set('seller_products.development_read_only', true);
+            try { (new EnforceMarketplaceRouteBoundary($this->app['router']))->handle($request, static fn () => self::fail('C1 inherited draft capability')); self::fail('Read-only runtime allowed draft route'); }
+            catch (HttpException $error) { self::assertSame(403, $error->getStatusCode()); }
+            $this->app['config']->set('seller_products.development_read_only', false);
+        }
+        self::assertSame([], $this->fixture->queries);
+        self::assertSame([], $this->fixture->transactions);
+    }
+
+    public function testDraftEndpointsDenyAnonymousAccountsAndTokenlessWritesBeforeDatabase(): void
+    {
+        $this->startApp('/seller/products/create');
+        $this->app['config']->set('seller.onboarding_enabled', true);
+        $this->app['config']->set('seller.activation_enabled', true);
+        $this->app['config']->set('seller_products.enabled', true);
+        $this->app['config']->set('seller_products.drafts_enabled', true);
+        foreach (['/seller/products/create', '/seller/products/101/edit', '/seller/products/101/images/4d529a56-5f2d-4ec8-b7c4-dc886aac673f',
+            '/admin/products', '/admin/products/101'] as $uri) {
+            self::assertSame(401, $this->http($uri)->getStatusCode(), $uri);
+        }
+        $this->app['auth']->guard('client')->setUser(Fixtures::client(['password' => 'synthetic-source-hash']));
+        foreach (['/seller/products', '/seller/products/101', '/seller/products/101/images',
+            '/seller/products/101/images/4d529a56-5f2d-4ec8-b7c4-dc886aac673f/remove', '/seller/products/101/stock'] as $uri) {
+            self::assertSame(419, $this->http($uri, 'POST', ['designation_en' => 'Fictional'])->getStatusCode(), $uri);
+        }
+        self::assertSame([], $this->fixture->queries);
+        self::assertSame([], $this->fixture->transactions);
+    }
+
+    public function testDraftFormsRenderBothLanguagesWithoutOwnershipInputsOrUnsafeContent(): void
+    {
+        $this->startApp('/seller/products/create');
+        $product = ['id' => 101, 'revision' => 1, 'designation_en' => '<script>fixture</script>', 'designation_fr' => 'Article fictif',
+            'description_en' => '<img src=x onerror=fixture()>', 'description_fr' => 'Description fictive', 'category_id' => 1, 'price_fcfa' => '24900'];
+        foreach (['en', 'fr'] as $locale) {
+            $this->app->setLocale($locale);
+            foreach ([null, $product] as $row) {
+                $html = $this->app['view']->make('seller.stage19.form', ['product' => $row,
+                    'categories' => [['id' => 1, 'name' => '<Fictional category>']], 'errors' => new \Illuminate\Support\ViewErrorBag])->render();
+                $this->retainDraftVisual($locale.'-'.($row === null ? 'create' : 'edit'), $html);
+                self::assertStringContainsString('draft-products.css', $html);
+                self::assertStringContainsString('name="_token"', $html);
+                self::assertStringContainsString('name="designation_en"', $html);
+                self::assertStringContainsString('name="designation_fr"', $html);
+                self::assertStringContainsString('name="price_fcfa"', $html);
+                self::assertStringNotContainsString('draftproducts.', $html);
+                foreach (['seller_store_profile_id', 'client_id', 'fou_id', 'etat_pub', 'stock_quantity'] as $field) {
+                    self::assertStringNotContainsString('name="'.$field.'"', $html);
+                }
+                if ($row !== null) {
+                    self::assertStringContainsString('&lt;script&gt;fixture&lt;/script&gt;', $html);
+                    self::assertStringNotContainsString('<script>fixture</script>', $html);
+                    self::assertStringContainsString('name="revision"', $html);
+                }
+            }
+        }
+        self::assertSame([], $this->fixture->queries);
+        self::assertSame(array_keys(require dirname(__DIR__, 2).'/resources/lang/en/draftproducts.php'),
+            array_keys(require dirname(__DIR__, 2).'/resources/lang/fr/draftproducts.php'));
+    }
+
+    public function testDraftDetailAndReadOnlyAdminProductsRenderWithoutDemoDataOrUnsafeActions(): void
+    {
+        $this->startApp('/seller/products/101');
+        $this->app['config']->set('seller.onboarding_enabled', true);
+        $this->app['config']->set('seller.activation_enabled', true);
+        $this->app['config']->set('seller_products.enabled', true);
+        $this->app['config']->set('seller_products.admin_review_enabled', true);
+        $this->app['config']->set('seller_products.product_reviewer_admin_ids', [31]);
+        $product = ['id' => 101, 'name' => '<script>fictional</script>', 'revision' => 1,
+            'designation_en' => '<script>fictional</script>', 'designation_fr' => 'Article fictif',
+            'description_en' => '<img src=x onerror=fictional()>', 'description_fr' => 'Description fictive',
+            'category_id' => 1, 'categorie_id' => 1, 'price_fcfa' => '24900', 'stock_quantity' => 0,
+            'can_edit' => true, 'etat_pub' => 'Non publié', 'status' => 'Non publié', 'client_id' => 11,
+            'store_id' => 81, 'store_name' => 'Fictional store'];
+        $history = new \Illuminate\Pagination\Paginator([], 20);
+        foreach (['en', 'fr'] as $locale) {
+            $this->app->setLocale($locale);
+            $html = $this->app['view']->make('seller.stage19.show', ['product' => $product, 'images' => [],
+                'history' => $history, 'canAdjustStock' => true, 'draftsAvailable' => true,
+                'errors' => new \Illuminate\Support\ViewErrorBag])->render();
+            $this->retainDraftVisual($locale.'-seller-detail', $html);
+            self::assertStringContainsString('&lt;script&gt;fictional&lt;/script&gt;', $html);
+            self::assertStringNotContainsString('<script>fictional</script>', $html);
+            self::assertStringContainsString('name="idempotency_key"', $html);
+            self::assertStringContainsString('enctype="multipart/form-data"', $html);
+            self::assertStringNotContainsString('draftproducts.', $html);
+            foreach (['index', 'show'] as $page) {
+                $data = ['product' => $product, 'products' => new \Illuminate\Pagination\Paginator([$product], 20),
+                    'owner' => ['id' => 81, 'store_name' => 'Fictional store', 'client_id' => 11], 'history' => $history,
+                    'images' => [], 'administrator' => Fixtures::administrator(), 'adminPage' => 'products'];
+                $html = $this->app['view']->make('auth.stage16.admin.products.'.$page, $data)->render();
+                $this->retainDraftVisual($locale.'-admin-'.$page, $html);
+                self::assertStringContainsString('draft-products.css', $html);
+                self::assertStringContainsString(__('draftproducts.admin_intro'), $html);
+                self::assertStringNotContainsString('SAMPLE DATA', $html);
+                self::assertStringNotContainsString('name="decision"', $html);
+                self::assertStringNotContainsString('name="seller_store_profile_id"', $html);
+                self::assertStringNotContainsString('draftproducts.', $html);
+                // The only submitted form is the existing CSRF-protected sign-out.
+                $doc = new \DOMDocument;
+                self::assertTrue($doc->loadHTML($html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING));
+                self::assertSame(1, (new \DOMXPath($doc))->query('//form')->length);
+            }
+        }
+        self::assertSame([], $this->fixture->queries);
+    }
+
+    /** Optional fictional screenshots reuse these very tests; no second application/server harness. */
+    private function retainDraftVisual(string $name, string $html): void
+    {
+        $requested = getenv('SAMASS_DRAFT_VISUAL_DIRECTORY');
+        if ($requested === false || $requested === '') { return; }
+        $directory = str_replace('\\', '/', (string) realpath($requested));
+        $root = str_replace('\\', '/', (string) realpath(dirname(__DIR__, 2).'/storage/app/private'));
+        self::assertNotSame('', $directory);
+        self::assertTrue(str_starts_with(strtolower($directory).'/', strtolower($root).'/'));
+        $assets = 'file:///'.str_replace(' ', '%20', str_replace('\\', '/', dirname(__DIR__, 2).'/public/assets/'));
+        $html = preg_replace_callback('~https?://127\.0\.0\.1(?::[0-9]+)?/assets/([^"<>]+)~',
+            static fn ($match) => $assets.$match[1], $html);
+        $file = fopen($directory.'/'.$name.'.html', 'xb');
+        self::assertIsResource($file);
+        try { self::assertSame(strlen($html), fwrite($file, $html)); }
+        finally { fclose($file); }
     }
 
     public function testUnsafeKnownSellerAliasesAndDisabledMiddlewareCannotBypassBoundary(): void

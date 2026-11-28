@@ -101,6 +101,17 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
             'Seller\\StoreProfileController@update' => ['POST'],
             'Seller\\ProductController@index' => ['GET', 'HEAD'],
             'Seller\\ProductController@show' => ['GET', 'HEAD'],
+            'Seller\\ProductController@create' => ['GET', 'HEAD'],
+            'Seller\\ProductController@store' => ['POST'],
+            'Seller\\ProductController@edit' => ['GET', 'HEAD'],
+            'Seller\\ProductController@update' => ['POST'],
+            'Seller\\ProductController@upload' => ['POST'],
+            'Seller\\ProductController@removeImage' => ['POST'],
+            'Seller\\ProductController@image' => ['GET', 'HEAD'],
+            'Seller\\ProductController@stock' => ['POST'],
+            'Admin\\ProductReviewController@index' => ['GET', 'HEAD'],
+            'Admin\\ProductReviewController@show' => ['GET', 'HEAD'],
+            'Admin\\ProductReviewController@image' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@index' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@show' => ['GET', 'HEAD'],
             'Admin\\SellerReviewController@decision' => ['POST'],
@@ -109,7 +120,7 @@ final class Stage17AuthorizationBoundaryTest extends TestCase
             $approved['App\\Http\\Controllers\\'.$action] = $methods;
         }
         $count = $denied = 0;
-        self::assertCount(143, $this->app['router']->getRoutes(), '140 current application declarations plus three denied package routes stay audited.');
+        self::assertCount(154, $this->app['router']->getRoutes(), '151 application declarations plus three denied package routes stay audited.');
         self::assertTrue($this->app['events']->hasListeners(\Illuminate\Routing\Events\RouteMatched::class));
         foreach ($this->app['router']->getRoutes() as $route) {
             foreach ($route->methods() as $method) {
